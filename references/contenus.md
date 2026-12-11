@@ -43,7 +43,7 @@ Les numéros de ligne sont ceux du gabarit (les Loges) ; chercher par le nom de 
 | Script « VIVANT » (`OU`, `NAV`, `CH`, `PO`) | « En ce moment dans … », émojis des choix | Nom du territoire, émojis des nouvelles puces. |
 | Coulisses (`#v-coulisses`) | Hébergement, coûts, autonomie, porteur | Nom du porteur, adresse du site existant, sous-adresse. |
 | Mentions légales (`dialog#mentions`) | Nature du site, éditeur, données personnelles | Porteur, sans mention du réalisateur. |
-| `const EN` | Dictionnaire anglais (clé = texte français exact) | **Toute phrase française modifiée doit être modifiée aussi dans la clé correspondante**, sinon elle reste en français dans la version anglaise. |
+| `const EN`, `const ENRX` | Version anglaise : dictionnaire (clé = texte français exact) et motifs pour les textes calculés (nombres, dates, communes) ; traduction appliquée aussi aux textes affichés après coup | **Toute phrase française modifiée doit l'être aussi dans sa clé.** Puis `python3 scripts/verifier_anglais.py site` : seuls les noms propres et libellés des données officielles peuvent rester en français. Coulisses et mentions : français seulement (`data-fr-seul`, `lang="fr"`), annoncé en anglais. |
 | `<meta http-equiv="Content-Security-Policy">` | Sources autorisées | Ajouter un domaine seulement si le navigateur doit l'appeler. |
 
 ### Calculé automatiquement (ne pas réécrire à la main)

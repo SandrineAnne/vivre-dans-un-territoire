@@ -15,7 +15,8 @@ Rien n'est publié sans les contrôles suivants. Un doute est signalé au porteu
    Reste connu et accepté : la taille des cibles tactiles des pictogrammes très proches sur la carte
    (critère WCAG 2.2, hors RGAA 4.1) ; le regroupement des pictogrammes le limite.
 4. `python3 scripts/reperer_restes.py site/index.html` → plus aucun reste non voulu de l'exemple.
-5. Après `appliquer_identite.py` : lire `identite-rapport.md` (contrastes ajustés, polices refusées).
+5. `python3 scripts/verifier_anglais.py site` → en anglais, seuls des noms propres et des libellés de données restent en français.
+6. Après `appliquer_identite.py` : lire `identite-rapport.md` (contrastes ajustés, polices refusées).
 
 ## Accessibilité : la partie qu'aucun outil ne vérifie (RGAA 4.1)
 Un outil automatique couvre environ un tiers des critères. À faire à la main, sur ordinateur et téléphone :

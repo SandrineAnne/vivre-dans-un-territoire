@@ -10,6 +10,42 @@ Exemples en service (prototypes) :
 - Vivre dans les Loges — https://sandrineanne.github.io/vivre-dans-les-loges/
 - Vivre dans le Pays Giennois — https://sandrineanne.github.io/vivre-pays-giennois/
 
+## Focus : les données
+
+C'est la valeur du commun : **24 sources publiques**, gratuites et citées, réassemblées pour répondre à
+la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que j'ai autour de moi ? »).
+
+![Le circuit des données : sources ouvertes, robot de nuit, ce que voit l'habitant, ce qu'aucune donnée ne dit](docs/donnees.png)
+
+| Ce que l'habitant obtient | Données publiques utilisées | Fraîcheur |
+|---|---|---|
+| Recherche de son adresse | Base adresse nationale | à la construction |
+| École la plus proche, collège de secteur, effectifs, résultats | Éducation nationale (annuaire, carte scolaire, résultats) | à la construction (chaque année) |
+| Médecins, soignants, pharmacies, hôpitaux | Annuaire santé (Assurance maladie), FINESS | **chaque nuit** |
+| Cars, trains, temps de trajet | GTFS du réseau régional et SNCF | à la construction |
+| Prix des maisons vendues, loyers | DVF (DGFiP), carte des loyers de l'État | 1 à 2 fois par an |
+| Fibre, eau du robinet, risques, étiquettes énergie | Arcep, Hub'eau, Géorisques, ADEME | à la construction |
+| Services publics et horaires | Annuaire de l'administration (service-public.fr) | à la construction |
+| Commerces, sport, culture, bornes, défibrillateurs | OpenStreetMap (© contributeurs, ODbL) | à la construction |
+| Associations | Répertoire national des associations | à la construction |
+| Sorties, balades, producteurs | DATAtourisme (offices de tourisme) | **chaque nuit** |
+| Agences, entreprises qui recrutent, événements emploi | France Travail (API) | **chaque nuit** |
+| Carte et vue aérienne | IGN (Plan IGN, orthophotos) | intégrée puis en direct |
+
+**Qualité, sans illusion.** Chaque nuit, le robot contrôle avant de publier, refuse une baisse anormale,
+publie un bilan source par source et prévient les gestionnaires si une source échoue deux nuits de suite.
+Quand le terrain va plus vite que la source (une pharmacie qui déménage), le référent saisit une
+correction locale ; le robot vérifie chaque nuit si la source officielle a rattrapé son retard.
+
+**Ce que les données ne disent pas** : quels médecins prennent de nouveaux patients, les places libres en
+crèche, les logements à louer à l'année. Le site le dit franchement et renvoie vers un référent humain.
+
+**Rendre les données** : les erreurs repérées sont à signaler aux producteurs (annuaire santé, FINESS,
+OpenStreetMap…) et le fichier des communes du site peut être republié sur data.gouv.fr. Un commun
+s'enrichit dans les deux sens.
+
+Détail des accès, licences et pièges : `references/sources.md` ; risques et entretien : `references/dependances.md`.
+
 ## En images
 
 **Une adresse, et tout s'affiche** : école et collège de secteur, santé, trajets, prix, risques, fibre.

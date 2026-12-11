@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Le circuit des données d'un site « Vivre dans… »</title>
+<desc id="d">24 sources publiques ouvertes alimentent le site. 20 sont photographiées à la construction, 4 sont relues chaque nuit par un robot qui contrôle, publie un bilan et prévient les gestionnaires. Le site affiche chaque donnée avec sa source. Ce que les données ne disent pas reste confié à un référent humain.</desc>
+<rect width="1200" height="660" fill="#f9f6ee"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#0b5a40">Les données, le cœur du commun</text>
+<text x="40" y="82" font-size="16" fill="#5b5a54">24 sources publiques, gratuites, citées · 0 donnée personnelle · contrôlées avant chaque publication</text>
+
+<!-- colonne 1 : sources -->
+<rect x="40" y="110" width="330" height="330" rx="16" fill="#fff" stroke="#e1dacb"/>
+<text x="60" y="142" font-size="17" font-weight="700" fill="#0b5a40">1. Sources ouvertes</text>
+<g font-size="14" fill="#181818">
+<text x="60" y="172">📍 Adresses · Base adresse nationale</text>
+<text x="60" y="196">🗺️ Communes, carte · IGN (Géoplateforme)</text>
+<text x="60" y="220">🎒 Écoles, secteurs · Éducation nationale</text>
+<text x="60" y="244">🚌 Cars, trains · GTFS (transport.data)</text>
+<text x="60" y="268">🏠 Prix, loyers · DVF, carte des loyers</text>
+<text x="60" y="292">📶 Fibre, eau, risques, DPE · Arcep,</text>
+<text x="88" y="312">Hub'eau, Géorisques, ADEME</text>
+<text x="60" y="336">🏛 Services publics · service-public.fr</text>
+<text x="60" y="360">🛒 Commerces, sport · OpenStreetMap</text>
+<text x="60" y="384">🤝 Associations · RNA · 🚗 covoiturage</text>
+</g>
+<text x="60" y="420" font-size="13" fill="#5b5a54">Photographiées à la construction, 1 à 2 fois par an</text>
+
+<rect x="40" y="456" width="330" height="150" rx="16" fill="#e2f1ea" stroke="#108961"/>
+<text x="60" y="486" font-size="17" font-weight="700" fill="#0b5a40">Relues chaque nuit (API)</text>
+<g font-size="14" fill="#181818">
+<text x="60" y="514">🩺 Soignants · Assurance maladie</text>
+<text x="60" y="538">💊 Pharmacies, hôpitaux · FINESS</text>
+<text x="60" y="562">🎉 Sorties, balades · DATAtourisme</text>
+<text x="60" y="586">💼 Agences, recrutements · France Travail</text>
+</g>
+
+<!-- flèches -->
+<g stroke="#0b5a40" stroke-width="3" fill="none" marker-end="url(#f)">
+<path d="M372 275 H440"/><path d="M372 530 C410 530 410 420 440 420"/><path d="M770 340 H838"/>
+</g>
+<defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0b5a40"/></marker></defs>
+
+<!-- colonne 2 : robot -->
+<rect x="444" y="110" width="324" height="496" rx="16" fill="#0b5a40"/>
+<text x="466" y="144" font-size="17" font-weight="700" fill="#fff">2. Le robot de nuit</text>
+<text x="466" y="166" font-size="13" fill="#bfe3d4">GitHub Actions, gratuit, chaque nuit</text>
+<g font-size="14" fill="#fff">
+<text x="466" y="206">✔ Vérifie que la version en ligne est saine</text>
+<text x="466" y="236">⟳ Relit les 4 sources du jour</text>
+<text x="466" y="266">⚠ Refuse une baisse anormale :</text>
+<text x="490" y="286">garde la version de la veille</text>
+<text x="466" y="316">🔎 Contrôle avant publication</text>
+<text x="466" y="346">🧾 Bilan public, source par source :</text>
+<text x="490" y="366">ajouts, retraits, modifications</text>
+<text x="466" y="396">✉ Alerte aux gestionnaires si une</text>
+<text x="490" y="416">source échoue 2 nuits de suite</text>
+<text x="466" y="446">📄 Refait les pages par commune</text>
+<text x="466" y="476">🚀 Publie (GitHub Pages)</text>
+</g>
+<rect x="462" y="500" width="288" height="88" rx="12" fill="#084531"/>
+<text x="478" y="526" font-size="14" font-weight="700" fill="#ffd9c9">Corrections locales</text>
+<text x="478" y="548" font-size="13" fill="#fff">Le terrain va plus vite que la source :</text>
+<text x="478" y="568" font-size="13" fill="#fff">le référent corrige, le robot vérifie</text>
+<text x="478" y="584" font-size="13" fill="#fff">chaque nuit si la source a rattrapé.</text>
+
+<!-- colonne 3 : site -->
+<rect x="842" y="110" width="318" height="330" rx="16" fill="#fff" stroke="#e1dacb"/>
+<text x="862" y="142" font-size="17" font-weight="700" fill="#0b5a40">3. Ce que voit l'habitant</text>
+<g font-size="14" fill="#181818">
+<text x="862" y="174">Une adresse → écoles, collège de</text>
+<text x="862" y="194">secteur, santé, trajets, prix, risques</text>
+<text x="862" y="226">La carte (Plan IGN, vue aérienne)</text>
+<text x="862" y="258">Une page par commune, lisible par</text>
+<text x="862" y="278">les moteurs et les assistants d'IA</text>
+<text x="862" y="310">Chaque bloc dit d'où vient sa donnée</text>
+<text x="862" y="330">(« Voir d'où viennent les données »)</text>
+<text x="862" y="362">Les Coulisses : sources, fraîcheur,</text>
+<text x="862" y="382">bilan de la nuit, coûts, limites</text>
+</g>
+
+<rect x="842" y="456" width="318" height="150" rx="16" fill="#fff4d6" stroke="#e0b44a"/>
+<text x="862" y="486" font-size="17" font-weight="700" fill="#6b4b00">Ce qu'aucune donnée ne dit</text>
+<g font-size="14" fill="#3a2a1c">
+<text x="862" y="514">Médecins prenant de nouveaux patients</text>
+<text x="862" y="538">Places libres en crèche</text>
+<text x="862" y="562">Logements à louer à l'année</text>
+<text x="862" y="586">→ un référent humain, nommé</text>
+</g>
+<text x="40" y="640" font-size="12" fill="#5b5a54">Licences : Licence Ouverte 2.0 (État et opérateurs), ODbL (OpenStreetMap), CC BY / BY-SA (photos), conditions France Travail. Détail : references/sources.md</text>
+</svg>

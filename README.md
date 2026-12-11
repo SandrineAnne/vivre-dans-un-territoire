@@ -1,5 +1,7 @@
 # Vivre dans un territoire — un commun numérique pour accueillir les nouveaux habitants
 
+![Vivre dans un territoire : le portail d'accueil des nouveaux habitants, construit à partir des données publiques](docs/apercu-social.png)
+
 Une méthode complète, ouverte et gratuite pour qu'une intercommunalité, un pays ou un bassin d'emploi
 publie son propre portail d'accueil des nouveaux habitants et salariés, **à partir des données
 publiques**, sans prestataire obligatoire, sans abonnement, et en restant maître de son site.
@@ -7,6 +9,33 @@ publiques**, sans prestataire obligatoire, sans abonnement, et en restant maîtr
 Exemples en service (prototypes) :
 - Vivre dans les Loges — https://sandrineanne.github.io/vivre-dans-les-loges/
 - Vivre dans le Pays Giennois — https://sandrineanne.github.io/vivre-pays-giennois/
+
+## En images
+
+**Une adresse, et tout s'affiche** : école et collège de secteur, santé, trajets, prix, risques, fibre.
+La carte montre le contour du territoire, des pictogrammes regroupés, le Plan IGN et la vue aérienne.
+
+![La carte : contour du territoire, écoles, santé, transports, sur le Plan IGN](docs/carte.webp)
+
+**Sur téléphone d'abord**, avec mode sombre et barre d'onglets en bas.
+
+![Trois écrans sur téléphone : accueil, analyse d'une adresse, mode sombre](docs/telephones.webp)
+
+**Les Coulisses, pour les élus et les gestionnaires** : d'où vient chaque donnée, ce qu'il reste à tenir à
+la main, les limites, les coûts réels, et le bilan public de chaque nuit, source par source.
+
+![Les Coulisses : le principe en trois blocs](docs/coulisses.webp)
+
+![Bilan de la nuit et corrections locales en attendant que la source officielle se mette à jour](docs/bilan-nuit.webp)
+
+**Le territoire insolite** : des faits vérifiés et sourcés, sous forme de cartes à retourner.
+
+![Le territoire insolite](docs/insolite.webp)
+
+**Même code, autre identité** : la couche « données » est commune, la couche « identité » appartient au
+territoire. Ici, l'essai sur la CC de la Sologne des Étangs, palette tirée de ses étangs.
+
+![À gauche l'exemple du Loiret, à droite le même site pour la Sologne des Étangs](docs/identite.webp)
 
 ## Pourquoi un commun
 Presque tout ce qu'un nouvel arrivant veut savoir existe déjà en données ouvertes : adresses, écoles
@@ -67,6 +96,8 @@ assets/gabarit/ le site d'exemple complet (les Loges) et le modèle de README du
 Code : **EUPL 1.2** (licence libre européenne, compatible avec les principales licences libres).
 Données : sous leurs licences d'origine (Licence Ouverte Etalab, ODbL pour OpenStreetMap,
 CC BY-SA pour certaines photos), citées dans chaque site.
+Captures d'écran : fonds de carte © IGN ; données © contributeurs OpenStreetMap (ODbL) ; photo d'accueil
+« Bateaux de Loire à Jargeau », Roulex_45, CC BY-SA 3.0, Wikimedia Commons.
 Bibliothèques : Leaflet (BSD-2), Leaflet.markercluster (MIT), Pannellum (MIT) ; polices Raleway et
 Open Sans (SIL OFL) ; fonds cartographiques © IGN.
 

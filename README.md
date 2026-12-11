@@ -30,7 +30,17 @@ la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que
 | Associations | Répertoire national des associations | à la construction |
 | Sorties, balades, producteurs | DATAtourisme (offices de tourisme) | **chaque nuit** |
 | Agences, entreprises qui recrutent, événements emploi | France Travail (API) | **chaque nuit** |
+| **Offres d'emploi en cours sur le territoire** | API « Offres d'emploi v2 » de France Travail | **chaque nuit, dès que France Travail accorde l'accès** ⏳ |
 | Carte et vue aérienne | IGN (Plan IGN, orthophotos) | intégrée puis en direct |
+
+> **⏳ À demander dès le premier jour : l'accès à l'API « Offres d'emploi » de France Travail.**
+> C'est la donnée que les nouveaux salariés et leurs conjoints attendent le plus, et la seule qui ne
+> s'ouvre pas en un clic : l'accès est soumis à validation par France Travail. Tant qu'il n'est pas
+> accordé, le site l'affiche clairement (« En attente de l'accès ») et renvoie vers francetravail.fr ;
+> le reste de la rubrique emploi (entreprises qui recrutent, événements, agences, chiffres du bassin)
+> fonctionne déjà. Une fois l'accès obtenu, une seule variable à régler et les offres s'affichent la
+> nuit suivante (intitulé, entreprise, contrat, commune, date, lien pour postuler ; aucun contact de
+> recruteur, aucune offre transmise à une IA). Marche à suivre : `references/robot-et-autonomie.md`.
 
 **Qualité, sans illusion.** Chaque nuit, le robot contrôle avant de publier, refuse une baisse anormale,
 publie un bilan source par source et prévient les gestionnaires si une source échoue deux nuits de suite.
@@ -63,6 +73,11 @@ la main, les limites, les coûts réels, et le bilan public de chaque nuit, sour
 ![Les Coulisses : le principe en trois blocs](docs/coulisses.webp)
 
 ![Bilan de la nuit et corrections locales en attendant que la source officielle se mette à jour](docs/bilan-nuit.webp)
+
+**Travailler ici** : entreprises qui recrutent et événements emploi repris chaque nuit de France Travail ;
+les offres d'emploi s'afficheront ici dès que l'accès à l'API sera accordé.
+
+![La rubrique emploi : offres d'emploi en attente de l'accès à l'API, entreprises qui recrutent le plus souvent](docs/emploi.webp)
 
 **Le territoire insolite** : des faits vérifiés et sourcés, sous forme de cartes à retourner.
 

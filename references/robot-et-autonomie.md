@@ -23,7 +23,19 @@ Plusieurs sites qui partagent les mêmes clés France Travail : horaires décal�
 | `FT_CLIENT_ID`, `FT_CLIENT_SECRET` | Secret | application francetravail.io au nom du porteur |
 | `FT_OFFRES` | Variable | `oui` quand l'accès à l'API Offres d'emploi est accordé |
 
-Jamais dans un fichier. Une clé vue dans une conversation, un courriel ou une capture se renouvelle.
+Jamais dans un fichier.
+
+### Activer les offres d'emploi (API « Offres d'emploi v2 »)
+1. Sur francetravail.io, avec le compte du porteur : créer une application, s'abonner à l'API
+   « Offres d'emploi v2 » (portée `api_offresdemploiv2 o2dsoffre`) et décrire l'usage : afficher les
+   offres des communes du territoire sur un site public d'accueil, sans traitement par une IA,
+   sans conservation des contacts des recruteurs. L'accès est validé par France Travail : compter
+   plusieurs jours à quelques semaines.
+2. Les identifiants sont ceux de l'application (mêmes secrets `FT_CLIENT_ID` / `FT_CLIENT_SECRET`).
+3. Dans GitHub : Settings → Secrets and variables → Actions → onglet **Variables** → `FT_OFFRES` = `oui`.
+4. Lancer « Run workflow » : le robot écrit `site/emploi.json` et le bloc « Offres d'emploi actuelles »
+   remplace l'avis d'attente. Le bilan de la nuit suit la source comme les autres.
+Le robot ne garde que l'intitulé, l'entreprise, le contrat, la commune, la date et le lien vers l'offre. Une clé vue dans une conversation, un courriel ou une capture se renouvelle.
 
 ## Corrections locales
 `site/corrections.json` (modifiable en ligne) : `deplacer` (adresse, lat, lon) ou `fermer`, avec date et note.

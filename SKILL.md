@@ -59,6 +59,11 @@ territoriale ou d'attractivité qui couvre le territoire, charte du porteur, acc
 (chercher d'abord soi-même, `references/identite.md` § 1). Le reste se décide sans demander, en
 l'écrivant dans le récapitulatif.
 
+**Le jour même, lancer les demandes d'accès qui prennent du temps** (le porteur les fait à son nom) :
+compte francetravail.io et application abonnée aux API (dont **« Offres d'emploi v2 », soumise à
+validation** : c'est la donnée la plus attendue), clé DATAtourisme. Tant que l'accès aux offres n'est pas
+accordé, le site affiche « En attente de l'accès » et renvoie vers francetravail.fr.
+
 ### 1. Préparer le dossier du dépôt
 ```
 DEPOT/

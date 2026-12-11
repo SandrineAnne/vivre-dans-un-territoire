@@ -105,6 +105,24 @@ format de consignes. Rien n'est propre à un fournisseur : uniquement du Python 
 
 Le site produit, lui, ne contient aucune IA.
 
+## Projets voisins et complémentaires
+
+Recherche faite en décembre 2026 (non exhaustive). Aucun ne réunit ce que la skill assemble : un site
+**porté par le territoire** (référent, rencontres, récit, emploi du conjoint), des données relues
+chaque nuit avec bilan public, une identité propre et une méthode reproductible par tout assistant.
+
+| Projet | Ce qu'il fait | Ce que la skill apporte en plus | Ce qu'on peut lui emprunter |
+|---|---|---|---|
+| [Livewhere](https://fr.livewhere.app) | Note chaque quartier de France métropolitaine (trajets porte à porte, prix, loyers, écoles) pour les particuliers | Un service du territoire, avec un humain qui répond ; code ouvert | Les temps de trajet porte à porte calculés sur les horaires |
+| [CommuneScore](https://github.com/enorart/CommuneScore) | Site statique libre, critères au choix, Île-de-France | Tout territoire, robot de nuit, accueil | La pondération de critères par l'utilisateur |
+| [C'est comment ici ?](https://cestcommentici.fr), tuveuxvivreou, Choisir sa ville, Où vivre | Fiches quartier ou commune à partir des données publiques | Porté par le territoire, récit et contacts locaux | Des indicateurs (APL médecins, projection climatique) |
+| [Integreat](https://integreat-app.de/en/) (Allemagne) | Plateforme libre d'accueil des nouveaux arrivants, multilingue, utilisée par de nombreuses communes | Données publiques croisées automatiquement, analyse d'adresse | Le multilingue et le partage de contenus types entre territoires |
+| [datagouv-skills](https://github.com/datagouv/datagouv-skills) et le serveur MCP data.gouv.fr | Accès des assistants d'IA aux données de data.gouv.fr | Une méthode complète pour fabriquer un service | L'accès direct aux jeux de données pendant la construction |
+| [Incubateur des territoires](https://incubateur.anct.gouv.fr) (ANCT) | Services numériques libres pour les collectivités | — | Un cadre pour porter le commun à plus grande échelle |
+
+Pour faire connaître le commun : le déclarer comme réutilisation sur data.gouv.fr, le référencer sur
+code.gouv.fr, le présenter à l'Incubateur des territoires et à la communauté BlueHats.
+
 ## Prérequis
 Python 3.10+, git, un compte GitHub. Facultatif : Pillow, shapely, Playwright + Chromium, Node.js.
 `python3 scripts/prerequis.py` dit ce qui manque.

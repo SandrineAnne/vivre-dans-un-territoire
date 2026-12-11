@@ -1,0 +1,24 @@
+{
+ "nom": "Vivre dans …",
+ "cas": "charte",
+ "source": "Charte graphique de … (version, date de transmission, par qui)",
+ "couleurs": {
+  "principale": "#0b5a40",
+  "secondaire": "#108961",
+  "accent": "#aa4422",
+  "fond": "#f9f6ee",
+  "clair": "#9ecbbf"
+ },
+ "polices": {
+  "titres": {"nom": "Raleway", "licence": "SIL OFL 1.1", "fichiers": ["fonts/raleway-latin-wght-normal.woff2", "fonts/raleway-latin-ext-wght-normal.woff2"]},
+  "texte": {"nom": "Open Sans", "licence": "SIL OFL 1.1", "fichiers": ["fonts/open-sans-latin-wght-normal.woff2", "fonts/open-sans-latin-ext-wght-normal.woff2"]}
+ },
+ "logo": {"fichier": "", "accord": ""},
+ "emblème_svg": "",
+ "ton": {
+  "promesse": "",
+  "valeurs": [],
+  "mots": [],
+  "a_eviter": ["paradis", "havre de paix", "authentique", "incontournable"]
+ }
+}

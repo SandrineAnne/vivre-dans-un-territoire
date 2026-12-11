@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+captures/
+node_modules/
+audit-accessibilite.md
+identite-rapport.md

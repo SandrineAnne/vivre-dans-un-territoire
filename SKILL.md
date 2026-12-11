@@ -1,0 +1,135 @@
+---
+name: vivre-dans-un-territoire
+description: Fabrique, pour une intercommunalité ou un bassin de vie français, un portail d'accueil des nouveaux habitants et salariés « Vivre dans… » (adresse → écoles, santé, transports, logement, emploi ; carte ; visite 360° ; pages par commune lisibles par les moteurs et assistants d'IA ; mise à jour de nuit), à partir de données ouvertes et d'API publiques, à l'identité du territoire (marque ou charte, contrastes et licences contrôlés), conçu selon le RGAA, hébergé gratuitement et repris en autonomie par le territoire. Utiliser pour « site d'accueil des nouveaux habitants », « attractivité, accueil des salariés », « reproduire Vivre dans les Loges », « portail territoire », ou pour faire évoluer un tel site.
+license: EUPL-1.2 (code) ; données et contenus sous leurs licences d'origine
+compatibility: Python 3.10+, git, compte GitHub ; facultatif Pillow, shapely, Playwright + Chromium, Node.js (audit d'accessibilité)
+---
+
+# Vivre dans un territoire
+
+Commun numérique : un portail d'accueil complet, construit à partir de données publiques, que
+n'importe quel territoire peut reproduire, héberger gratuitement et faire vivre lui-même.
+Exemple de référence dans `assets/gabarit/site/` : **Vivre dans les Loges** (20 communes, Loiret).
+
+## Pour tout assistant, et pour les humains
+Cette méthode ne dépend d'aucun fournisseur d'IA. Elle suit le format ouvert des « Agent Skills »
+(dossier avec `SKILL.md`, `scripts/`, `references/`, `assets/`) et n'utilise que le terminal et
+Python. Un agent qui sait lancer des commandes les lance ; un assistant de discussion donne les
+commandes à une personne qui les lance ; une personne seule suit ce fichier pas à pas.
+Le site produit ne contient **aucune IA** et n'en a pas besoin pour fonctionner.
+Avant de commencer : `python3 scripts/prerequis.py`.
+
+## Ce que l'on obtient
+- Un site statique (ni serveur, ni base de données, ni cookie) : accueil personnalisé en 5 questions,
+  analyse d'une adresse (écoles et collège de secteur, santé, commerces, cars, trains, trajets,
+  risques, fibre, prix), carte (Plan IGN, vue aérienne), quotidien par thème, emploi, visite 360°,
+  territoire insolite, mode enfants, version anglaise, coulisses (sources, état des données, coûts),
+  installation sur l'écran d'accueil et consultation hors ligne.
+- Une page par commune, lisible par les moteurs de recherche et les assistants d'IA.
+- Un robot de nuit (GitHub Actions, gratuit) : tourisme, santé, emploi relus chaque nuit,
+  contrôle avant publication, bilan source par source, alerte aux gestionnaires.
+- Un dépôt que le porteur (intercommunalité, association d'entreprises…) reprend seul.
+
+## Principes non négociables
+1. **Données ouvertes uniquement**, sources citées. Aucune donnée personnelle affichée
+   (associations : nom et domaine ; entreprises : 10 salariés et plus ; offres sans contact ;
+   soignants comptés, jamais nommés, dans les pages par commune).
+2. **Aucun service tiers au chargement** : polices, bibliothèques et tuiles de la vue d'ensemble
+   auto-hébergées. Seule exception : les fonds IGN en zoom et en vue aérienne.
+3. **Le porteur est autonome** : ni le réalisateur ni aucun organisme tiers n'apparaît comme
+   hébergeur, éditeur ou mainteneur. Les Coulisses détaillent tous les coûts.
+4. **Récit professionnel, nuancé, équilibré** : atouts ET contraintes, faits vérifiés et sourcés,
+   aucun superlatif invérifiable, rien qui dénigre un autre territoire (`references/contenus.md`).
+5. **Jamais de clé ou de secret dans un fichier** : uniquement dans les secrets GitHub. Une clé
+   vue dans une conversation se renouvelle.
+6. **Accessibilité RGAA dès la fabrication** : aucune publication avec une non-conformité
+   automatique grave ; mode sombre, « réduire les animations », clavier, CSP.
+7. **Deux couches séparées** : les données (communes à tous, automatisées) et l'identité
+   (marque, charte, récit : propres au territoire, jamais inventées). Une marque ou un logo ne
+   s'utilise qu'avec l'accord écrit de son titulaire (`references/identite.md`).
+8. **Aucune offre d'emploi n'est confiée à une IA** (engagement pris auprès de France Travail).
+
+## Déroulé
+Tenir une liste des étapes et la cocher au fur et à mesure.
+
+### 0. Cadrer (questions courtes, une seule fois)
+Territoire (nom, SIREN du ou des EPCI), porteur et son référent (boîte fonctionnelle), pôle urbain
+voisin qui compte au quotidien, cible (nouveaux salariés, familles…), **identité** : marque
+territoriale ou d'attractivité qui couvre le territoire, charte du porteur, accords d'usage
+(chercher d'abord soi-même, `references/identite.md` § 1). Le reste se décide sans demander, en
+l'écrivant dans le récapitulatif.
+
+### 1. Préparer le dossier du dépôt
+```
+DEPOT/
+  site/        ← copie de assets/gabarit/site/
+  robot/       ← copie de scripts/robot/ (+ pages_indexables.py, publication.json : étape 7)
+  outils/      ← construire.py, telecharger_departement.py, photos.py, territoire.json, identite.json
+  README.md    ← assets/gabarit/README.md, champs {{…}} remplis
+  LICENSE      ← EUPL 1.2 (code) ; contenus et données : licences d'origine
+  .gitignore   ← assets/gabarit/gitignore.txt
+```
+
+### 2. Configurer `outils/territoire.json`
+Partir de `scripts/territoire.exemple.json` ; champs expliqués dans `references/construction.md`.
+GTFS régionaux et TER sur transport.data.gouv.fr (`references/sources.md`).
+
+### 3. Construire les données
+```
+python3 outils/telecharger_departement.py outils/territoire.json [--associations]
+python3 outils/construire.py outils/territoire.json            # telecharger, tuiles, assembler
+```
+Lire le journal : chaque « absent » ou nombre anormalement bas se traite avant d'aller plus loin.
+`construire.py` calcule aussi les réglages du robot (cercles de recherche des entreprises, seuils de
+contrôle, département) ; `territoire.json > robot` peut les forcer.
+
+### 4. Identité du territoire
+Remplir `outils/identite.json` (modèle `scripts/identite.exemple.json`) : marque territoriale,
+charte du porteur seule, ou identité tirée du territoire. Puis
+`python3 scripts/appliquer_identite.py outils/identite.json DEPOT/site/index.html`.
+Montrer `identite-rapport.md` au porteur (contrastes ajustés, polices refusées faute de licence
+web, logo non inséré faute d'accord). Chercher la « signature » du territoire dans les données
+publiques (`references/identite.md` § 4) pour nourrir le récit, sans rien publier d'invérifié.
+
+### 5. Adapter les contenus
+Inventaire dans `references/contenus.md` : textes des communes, pôles et choix « ce qui compte »,
+thèmes, faits insolites, aventures et quiz, escales de la visite, Coulisses, mentions légales,
+dictionnaire anglais. Cadrage de la carte, couleurs des EPCI, nombres de communes et d'adresses
+sont calculés. Photos et vues 360° libres : `scripts/photos.py`.
+Puis `python3 scripts/reperer_restes.py DEPOT/site/index.html` jusqu'à zéro reste non voulu.
+
+### 6. Robot de nuit
+`python3 scripts/generer_workflow.py DEPOT "Vivre dans …" https://compte.github.io/depot/`
+Secrets, autonomie, coûts : `references/robot-et-autonomie.md`.
+
+### 7. Pages par commune, partage, hors ligne
+`python3 scripts/pages_indexables.py DEPOT/site https://adresse/du/site/ "Nom du porteur"`
+(ajouter `--ouvert` seulement à la mise en service validée ; avant, tout reste en « noindex »).
+Pour que le robot les refasse chaque nuit : copier `scripts/pages_indexables.py` dans `robot/` et
+écrire `robot/publication.json` (`{"site": "site", "url": "…", "porteur": "…", "ouvert": false}`).
+Être repris par les moteurs et assistants : `references/indexation.md`.
+
+### 8. Vérifier (obligatoire avant toute publication)
+```
+python3 DEPOT/robot/verifier.py DEPOT/site
+python3 scripts/verifier_site.py DEPOT/site --captures
+python3 scripts/audit_accessibilite.py DEPOT/site
+```
+Regarder les captures (ordinateur et téléphone), puis la partie manuelle de
+`references/verification.md` (RGAA : ce qu'aucun outil ne vérifie).
+
+### 9. Publier
+Dépôt public sur le compte GitHub du porteur (ou provisoirement celui de la personne qui fabrique,
+puis transfert). Settings → Pages → « GitHub Actions » ; secrets ; « Run workflow ». Vérifier
+l'adresse publique, puis le premier bilan de nuit. Jamais de fichier de données en conflit de
+fusion : repartir de la version distante et réappliquer.
+
+### 10. Rendre compte
+Adresse du site, ce qui reste à valider par le porteur (textes, référent, identité, photos,
+déclaration d'accessibilité), limites (sources absentes, données de fond à rafraîchir), coûts
+réels (`references/robot-et-autonomie.md`).
+
+## Faire évoluer un site existant
+Modifier `site/index.html`, relancer les trois vérifications, publier. Toute nouvelle source passe
+par le robot (`robot/journal.py`) et par la CSP (ajouter un domaine seulement s'il est appelé
+par le navigateur). Dépendances à surveiller et calendrier d'entretien : `references/dependances.md`.

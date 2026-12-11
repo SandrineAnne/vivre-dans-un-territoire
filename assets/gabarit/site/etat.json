@@ -1,0 +1,86 @@
+{
+ "sources": {
+  "tourisme": {
+   "lib": "Sorties, balades et lieux (DATAtourisme)",
+   "essai": "2026-12-11",
+   "vu": true,
+   "ok": true,
+   "maj": "2026-12-11",
+   "suite": 0,
+   "chg": {
+    "ajouts": 0,
+    "retraits": 0,
+    "modifs": 0
+   }
+  },
+  "ft_ag": {
+   "lib": "Agences France Travail",
+   "essai": "2026-12-11",
+   "vu": true,
+   "ok": true,
+   "maj": "2026-12-11",
+   "suite": 0,
+   "chg": {
+    "ajouts": 0,
+    "retraits": 0,
+    "modifs": 0
+   }
+  },
+  "ft_lbb": {
+   "lib": "Entreprises qui recrutent (France Travail)",
+   "essai": "2026-12-11",
+   "vu": true,
+   "ok": true,
+   "maj": "2026-12-11",
+   "suite": 0,
+   "chg": {
+    "ajouts": 0,
+    "retraits": 0,
+    "modifs": 0
+   }
+  },
+  "ft_ev": {
+   "lib": "Événements emploi (France Travail)",
+   "essai": "2026-12-11",
+   "vu": true,
+   "ok": true,
+   "maj": "2026-12-11",
+   "suite": 0,
+   "chg": {
+    "ajouts": 1,
+    "retraits": 0,
+    "modifs": 1
+   }
+  },
+  "controle": {
+   "lib": "Contrôle avant publication",
+   "essai": "2026-12-11",
+   "vu": true,
+   "ok": true,
+   "maj": "2026-12-11",
+   "suite": 0
+  },
+  "sante": {
+   "lib": "Professionnels et lieux de santé (Assurance maladie, FINESS)",
+   "essai": "2026-12-11",
+   "vu": true,
+   "ok": true,
+   "maj": "2026-12-11",
+   "suite": 0,
+   "chg": {
+    "ajouts": 0,
+    "retraits": 0,
+    "modifs": 0
+   }
+  }
+ },
+ "nuit": "2026-12-11T17:43Z",
+ "corrections": [
+  {
+   "nom": "Pharmacie de Tigy",
+   "commune": "45324",
+   "etat": "pas encore à jour : correction nécessaire",
+   "retirer": false
+  }
+ ]
+}

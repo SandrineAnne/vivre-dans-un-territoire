@@ -1,0 +1,47 @@
+# Sources de données
+
+Toutes ouvertes et gratuites. « Nuit » = relue chaque nuit par le robot ; « Construction » =
+photographie faite par `construire.py`, à refaire 1 à 2 fois par an. Risques et remèdes :
+`dependances.md`.
+
+| Rubrique du site | Source (producteur) | Accès utilisé | Rythme | Licence |
+|---|---|---|---|---|
+| Recherche d'adresse | Base adresse nationale (IGN, DINUM) | `adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-DEP.csv.gz` | Construction | Licence Ouverte 2.0 |
+| Communes, contours | IGN Admin Express (Géoplateforme WFS) | `data.geopf.fr/wfs/ows` | Construction | Licence Ouverte 2.0 |
+| Zones d'activité, gares, cours d'eau | IGN BD TOPO (WFS) | idem | Construction | Licence Ouverte 2.0 |
+| Fond de carte | Plan IGN (WMTS) | tuiles intégrées z9–12, puis `data.geopf.fr/wmts` en direct ; vue aérienne ORTHOPHOTOS | Construction / direct | Licence Ouverte 2.0 |
+| Écoles, collèges, lycées | Éducation nationale, annuaire | `data.education.gouv.fr` (`fr-en-annuaire-education`) | Construction | Licence Ouverte 2.0 |
+| Collège de secteur | Éducation nationale, carte scolaire | `fr-en-carte-scolaire-colleges-publics` | Construction | Licence Ouverte 2.0 |
+| Médecins, soignants | Assurance maladie, annuaire santé | miroir Opendatasoft `annuaire-des-professionnels-de-sante` | **Nuit** | Licence Ouverte 2.0 |
+| Pharmacies, maisons de santé, hôpitaux, EHPAD | FINESS (ministère de la Santé) | miroir Opendatasoft `healthref-france-finess` | **Nuit** | Licence Ouverte 2.0 |
+| Services publics, horaires | Annuaire de l'administration (DILA) | `api-lannuaire.service-public.fr` | Construction | Licence Ouverte 2.0 |
+| Commerces, sport, culture, loisirs, bornes, défibrillateurs… | OpenStreetMap | miroirs Opendatasoft `osm-france-*` | Construction | ODbL (© contributeurs OSM) |
+| Cars, temps de trajet | GTFS du réseau régional | transport.data.gouv.fr (rechercher le réseau régional) → `sources.gtfs` | Construction | selon le jeu (souvent Licence Ouverte / ODbL) |
+| Trains | GTFS SNCF / TER | transport.data.gouv.fr → `sources.gtfs_trains` | Construction | Licence Ouverte / ODbL selon le jeu |
+| Covoiturage | Base nationale des lieux de covoiturage | lien permanent data.gouv (`…/datasets/r/4fd78dee-e122-4c0d-8bf6-ff55d79f3af1`) | Construction | Licence Ouverte 2.0 |
+| Prix de vente | DVF (DGFiP), version géolocalisée | `files.data.gouv.fr/geo-dvf/latest/csv/ANNÉE/departements/DEP.csv.gz` | Construction | Licence Ouverte 2.0 |
+| Loyers | « Carte des loyers » (ministère de la Transition écologique) | lien permanent de la ressource « appartements » de l'édition de l'année → `sources.loyers` | Construction (nouvelle édition chaque année) | Licence Ouverte 2.0 |
+| Fibre | ARCEP « Ma connexion internet », statistiques communales | `data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/` (fichier à choisir à la main) → `sources.arcep` | Construction, facultatif | Licence Ouverte 2.0 |
+| Risques | Géorisques (API GASPAR) | `georisques.gouv.fr/api/v1/gaspar/risques` | Construction | Licence Ouverte 2.0 |
+| Eau du robinet | Hub'eau (qualité de l'eau distribuée) | `hubeau.eaufrance.fr/api/v1/qualite_eau_potable` | Construction | Licence Ouverte 2.0 |
+| Étiquettes énergie | ADEME, DPE logements existants | `data.ademe.fr` (`dpe03existant`, agrégats) | Construction | Licence Ouverte 2.0 |
+| Associations | Répertoire national des associations (ministère de l'Intérieur) | data.gouv « RNA agrégé » (`waldec.parquet`) + nomenclature WALDEC | Construction | Licence Ouverte 2.0 |
+| Sorties, balades, lieux | DATAtourisme (offices de tourisme) | `api.datatourisme.fr/v1/` (clé) | **Nuit** | Licence Ouverte 2.0 |
+| Agences, entreprises qui recrutent, événements, offres | France Travail | `api.francetravail.io` (OAuth2, application validée) | **Nuit** | conditions France Travail |
+| Photos | Wikimedia Commons | `scripts/photos.py commons` | Construction | CC BY / CC BY-SA (auteur cité) |
+| Vues 360° | Panoramax | `scripts/photos.py panoramax` | Construction | selon l'auteur (souvent Licence Ouverte ou CC BY-SA) |
+
+## Trouver un GTFS
+transport.data.gouv.fr → rechercher le nom du réseau régional (ex. Rémi en Centre-Val de Loire,
+TER, réseau départemental). Prendre la ressource GTFS (zip), vérifier ses dates de validité
+(fichier `calendar.txt` ou `feed_info.txt`) et choisir `jour_type` dedans (un mardi hors vacances).
+`gtfs_prefixe` filtre les lignes du réseau si le fichier mélange plusieurs réseaux
+(ex. `REMI45` pour ne garder que les cars du Loiret).
+
+## Pièges déjà rencontrés
+- WFS IGN : `BBOX(geometrie,lat_min,lon_min,lat_max,lon_max)` sans `'EPSG:4326'`.
+- Opendatasoft : filtre de date `session=date'2025'` ; exports volumineux par `/exports/json`.
+- Annuaire santé : une ligne par créneau horaire → dédoublonner (profession, nom, adresse, commune).
+- FINESS : exclure instituts de formation et écoles ; garder hôpitaux et cliniques de l'anneau voisin.
+- Gares : filtrer par nom (`gares_filtre`) pour éviter qu'une halte secondaire soit présentée comme « le train pour Paris ».
+- Commons : limite de requêtes (attendre et réessayer) ; écarter les portraits et les œuvres protégées.

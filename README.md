@@ -90,6 +90,15 @@ territoire. Ici, l'essai sur la CC de la Sologne des Étangs, palette tirée de 
 
 ![À gauche l'exemple du Loiret, à droite le même site pour la Sologne des Étangs](docs/identite.webp)
 
+**Avec une marque de territoire forte.** Démonstration non officielle sur Lorient Agglomération, à partir
+de la charte publique « Lorient Bretagne Sud » : couleurs et polices de la charte appliquées, contrastes
+corrigés pour l'accessibilité et listés pour validation, ton de la marque, photos libres du territoire.
+Le logo n'est pas reproduit : la skill exige l'accord écrit de son titulaire et réserve un emplacement.
+
+![À gauche les Loges, à droite le même gabarit aux couleurs et polices de la charte Lorient Bretagne Sud](docs/identite-marque.webp)
+
+![Ce que dit la charte, ce que la skill en a fait : couleurs ajustées, polices libres intégrées, emblème original, logo non inséré, ton éditorial](docs/identite-charte.webp)
+
 ## Comment ce commun est né
 
 Ce portail a été fabriqué par une agente publique, en dialoguant avec un assistant d'IA, à partir de

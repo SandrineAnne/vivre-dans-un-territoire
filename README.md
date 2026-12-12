@@ -99,6 +99,13 @@ Le logo n'est pas reproduit : la skill exige l'accord écrit de son titulaire et
 
 ![Ce que dit la charte, ce que la skill en a fait : couleurs ajustées, polices libres intégrées, emblème original, logo non inséré, ton éditorial](docs/identite-charte.webp)
 
+Les données sont celles du territoire, construites en une passe : ici une adresse du port de Lorient,
+avec écoles, santé, gare, commerces et prix ; puis le même site sur téléphone, en clair et en sombre.
+
+![Analyse d'une adresse à Lorient : écoles, médecins, gare, commerces, prix, sur la carte IGN aux couleurs de la charte](docs/identite-adresse.webp)
+
+![Trois écrans sur téléphone aux couleurs de la charte : accueil, adresse, mode sombre](docs/identite-telephones.webp)
+
 ## Comment ce commun est né
 
 Ce portail a été fabriqué par une agente publique, en dialoguant avec un assistant d'IA, à partir de

@@ -147,6 +147,9 @@ def main():
     html = re.sub(r"(#|%23)(" + "|".join(table) + r")\b",
                   lambda m: m.group(1) + table[m.group(2).lower()], html, flags=re.I)
     html = html.replace("§ROOT§", root_clair)
+    # voiles semi-transparents écrits en dur (photo d'accueil, ombres) : teinte sombre du gabarit -> teinte profonde du territoire
+    pr = rgb(c["profonde"])
+    html = re.sub(r"rgba\(8,\s*48,\s*34,", "rgba(%d,%d,%d," % tuple(round(x * 255) if x <= 1 else round(x) for x in pr), html)
 
     # 2. Polices
     rap += ["", "## Polices", ""]
@@ -177,9 +180,12 @@ def main():
             if "latin" in n and len(fichiers) > 1:
                 return ";unicode-range:" + LATIN
             return ""
+        def graisse(f):   # fichier « variable » (wght) : toute la plage ; fichier statique (…-700-…) : sa graisse
+            m = re.search(r"-(\d00)-(?:normal|italic)", os.path.basename(f))
+            return m.group(1) if m and "wght" not in f else p.get("graisses", "100 900")
         faces = "".join(
             f"@font-face{{font-family:'{p['nom']}';font-style:normal;font-display:swap;"
-            f"font-weight:{p.get('graisses', '100 900')};src:url({f}) format('woff2'){plage(f)}}}" for f in fichiers)
+            f"font-weight:{graisse(f)};src:url({f}) format('woff2'){plage(f)}}}" for f in fichiers)
         # retire les anciennes @font-face et préchargements de cette police
         html = re.sub(rf"@font-face\{{font-family:'{re.escape(ancienne)}';[^}}]*\}}", "", html)
         slug = ancienne.lower().replace(" ", "-")

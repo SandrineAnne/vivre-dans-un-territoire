@@ -45,3 +45,14 @@ TER, réseau départemental). Prendre la ressource GTFS (zip), vérifier ses dat
 - FINESS : exclure instituts de formation et écoles ; garder hôpitaux et cliniques de l'anneau voisin.
 - Gares : filtrer par nom (`gares_filtre`) pour éviter qu'une halte secondaire soit présentée comme « le train pour Paris ».
 - Commons : limite de requêtes (attendre et réessayer) ; écarter les portraits et les œuvres protégées.
+
+## Ce qu'aucune donnée ouverte ne dit : renvoyer vers le bon interlocuteur
+Vérifié en décembre 2026 : ces informations ne sont publiées ni en données ouvertes ni par une API ouverte.
+Le robot ne peut donc pas les relire chaque nuit ; le site renvoie vers les services qui les tiennent.
+- **Places en crèche et chez les assistantes maternelles** : les crèches doivent publier leurs disponibilités
+  d'accueil ponctuelles sur monenfant.fr (loi ASAP du 7 décembre 2020, article 100), et les assistantes
+  maternelles y indiquent leurs places. Renvoi vers https://monenfant.fr/ dans la rubrique « Écoles et enfants ».
+  Piste : demander à la Caf l'ouverture de ces disponibilités, ou un accès programmatique.
+- **Médecins qui prennent de nouveaux patients** : aucune donnée. Renvoi vers l'Assurance maladie (36 46) et la
+  CPTS du secteur (annuaire sur sante.fr). Ne jamais publier qu'un médecin nommé accepte des patients sans son accord.
+- **Logements à louer** : aucune donnée ouverte ; renvoi vers le référent logement du porteur.

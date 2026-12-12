@@ -92,6 +92,16 @@ territoire. Ici, l'essai sur la CC de la Sologne des Étangs, palette tirée de 
 
 ![À gauche l'exemple du Loiret, à droite le même site pour la Sologne des Étangs](docs/identite.webp)
 
+## Comment ce commun est né
+
+Ce portail a été fabriqué par une agente publique en **environ 3 heures de son temps** pour tout le
+parcours, du premier prototype au commun publié ici, en dialoguant avec un assistant d'IA, à partir de
+données publiques gratuites. Le temps de calcul de la machine s'y ajoute, mais il ne coûte presque rien.
+
+Le message est simple : un service public numérique utile peut se construire vite et à peu de frais,
+et rester la propriété de la collectivité. Le temps humain doit aller là où il compte : les textes, le
+contact avec les nouveaux habitants, la relecture et l'entretien.
+
 ## Prêt à l'emploi : ce qui est fait, ce qui reste à faire
 
 | Déjà fait, pour tout territoire | Temps |

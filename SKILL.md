@@ -7,8 +7,8 @@ compatibility: Python 3.10+, git, compte GitHub ; facultatif Pillow, shapely, Pl
 
 # Vivre dans un territoire
 
-Commun numérique : un portail d'accueil complet, construit à partir de données publiques, que
-n'importe quel territoire peut reproduire, héberger gratuitement et faire vivre lui-même.
+Commun numérique prêt à l'emploi : un portail d'accueil complet, construit à partir de données
+publiques, que n'importe quel territoire peut reproduire, héberger gratuitement et faire vivre lui-même.
 Exemple de référence dans `assets/gabarit/site/` : **Vivre dans les Loges** (20 communes, Loiret).
 
 ## Pour tout assistant, et pour les humains

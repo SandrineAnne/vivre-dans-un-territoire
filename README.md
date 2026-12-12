@@ -1,12 +1,16 @@
-# Vivre dans un territoire — un commun numérique pour accueillir les nouveaux habitants
+# Vivre dans un territoire — un portail d'accueil prêt à l'emploi, en commun numérique
 
 ![Vivre dans un territoire : le portail d'accueil des nouveaux habitants, construit à partir des données publiques](docs/apercu-social.png)
 
-Une méthode complète, ouverte et gratuite pour qu'une intercommunalité, un pays ou un bassin d'emploi
-publie son propre portail d'accueil des nouveaux habitants et salariés, **à partir des données
+Un outil **prêt à l'emploi**, ouvert et gratuit, pour qu'une intercommunalité, un pays ou un bassin
+d'emploi publie son propre portail d'accueil des nouveaux habitants et salariés, **à partir des données
 publiques**, sans prestataire obligatoire, sans abonnement, et en restant maître de son site.
 
-Exemples en service (prototypes) :
+Le code, les données, le robot de nuit, les contrôles et la méthode sont faits. Ce qui reste au
+territoire, c'est ce qu'aucun outil ne peut faire à sa place : ses textes, son identité, un référent
+qui répond (voir « Prêt à l'emploi : ce qui reste à faire »).
+
+Exemples en ligne (démonstrations, en attente de validation par les territoires concernés) :
 - Vivre dans les Loges — https://sandrineanne.github.io/vivre-dans-les-loges/
 - Vivre dans le Pays Giennois — https://sandrineanne.github.io/vivre-pays-giennois/
 
@@ -87,6 +91,40 @@ les offres d'emploi s'afficheront ici dès que l'accès à l'API sera accordé.
 territoire. Ici, l'essai sur la CC de la Sologne des Étangs, palette tirée de ses étangs.
 
 ![À gauche l'exemple du Loiret, à droite le même site pour la Sologne des Étangs](docs/identite.webp)
+
+## Prêt à l'emploi : ce qui est fait, ce qui reste à faire
+
+| Déjà fait, pour tout territoire | Temps |
+|---|---|
+| Téléchargement et assemblage des données publiques, carte, pages par commune | quelques dizaines de minutes de calcul (test sur une intercommunalité de 12 communes du Loir-et-Cher) |
+| Site complet, accessible, bilingue, hors ligne, robot de nuit, contrôles, bilan public | fourni |
+| Méthode pas à pas, utilisable avec n'importe quel assistant d'IA ou à la main | fournie |
+
+| Reste au territoire (personne ne peut le faire à sa place) | Temps indicatif |
+|---|---|
+| Adapter et valider les textes (communes, thèmes, faits insolites, Coulisses) | 1 à 3 jours |
+| Identité : couleurs, polices, accord pour le logo | quelques heures, une fois la charte obtenue |
+| Nommer un référent et une boîte de contact | une décision |
+| Demander les accès France Travail (offres d'emploi) et DATAtourisme | 1 heure, puis délai de validation |
+| Créer le compte GitHub du territoire, reprendre le dépôt, adresse à son nom | ½ journée |
+| Relecture technique par la DSI, déclaration d'accessibilité | 1 à 2 jours |
+
+## Ce que ça coûte vraiment
+
+| Poste | Coût |
+|---|---|
+| Hébergement, robot de nuit, données, clés d'accès, bibliothèques, polices | **0 €** |
+| Nom de domaine dédié (facultatif) | ≈ 10 à 15 € par an |
+| Temps du territoire : mise en route | quelques jours d'agent |
+| Temps du territoire : surveillance | quelques minutes par semaine, ½ à 1 jour par an |
+
+Repères pour lire un devis : partir de zéro représente plusieurs mois de travail d'une équipe (de l'ordre
+de 70 000 à 130 000 € HT en agence) ; reprendre ce commun avec un prestataire pour la relecture, les
+contenus, l'audit d'accessibilité et la transmission relève plutôt de 10 000 à 25 000 € HT ; la
+maintenance réelle, de 5 000 à 10 000 € HT par an. Ordres de grandeur indicatifs, détaillés dans
+`references/robot-et-autonomie.md`. Exiger dans tous les cas : un détail en jours, un code sous licence
+libre appartenant à la collectivité, la réversibilité, et aucune facturation de données publiques
+gratuites.
 
 ## Pourquoi un commun
 Presque tout ce qu'un nouvel arrivant veut savoir existe déjà en données ouvertes : adresses, écoles

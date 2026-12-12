@@ -106,7 +106,7 @@ avec écoles, santé, gare, commerces et prix ; puis le même site sur télépho
 
 ![Trois écrans sur téléphone aux couleurs de la charte : accueil, adresse, mode sombre](docs/identite-telephones.webp)
 
-**Un récit singulier, pas un dépliant.** La skill écrit avec les techniques d'un story-teller : un axe et
+**Un récit singulier, pas un dépliant.** La skill écrit avec les techniques des professionnels de la mise en récit : un axe et
 une tension propres au territoire, la scène plutôt que l'adjectif, le détail juste, la donnée qui raconte,
 et ce qui manque dit honnêtement. Un carnet de récit est validé par le territoire et ses professionnels ;
 `verifier_recit.py` repère clichés, superlatifs sans preuve et phrases qui pourraient parler d'ailleurs

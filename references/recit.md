@@ -1,6 +1,6 @@
-# Le récit du territoire : écrire comme un story-teller de haut niveau
+# La mise en récit du territoire : écrire comme un professionnel
 
-L'attractivité et le récit d'un territoire sont des métiers. Cette méthode ne les remplace pas :
+L'attractivité et la mise en récit d'un territoire (en anglais *storytelling*) sont des métiers. Cette méthode ne les remplace pas :
 elle donne à l'agent, au porteur ou au professionnel qui reprend le site une base solide, et elle
 évite les deux défauts des sites d'attractivité : le texte qui pourrait parler de n'importe où,
 et la promesse que le territoire ne tient pas.

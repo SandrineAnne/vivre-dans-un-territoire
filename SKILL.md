@@ -45,7 +45,7 @@ Avant de commencer : `python3 scripts/prerequis.py`.
    ne montre aux visiteurs que les mentions légales, les sources et la date des données.
 4. **Récit professionnel, nuancé, équilibré** : atouts ET contraintes, faits vérifiés et sourcés,
    aucun superlatif invérifiable, rien qui dénigre un autre territoire (`references/contenus.md`).
-   Un récit singulier, écrit comme par un story-teller : axe, tension, détail juste, scène plutôt
+   Un récit singulier, écrit selon les techniques de la mise en récit : axe, tension, détail juste, scène plutôt
    qu'adjectif, test de substitution (`references/recit.md`). Le récit reste un métier : quand le
    porteur a des professionnels de l'attractivité ou de la communication, ils ont le dernier mot.
 5. **Jamais de clé ou de secret dans un fichier** : uniquement dans les secrets GitHub. Une clé

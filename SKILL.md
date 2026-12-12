@@ -44,6 +44,8 @@ Avant de commencer : `python3 scripts/prerequis.py`.
    vue dans une conversation se renouvelle.
 6. **Accessibilité RGAA dès la fabrication** : aucune publication avec une non-conformité
    automatique grave ; mode sombre, « réduire les animations », clavier, CSP.
+   **Sécurité vérifiée de la même façon** : aucune publication sans `test_injection.py` au vert ;
+   toute donnée affichée passe par `sain()`, `esc()` et `lienOK()` (`references/verification.md`, « Sécurité »).
 7. **Deux couches séparées** : les données (communes à tous, automatisées) et l'identité
    (marque, charte, récit : propres au territoire, jamais inventées). Une marque ou un logo ne
    s'utilise qu'avec l'accord écrit de son titulaire (`references/identite.md`).
@@ -135,6 +137,6 @@ déclaration d'accessibilité), limites (sources absentes, données de fond à r
 réels (`references/robot-et-autonomie.md`).
 
 ## Faire évoluer un site existant
-Modifier `site/index.html`, relancer les trois vérifications, publier. Toute nouvelle source passe
+Modifier `site/index.html`, relancer les vérifications (dont `test_injection.py`), publier. Toute nouvelle source passe
 par le robot (`robot/journal.py`) et par la CSP (ajouter un domaine seulement s'il est appelé
 par le navigateur). Dépendances à surveiller et calendrier d'entretien : `references/dependances.md`.

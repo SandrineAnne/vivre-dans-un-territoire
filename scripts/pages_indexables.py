@@ -36,6 +36,11 @@ PAGE = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
 e = html.escape
 
 
+def json_sur(o):
+    """JSON à placer dans une balise <script> : aucun « < » ne peut refermer la balise ni en ouvrir une autre."""
+    return json.dumps(o, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
 def slug(t):
     t = unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
@@ -98,7 +103,7 @@ def tete(titre, desc, chemin, jsonld):
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="{e(TITRE_SITE)}">
 <meta property="og:title" content="{e(titre)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}{chemin}">
 {f'<meta property="og:image" content="{URL}{IMG}">' if IMG else ''}<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json_sur(jsonld)}</script>
 <style>{CSS}</style></head><body>
 <header><a href="{'../' * chemin.count('/')}">← {e(TITRE_SITE)}</a></header>"""
 
@@ -236,7 +241,7 @@ def hors_ligne(p):
         + [f"fonts/{f}" for f in sorted(os.listdir(os.path.join(SITE, "fonts")))]
     socle = [x for x in socle if x in ("./",) or os.path.exists(os.path.join(SITE, x))]
     open(os.path.join(SITE, "sw.js"), "w", encoding="utf-8").write(
-        SW.format(nom=TITRE_SITE, v=MAJ[:10] + "-" + str(int(os.path.getmtime(os.path.join(SITE, "data.json")))), socle=json.dumps(socle)))
+        SW.format(nom=" ".join(TITRE_SITE.split()), v=MAJ[:10] + "-" + str(int(os.path.getmtime(os.path.join(SITE, "data.json")))), socle=json.dumps(socle)))
     p = re.sub(r"\n?<!-- pwa -->.*?<!-- /pwa -->", "", p, flags=re.S)
     tete_ = (f'\n<!-- pwa --><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="{man["theme_color"]}">'
              + ('<link rel="apple-touch-icon" href="icone-192.png">' if icones else "")
@@ -284,7 +289,7 @@ def main():
             f'<meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}">'
             + (f'<meta property="og:image" content="{URL}{IMG}">' if IMG else "")
             + f'<meta name="twitter:card" content="summary_large_image"><link rel="sitemap" href="sitemap.xml">'
-            f'<script type="application/ld+json">{json.dumps(site, ensure_ascii=False)}</script><!-- /indexation -->')
+            f'<script type="application/ld+json">{json_sur(site)}</script><!-- /indexation -->')
     p = p.replace("</title>", "</title>" + bloc, 1)
     p = re.sub(r"\n?<!-- liens-communes -->.*?<!-- /liens-communes -->", "", p, flags=re.S)
     liens = ('\n<!-- liens-communes --><nav class="liens-communes" aria-label="Les communes"><p>Chaque commune en détail : '

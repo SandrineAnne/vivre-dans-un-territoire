@@ -17,6 +17,10 @@ Rien n'est publié sans les contrôles suivants. Un doute est signalé au porteu
 4. `python3 scripts/reperer_restes.py site/index.html` → plus aucun reste non voulu de l'exemple.
 5. `python3 scripts/verifier_anglais.py site` → en anglais, seuls des noms propres et des libellés de données restent en français.
 6. Après `appliquer_identite.py` : lire `identite-rapport.md` (contrastes ajustés, polices refusées).
+7. `python3 scripts/test_injection.py site` → « Test d'injection réussi ». Il piège toutes les données
+   (balises, attributs, liens « javascript: », lien envoyé à un visiteur), parcourt le site dans un vrai
+   navigateur et vérifie qu'aucun code ne s'exécute ni ne s'affiche. Environ 5 minutes. À relancer après
+   toute modification de `site/index.html`.
 
 ## Accessibilité : la partie qu'aucun outil ne vérifie (RGAA 4.1)
 Un outil automatique couvre environ un tiers des critères. À faire à la main, sur ordinateur et téléphone :
@@ -56,6 +60,38 @@ Un outil automatique couvre environ un tiers des critères. À faire à la main,
   que des noms de variables.
 - `REFERENT_MAIL` = boîte du porteur (pas l'adresse personnelle de la personne qui a fabriqué le site).
 - `robots.txt` et balises « noindex » tant que le porteur n'a pas validé (`pages_indexables.py` sans `--ouvert`).
+
+## Sécurité : ce qui protège le visiteur et le porteur
+Le site n'a ni compte, ni mot de passe, ni base de données, ni formulaire enregistré : il n'y a rien à voler.
+Le risque réel est ailleurs : qu'une donnée venue d'une source extérieure contienne du code, ou qu'une clé fuite.
+Trois barrières indépendantes, chacune suffisante seule (vérifié par `test_injection.py`) :
+1. **À l'entrée** : toute donnée chargée passe par `sain()` (page) et `journal.assainir()` (robot) :
+   plus de balise, plus de guillemet droit, plus d'adresse « javascript: ».
+2. **À l'affichage** : tout texte passe par `esc()`, tout lien issu des données par `lienOK()` (http ou https seulement).
+3. **Dans le navigateur** : la politique de contenu (CSP) interdit tout gestionnaire d'événement écrit dans le HTML
+   (`script-src-attr 'none'`) et tout appel vers un serveur non prévu. Ne jamais écrire `onclick="…"` dans la page :
+   utiliser `addEventListener`.
+
+Règles pour toute évolution :
+- une nouvelle donnée affichée = `esc()` ; un nouveau lien = `lienOK()` ; un nouveau fichier chargé = `.then(x=>sain(x))` ;
+- côté robot : clé lue par `journal.secret()`, message d'erreur passé par `journal.propre()` (le bilan `etat.json` est public),
+  données écrites après `journal.assainir()`, adresse web gardée par `journal.lien()` ;
+- tâche de nuit : droits au minimum par étape, actions épinglées sur leur empreinte, aucune valeur calculée collée
+  dans une commande (elle passe par une variable), aucun déclencheur `pull_request` (les clés ne doivent jamais
+  être accessibles à du code proposé par un inconnu) ;
+- un emblème SVG fourni par le porteur est refusé s'il contient du script (`appliquer_identite.py`).
+
+Réglages du compte GitHub, à faire une fois par le porteur (aucun script ne peut le faire à sa place) :
+- double authentification sur le compte : c'est la vraie porte d'entrée du site ;
+- Settings → Code security : activer « Secret scanning » et « Push protection » (gratuit sur un dépôt public),
+  et « Private vulnerability reporting » ;
+- Settings → Actions → General : « Allow actions created by GitHub » seulement, et droits par défaut en lecture seule ;
+- peu de personnes avec le droit d'écrire dans le dépôt ; une clé vue ailleurs que dans les secrets se renouvelle.
+
+Limites connues de l'hébergement GitHub Pages : pas d'en-têtes HTTP de sécurité réglables (la politique de contenu
+est dans la page ; l'interdiction d'affichage dans un cadre n'est pas possible) ; tous les sites d'un même compte
+partagent la même adresse de base, donc les mêmes préférences locales du navigateur. Un nom de domaine propre au
+site règle ce second point.
 
 ## Après publication
 - L'adresse publique s'ouvre ; le premier passage du robot est vert ; `etat.json` montre les sources à jour.

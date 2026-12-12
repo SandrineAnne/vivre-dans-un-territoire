@@ -32,7 +32,7 @@ DEP = CFG["dep"]
 def log(*a): print("·", *a, flush=True)
 def get(url, tries=6, raw=False, timeout=120):
     for i in range(tries):
-        r = subprocess.run(["curl", "-s", "-L", "-m", str(timeout), "-A", "CD45-prototype/1.0", url], capture_output=True)
+        r = subprocess.run(["curl", "-s", "-L", "-m", str(timeout), "-A", "vivre-dans-un-territoire/1.0", url], capture_output=True)
         if r.stdout:
             if raw: return r.stdout
             try: return json.loads(r.stdout)

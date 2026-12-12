@@ -125,6 +125,20 @@ contact avec les nouveaux habitants, la relecture et l'entretien.
 | Créer le compte GitHub du territoire, reprendre le dépôt, adresse à son nom | ½ journée |
 | Relecture technique par la DSI, déclaration d'accessibilité | 1 à 2 jours |
 
+## Sécurité : vérifiée, pas supposée
+
+Le site n'a ni compte, ni mot de passe, ni base de données : il n'y a rien à voler. Le vrai risque
+est qu'une donnée publique contienne un jour du code, ou qu'une clé d'accès fuite. Le commun fournit :
+
+- **trois barrières indépendantes** contre le code injecté : données assainies à l'entrée, échappées
+  à l'affichage, et politique de contenu du navigateur ;
+- **un test qui le prouve** : `scripts/test_injection.py` piège les 40 000 textes du site, le parcourt
+  dans un vrai navigateur et échoue si le moindre code s'exécute ;
+- **un robot prudent** : clés jamais écrites ni renvoyées ailleurs, droits au minimum, actions
+  épinglées, contrôle avant chaque publication.
+
+Détail et signalement d'un problème : [SECURITY.md](SECURITY.md).
+
 ## Ce que ça coûte vraiment
 
 | Poste | Coût |

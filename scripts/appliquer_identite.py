@@ -12,6 +12,7 @@
 Bibliothèque standard uniquement. --essai : rapport seulement, page non modifiée.
 """
 import colorsys, json, os, re, sys
+import html as html_mod
 
 # Couleurs du gabarit (exemple des Loges) -> rôle
 GABARIT = {
@@ -199,7 +200,7 @@ def main():
     m = re.search(r'(<a class="logo"[^>]*>\s*)(<svg.*?</svg>)', html, flags=re.S)
     if logo.get("fichier") and logo.get("accord"):
         if os.path.exists(os.path.join(dossier_site, logo["fichier"])) and m:
-            html = html[:m.start(2)] + f'<img src="{logo["fichier"]}" alt="" width="42" height="42" style="object-fit:contain">' + html[m.end(2):]
+            html = html[:m.start(2)] + f'<img src="{html_mod.escape(logo["fichier"], quote=True)}" alt="" width="42" height="42" style="object-fit:contain">' + html[m.end(2):]
             rap.append(f"- ✓ logo inséré ({logo['fichier']}) — accord : {logo['accord']}")
         else:
             rap.append(f"- ⚠ logo {logo['fichier']} introuvable dans site/ : emblème conservé.")
@@ -209,6 +210,10 @@ def main():
         f = os.path.join(os.path.dirname(os.path.abspath(cfg_path)), ident["emblème_svg"])
         if m and os.path.exists(f):
             svg = re.sub(r"<\?xml.*?\?>", "", open(f, encoding="utf-8").read()).strip()
+            # Sécurité : un SVG peut embarquer du script. On refuse tout ce qui peut en exécuter.
+            if re.search(r"<\s*(script|foreignObject|iframe|object|embed|use\b[^>]*https?:)|\son\w+\s*=|javascript:|<!ENTITY", svg, flags=re.I):
+                sys.exit(f"Emblème refusé ({ident['emblème_svg']}) : il contient du script ou un contenu externe. "
+                         "Exportez un SVG « simple » (formes et couleurs seulement) depuis votre logiciel de dessin.")
             svg = re.sub(r"<svg", '<svg width="42" height="42" aria-hidden="true"', svg, count=1)
             html = html[:m.start(2)] + svg + html[m.end(2):]
             rap.append(f"- ✓ emblème original remplacé par {ident['emblème_svg']}")

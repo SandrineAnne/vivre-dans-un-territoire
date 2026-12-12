@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Le circuit des données d'un site « Vivre dans… »</title>
-<desc id="d">24 sources publiques ouvertes alimentent le site. 20 sont photographiées à la construction, 4 sont relues chaque nuit par un robot qui contrôle, publie un bilan et prévient les gestionnaires. Le site affiche chaque donnée avec sa source. Ce que les données ne disent pas reste confié à un référent humain.</desc>
+<desc id="d">24 sources publiques ouvertes alimentent le site. 20 sont photographiées à la construction, 4 sont relues chaque nuit par un robot qui contrôle, publie un bilan et prévient les gestionnaires. Le site affiche chaque donnée avec sa source. Ce que les données ne disent pas (places en crèche, médecins qui acceptent de nouveaux patients, logements) fait l'objet d'un renvoi vers le bon interlocuteur ; demain, une liste tenue par les agents pourrait être relue chaque nuit.</desc>
 <rect width="1200" height="660" fill="#f9f6ee"/>
 <text x="40" y="52" font-size="28" font-weight="700" fill="#0b5a40">Les données, le cœur du commun</text>
 <text x="40" y="82" font-size="16" fill="#5b5a54">24 sources publiques, gratuites, citées · 0 donnée personnelle · contrôlées avant chaque publication</text>
@@ -71,17 +71,18 @@
 <text x="862" y="278">les moteurs et les assistants d'IA</text>
 <text x="862" y="310">Chaque bloc dit d'où vient sa donnée</text>
 <text x="862" y="330">(« Voir d'où viennent les données »)</text>
-<text x="862" y="362">Les Coulisses : sources, fraîcheur,</text>
-<text x="862" y="382">bilan de la nuit, coûts, limites</text>
+<text x="862" y="362">Quand la donnée n'existe pas :</text>
+<text x="862" y="382">un renvoi vers le bon interlocuteur</text>
 </g>
 
-<rect x="842" y="456" width="318" height="150" rx="16" fill="#fff4d6" stroke="#e0b44a"/>
+<rect x="842" y="452" width="318" height="176" rx="16" fill="#fff4d6" stroke="#e0b44a"/>
 <text x="862" y="486" font-size="17" font-weight="700" fill="#6b4b00">Ce qu'aucune donnée ne dit</text>
 <g font-size="14" fill="#3a2a1c">
-<text x="862" y="514">Médecins prenant de nouveaux patients</text>
-<text x="862" y="538">Places libres en crèche</text>
-<text x="862" y="562">Logements à louer à l'année</text>
-<text x="862" y="586">→ un référent humain, nommé</text>
+<text x="862" y="510">👶 Places en crèche → monenfant.fr</text>
+<text x="862" y="532">🩺 Médecin traitant → 36 46, CPTS</text>
+<text x="862" y="554">🔑 Logements → référent du territoire</text>
+<text x="862" y="582" font-weight="700" fill="#6b4b00">Demain : une liste tenue par les</text>
+<text x="862" y="602" font-weight="700" fill="#6b4b00">agents, relue chaque nuit</text>
 </g>
-<text x="40" y="640" font-size="12" fill="#5b5a54">Licences : Licence Ouverte 2.0 (État et opérateurs), ODbL (OpenStreetMap), CC BY / BY-SA (photos), conditions France Travail. Détail : references/sources.md</text>
+<text x="40" y="648" font-size="12" fill="#5b5a54">Licences : Licence Ouverte 2.0 (État et opérateurs), ODbL (OpenStreetMap), CC BY / BY-SA (photos), conditions France Travail. Détail : references/sources.md</text>
 </svg>

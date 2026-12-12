@@ -22,6 +22,10 @@ Rien n'est publié sans les contrôles suivants. Un doute est signalé au porteu
    navigateur et vérifie qu'aucun code ne s'exécute ni ne s'affiche. Environ 5 minutes. À relancer après
    toute modification de `site/index.html`.
 
+8. `python3 scripts/verifier_recit.py site/index.html --identite outils/identite.json` → aucun cliché ;
+   chaque superlatif est prouvé par une source ou retiré ; aucune phrase de commune passe-partout.
+   Puis les trois tests humains de `recit.md` : voix haute, lecteur pressé, relecture par des habitants.
+
 ## Accessibilité : la partie qu'aucun outil ne vérifie (RGAA 4.1)
 Un outil automatique couvre environ un tiers des critères. À faire à la main, sur ordinateur et téléphone :
 - **Clavier seul** : tout le parcours (5 questions → guide → carte → adresse → fiche → mentions légales) se

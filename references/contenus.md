@@ -1,5 +1,7 @@
 # Adapter la page et écrire les contenus
 
+Avant d'écrire : la méthode du récit (axe, tension, détail juste, six tests) est dans `recit.md`.
+
 ## Règles d'écriture (non négociables)
 - **Professionnel, nuancé, équilibré.** Chaque atout a sa contrepartie honnête quand elle existe
   (« pas de gare dans la communauté », « trouver un médecin traitant peut prendre du temps »,

@@ -45,6 +45,9 @@ Avant de commencer : `python3 scripts/prerequis.py`.
    ne montre aux visiteurs que les mentions légales, les sources et la date des données.
 4. **Récit professionnel, nuancé, équilibré** : atouts ET contraintes, faits vérifiés et sourcés,
    aucun superlatif invérifiable, rien qui dénigre un autre territoire (`references/contenus.md`).
+   Un récit singulier, écrit comme par un story-teller : axe, tension, détail juste, scène plutôt
+   qu'adjectif, test de substitution (`references/recit.md`). Le récit reste un métier : quand le
+   porteur a des professionnels de l'attractivité ou de la communication, ils ont le dernier mot.
 5. **Jamais de clé ou de secret dans un fichier** : uniquement dans les secrets GitHub. Une clé
    vue dans une conversation se renouvelle.
 6. **Accessibilité RGAA dès la fabrication** : aucune publication avec une non-conformité
@@ -105,11 +108,15 @@ web, logo non inséré faute d'accord). Chercher la « signature » du territoir
 publiques (`references/identite.md` § 4) pour nourrir le récit, sans rien publier d'invérifié.
 
 ### 5. Adapter les contenus
+D'abord le récit : remplir le carnet de récit `outils/recit.md` (axe, tension, lecteur, détails justes,
+une ligne par commune) et le faire valider par le porteur (`references/recit.md`).
 Inventaire dans `references/contenus.md` : textes des communes, pôles et choix « ce qui compte »,
 thèmes, faits insolites, aventures et quiz, escales de la visite, guide du gestionnaire, mentions légales,
 dictionnaire anglais. Cadrage de la carte, couleurs des EPCI, nombres de communes et d'adresses
 sont calculés. Photos et vues 360° libres : `scripts/photos.py`.
-Puis `python3 scripts/reperer_restes.py DEPOT/site/index.html` jusqu'à zéro reste non voulu.
+Puis `python3 scripts/reperer_restes.py DEPOT/site/index.html` jusqu'à zéro reste non voulu, et
+`python3 scripts/verifier_recit.py DEPOT/site/index.html --identite outils/identite.json` : aucun cliché,
+chaque superlatif prouvé ou retiré, chaque phrase de commune qui ne pourrait parler que d'elle.
 
 ### 6. Robot de nuit
 `python3 scripts/generer_workflow.py DEPOT "Vivre dans …" https://compte.github.io/depot/`

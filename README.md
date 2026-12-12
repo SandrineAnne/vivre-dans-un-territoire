@@ -185,7 +185,10 @@ récit, son identité, son accueil humain.
 - une carte IGN, une visite à 360°, le quotidien par thème, l'emploi, un mode enfants ;
 - une page par commune, lisible par les moteurs de recherche et les assistants d'IA ;
 - une mise à jour automatique chaque nuit, contrôlée avant publication, avec alerte si une source flanche ;
-- un hébergement gratuit (GitHub Pages) que le porteur reprend seul ; coûts réels détaillés dans le guide du gestionnaire.
+- un hébergement gratuit (GitHub Pages) que le porteur reprend seul ; coûts réels détaillés dans le guide du gestionnaire ;
+- une méthode de récit de niveau professionnel (axe, tension, détail juste, scène plutôt qu'adjectif) avec
+  un carnet de récit à faire valider et un contrôle des clichés, des superlatifs et des phrases passe-partout.
+  L'attractivité et le récit restent des métiers : la méthode leur donne une base, elle ne les remplace pas.
 
 ## Avec quel assistant d'IA ? Avec n'importe lequel, ou sans
 La méthode est rédigée au format ouvert **Agent Skills** (`SKILL.md` + `scripts/` + `references/` +
@@ -237,7 +240,7 @@ Python 3.10+, git, un compte GitHub. Facultatif : Pillow, shapely, Playwright + 
 ```
 SKILL.md        la méthode, étape par étape
 AGENTS.md       consignes pour tout agent d'IA
-references/     sources, construction, identité, contenus, robot et autonomie, indexation,
+references/     sources, construction, identité, récit, contenus, robot et autonomie, indexation,
                 vérification, dépendances
 scripts/        téléchargement, construction, identité, pages par commune, contrôles, robot de nuit
 assets/gabarit/ le site d'exemple complet (les Loges) et le modèle de README du site

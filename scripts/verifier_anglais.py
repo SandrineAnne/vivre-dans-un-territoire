@@ -5,7 +5,7 @@
 
 À chaque texte signalé : ajouter sa traduction dans const EN (clé = texte français exact),
 ou un motif dans const ENRX s'il contient des nombres ou des noms. Les noms propres et les
-libellés des données officielles peuvent rester en français. Coulisses et mentions légales :
+libellés des données officielles peuvent rester en français. Mentions légales :
 en français seulement (data-fr-seul, lang="fr"), annoncé en anglais.
 """
 import asyncio, functools, http.server, socketserver, threading, sys, re, collections
@@ -23,7 +23,7 @@ async def main():
         await pg.goto(B+"#accueil");await pg.wait_for_timeout(2000)
         await pg.click("#btnLang");await pg.wait_for_timeout(1000)
         res=collections.OrderedDict()
-        for v in ["accueil","visite","ma-carte","quotidien","travailler","insolite","coulisses"]:
+        for v in ["accueil","visite","ma-carte","quotidien","travailler","insolite"]:
             await pg.evaluate(f"location.hash='#{v}'");await pg.wait_for_timeout(1500)
             if v=="ma-carte":
                 await pg.evaluate("""fetch('adresses.json').then(r=>r.json()).then(a=>{const s=a.s.find(x=>x[4]&&x[4].length);const c=D.communes.find(x=>x.i===a.c[s[0]]);document.querySelector('#qMap').value=s[4][0]+' '+s[1]+' '+c.n;document.querySelector('#qMap').dispatchEvent(new Event('input'))})""")

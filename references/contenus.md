@@ -26,7 +26,7 @@ Les numéros de ligne sont ceux du gabarit (les Loges) ; chercher par le nom de 
 | En-tête (`header`) | Nom du site, sous-titre | Texte du territoire. |
 | Bandeau prototype (`.proto`) | « à valider par … » | Nom du porteur. |
 | Accueil `section.hero` | Titre, accroche, mots qui tournent (`mots` dans le script « VIVANT »), indice | Accroche propre au territoire, nuancée. |
-| `section.bandeau` (`.bphotos`) | 5 photos et légendes | `scripts/photos.py commons …` ; crédits dans les Coulisses. |
+| `section.bandeau` (`.bphotos`) | 5 photos et légendes | `scripts/photos.py commons …` ; crédits sous chaque photo et dans les mentions légales. |
 | Portes d'entrée (`.portes`) | 3 cartes | Libellés seulement. |
 | 5 questions (`.q`, `data-q`, `data-v`) | Q3 « Où allez-vous travailler ? » : une puce par pôle d'emploi ; Q4 « Ce qui compte » | Les valeurs `data-v` de Q3 doivent exister dans `POLE` ; celles de Q4 sont lues par le calcul des communes recommandées (chercher `orleans`, `foret`, `loire`, `train`, `sansvoiture`, `campagne`, `ville`). Renommer en cohérence. |
 | `const TXT` (~l. 610) | Une phrase par commune | Écrire, vérifier, nuancer (20 phrases pour l'exemple). |
@@ -36,14 +36,12 @@ Les numéros de ligne sont ceux du gabarit (les Loges) ; chercher par le nom de 
 | `const POLE` (~l. 1060) | Coordonnées des pôles de Q3 | Une entrée par puce de Q3. |
 | `const THEMES` (~l. 1135) | 7 thèmes du Quotidien, puces de texte | Réécrire avec les services réels du territoire. |
 | `const ILL`, `const INS` (~l. 1179-1189) | Illustrations et faits insolites | 8 à 10 faits vérifiés, source sous chaque fait. |
-| `const SOURCES` (~l. 1208) | Tableau des sources des Coulisses | Mettre à jour si une source change. |
-| `const MEP` (~l. 1240) | Ce que le porteur tient à jour | Adapter au porteur. |
 | `const AVENT`, `const QUIZ` (~l. 1372-1373) | Mode enfants : 10 aventures, 5 questions | Lieux réels, questions vérifiées. |
 | `REFERENT_MAIL` | Destinataire des e-mails « Écrire au référent » et « Signaler une erreur » | Boîte fonctionnelle du porteur. |
 | Script « VIVANT » (`OU`, `NAV`, `CH`, `PO`) | « En ce moment dans … », émojis des choix | Nom du territoire, émojis des nouvelles puces. |
-| Coulisses (`#v-coulisses`) | Hébergement, coûts, autonomie, porteur | Nom du porteur, adresse du site existant, sous-adresse. |
+| `GUIDE-GESTIONNAIRE.md` (dans le dépôt, pas sur le site) | Suivi de chaque nuit, sources branchées, ce que le porteur tient à jour, limites, autonomie, coûts | Nom du porteur, adresse du site existant, sous-adresse, liste des sources et de ce que le porteur tient à jour. |
 | Mentions légales (`dialog#mentions`) | Nature du site, éditeur, données personnelles | Porteur, sans mention du réalisateur. |
-| `const EN`, `const ENRX` | Version anglaise : dictionnaire (clé = texte français exact) et motifs pour les textes calculés (nombres, dates, communes) ; traduction appliquée aussi aux textes affichés après coup | **Toute phrase française modifiée doit l'être aussi dans sa clé.** Puis `python3 scripts/verifier_anglais.py site` : seuls les noms propres et libellés des données officielles peuvent rester en français. Coulisses et mentions : français seulement (`data-fr-seul`, `lang="fr"`), annoncé en anglais. |
+| `const EN`, `const ENRX` | Version anglaise : dictionnaire (clé = texte français exact) et motifs pour les textes calculés (nombres, dates, communes) ; traduction appliquée aussi aux textes affichés après coup | **Toute phrase française modifiée doit l'être aussi dans sa clé.** Puis `python3 scripts/verifier_anglais.py site` : seuls les noms propres et libellés des données officielles peuvent rester en français. Mentions légales : français seulement (`data-fr-seul`, `lang="fr"`), annoncé en anglais. |
 | `<meta http-equiv="Content-Security-Policy">` | Sources autorisées | Ajouter un domaine seulement si le navigateur doit l'appeler. |
 
 ### Calculé automatiquement (ne pas réécrire à la main)

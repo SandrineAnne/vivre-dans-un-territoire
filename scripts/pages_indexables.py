@@ -111,7 +111,7 @@ def tete(titre, desc, chemin, jsonld):
 def pied():
     return f"""<footer><p>Site du territoire proposé par {e(PORTEUR)}. Données publiques ouvertes (Base adresse nationale, IGN, Insee,
 Éducation nationale, Annuaire santé, DGFiP DVF, carte des loyers, Arcep, Géorisques, service-public.fr, OpenStreetMap ODbL),
-mises à jour le {date_fr(MAJ)}. Détail des sources et de leur fraîcheur dans les Coulisses du site.</p></footer></body></html>"""
+mises à jour le {date_fr(MAJ)}. Détail des sources dans les mentions légales du site.</p></footer></body></html>"""
 
 
 def page_commune(c):

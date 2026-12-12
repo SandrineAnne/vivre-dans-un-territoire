@@ -24,7 +24,7 @@ Rien n'est publié sans les contrôles suivants. Un doute est signalé au porteu
 
 ## Accessibilité : la partie qu'aucun outil ne vérifie (RGAA 4.1)
 Un outil automatique couvre environ un tiers des critères. À faire à la main, sur ordinateur et téléphone :
-- **Clavier seul** : tout le parcours (5 questions → guide → carte → adresse → fiche → Coulisses) se
+- **Clavier seul** : tout le parcours (5 questions → guide → carte → adresse → fiche → mentions légales) se
   fait avec Tab, Entrée, Espace, Échap ; l'ordre de passage est logique ; la carte n'est jamais le seul
   moyen d'accéder à une information (la liste de résultats la double).
 - **Lecteur d'écran** (NVDA + Firefox, VoiceOver sur iPhone) : nom des boutons, annonce des résultats,
@@ -45,7 +45,8 @@ Un outil automatique couvre environ un tiers des critères. À faire à la main,
 - Carte : contour du territoire, pictogrammes, vue aérienne, boutons 📍 🏠 ⛶.
 - Une commune au hasard : textes justes, école et collège de secteur plausibles ; sa page
   `communes/<commune>/` dit la même chose que la carte.
-- Coulisses : sources, état des données, coûts, porteur ; aucune mention du réalisateur.
+- Mentions légales : porteur, sources et licences, date des données ; aucune mention du réalisateur.
+- `GUIDE-GESTIONNAIRE.md` : sources, ce que le porteur tient à jour, coûts. Aucun contenu de gestion sur le site.
 - Version anglaise : pas de phrase restée en français dans les rubriques principales.
 
 ## Contenus

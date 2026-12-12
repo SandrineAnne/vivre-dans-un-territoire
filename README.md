@@ -71,12 +71,10 @@ La carte montre le contour du territoire, des pictogrammes regroupés, le Plan I
 
 ![Trois écrans sur téléphone : accueil, analyse d'une adresse, mode sombre](docs/telephones.webp)
 
-**Les Coulisses, pour les élus et les gestionnaires** : d'où vient chaque donnée, ce qu'il reste à tenir à
-la main, les limites, les coûts réels, et le bilan public de chaque nuit, source par source.
-
-![Les Coulisses : le principe en trois blocs](docs/coulisses.webp)
-
-![Bilan de la nuit et corrections locales en attendant que la source officielle se mette à jour](docs/bilan-nuit.webp)
+**Un guide du gestionnaire, hors du site** : d'où vient chaque donnée, ce qu'il reste à tenir à la main,
+les limites, les coûts réels et le suivi de chaque nuit, source par source, sont dans le dépôt
+(`GUIDE-GESTIONNAIRE.md`). Un site statique est entièrement public : rien de destiné aux gestionnaires
+n'y est mis. Les visiteurs ne voient que les mentions légales, les sources et la date des données.
 
 **Travailler ici** : entreprises qui recrutent et événements emploi repris chaque nuit de France Travail ;
 les offres d'emploi s'afficheront ici dès que l'accès à l'API sera accordé.
@@ -118,7 +116,7 @@ contact avec les nouveaux habitants, la relecture et l'entretien.
 
 | Reste au territoire (personne ne peut le faire à sa place) | Temps indicatif |
 |---|---|
-| Adapter et valider les textes (communes, thèmes, faits insolites, Coulisses) | 1 à 3 jours |
+| Adapter et valider les textes (communes, thèmes, faits insolites, guide du gestionnaire) | 1 à 3 jours |
 | Identité : couleurs, polices, accord pour le logo | quelques heures, une fois la charte obtenue |
 | Nommer un référent et une boîte de contact | une décision |
 | Demander les accès France Travail (offres d'emploi) et DATAtourisme | 1 heure, puis délai de validation |
@@ -171,7 +169,7 @@ récit, son identité, son accueil humain.
 - une carte IGN, une visite à 360°, le quotidien par thème, l'emploi, un mode enfants ;
 - une page par commune, lisible par les moteurs de recherche et les assistants d'IA ;
 - une mise à jour automatique chaque nuit, contrôlée avant publication, avec alerte si une source flanche ;
-- un hébergement gratuit (GitHub Pages) que le porteur reprend seul ; coûts réels détaillés dans le site.
+- un hébergement gratuit (GitHub Pages) que le porteur reprend seul ; coûts réels détaillés dans le guide du gestionnaire.
 
 ## Avec quel assistant d'IA ? Avec n'importe lequel, ou sans
 La méthode est rédigée au format ouvert **Agent Skills** (`SKILL.md` + `scripts/` + `references/` +

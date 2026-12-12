@@ -22,7 +22,7 @@ def opt(nom, defaut):
 AXE = opt("--axe", next((p for p in ("node_modules/axe-core/axe.min.js", "/tmp/axe/node_modules/axe-core/axe.min.js")
                          if os.path.exists(p)), ""))
 RAPPORT = opt("--rapport", "audit-accessibilite.md")
-VUES = ["accueil", "visite", "ma-carte", "quotidien", "travailler", "insolite", "coulisses"]
+VUES = ["accueil", "visite", "ma-carte", "quotidien", "travailler", "insolite"]
 REGLES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
 

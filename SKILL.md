@@ -23,9 +23,11 @@ Avant de commencer : `python3 scripts/prerequis.py`.
 - Un site statique (ni serveur, ni base de données, ni cookie) : accueil personnalisé en 5 questions,
   analyse d'une adresse (écoles et collège de secteur, santé, commerces, cars, trains, trajets,
   risques, fibre, prix), carte (Plan IGN, vue aérienne), quotidien par thème, emploi, visite 360°,
-  territoire insolite, mode enfants, version anglaise, coulisses (sources, état des données, coûts),
+  territoire insolite, mode enfants, version anglaise, mentions légales et sources,
   installation sur l'écran d'accueil et consultation hors ligne.
 - Une page par commune, lisible par les moteurs de recherche et les assistants d'IA.
+- Un **guide du gestionnaire** (`GUIDE-GESTIONNAIRE.md`, dans le dépôt, jamais sur le site) : suivi de
+  chaque nuit, ce que le porteur tient à jour, limites, autonomie, tous les coûts.
 - Un robot de nuit (GitHub Actions, gratuit) : tourisme, santé, emploi relus chaque nuit,
   contrôle avant publication, bilan source par source, alerte aux gestionnaires.
 - Un dépôt que le porteur (intercommunalité, association d'entreprises…) reprend seul.
@@ -37,7 +39,10 @@ Avant de commencer : `python3 scripts/prerequis.py`.
 2. **Aucun service tiers au chargement** : polices, bibliothèques et tuiles de la vue d'ensemble
    auto-hébergées. Seule exception : les fonds IGN en zoom et en vue aérienne.
 3. **Le porteur est autonome** : ni le réalisateur ni aucun organisme tiers n'apparaît comme
-   hébergeur, éditeur ou mainteneur. Les Coulisses détaillent tous les coûts.
+   hébergeur, éditeur ou mainteneur. Le guide du gestionnaire détaille tous les coûts.
+   **Rien de destiné aux gestionnaires n'est mis sur le site** : un site statique (GitHub Pages ou autre)
+   est entièrement public, un lien caché ou un mot de passe en JavaScript ne protège rien. Le site
+   ne montre aux visiteurs que les mentions légales, les sources et la date des données.
 4. **Récit professionnel, nuancé, équilibré** : atouts ET contraintes, faits vérifiés et sourcés,
    aucun superlatif invérifiable, rien qui dénigre un autre territoire (`references/contenus.md`).
 5. **Jamais de clé ou de secret dans un fichier** : uniquement dans les secrets GitHub. Une clé
@@ -73,6 +78,7 @@ DEPOT/
   robot/       ← copie de scripts/robot/ (+ pages_indexables.py, publication.json : étape 7)
   outils/      ← construire.py, telecharger_departement.py, photos.py, territoire.json, identite.json
   README.md    ← assets/gabarit/README.md, champs {{…}} remplis
+  GUIDE-GESTIONNAIRE.md ← assets/gabarit/GUIDE-GESTIONNAIRE.md, adapté au porteur
   LICENSE      ← EUPL 1.2 (code) ; contenus et données : licences d'origine
   .gitignore   ← assets/gabarit/gitignore.txt
 ```
@@ -100,7 +106,7 @@ publiques (`references/identite.md` § 4) pour nourrir le récit, sans rien publ
 
 ### 5. Adapter les contenus
 Inventaire dans `references/contenus.md` : textes des communes, pôles et choix « ce qui compte »,
-thèmes, faits insolites, aventures et quiz, escales de la visite, Coulisses, mentions légales,
+thèmes, faits insolites, aventures et quiz, escales de la visite, guide du gestionnaire, mentions légales,
 dictionnaire anglais. Cadrage de la carte, couleurs des EPCI, nombres de communes et d'adresses
 sont calculés. Photos et vues 360° libres : `scripts/photos.py`.
 Puis `python3 scripts/reperer_restes.py DEPOT/site/index.html` jusqu'à zéro reste non voulu.

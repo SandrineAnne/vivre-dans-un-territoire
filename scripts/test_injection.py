@@ -33,7 +33,7 @@ LIENS = ["javascript:window.__piege=(window.__piege||0)+100//", "java\tscript:wi
 # Les codes (INSEE, identifiants, dates, types) ne sont pas piégés : ils servent de clés et casseraient le site.
 CODE = re.compile(r"^([a-z0-9_\-]{0,16}|[A-Z0-9]{1,10}|TAD [\d\-]+|\d[\dAB]\d{3}|\d{4}-\d\d-\d\d.*|[\d\s.+:]+)$")
 GEO = {"Feature", "FeatureCollection", "Polygon", "MultiPolygon", "LineString", "MultiLineString", "Point"}
-VUES = ["accueil", "visite", "ma-carte", "quotidien", "travailler", "insolite", "coulisses"]
+VUES = ["accueil", "visite", "ma-carte", "quotidien", "travailler", "insolite"]
 
 
 def copie_piegee(mode):

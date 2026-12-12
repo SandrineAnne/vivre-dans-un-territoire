@@ -6,16 +6,18 @@ Le visiteur tape sa future adresse : écoles et collège de secteur, santé, com
 
 Site réalisé avec la skill libre « Vivre dans un territoire » (commun numérique, licence EUPL 1.2).
 
+> **Gestionnaires** : le mode d'emploi complet (suivi de chaque nuit, ce qu'il faut tenir à jour, limites, coûts) est dans [GUIDE-GESTIONNAIRE.md](GUIDE-GESTIONNAIRE.md). Il n'est pas visible sur le site.
+
 ## Comment ça marche
 
 - `site/` : le site, uniquement des fichiers fixes (aucun serveur, aucune base de données, aucun service tiers).
 - `robot/` : scripts Python (bibliothèque standard seulement) qui relisent chaque nuit les sources ouvertes.
-- `.github/workflows/mise-a-jour.yml` : chaque nuit, GitHub lance les scripts, enregistre les données du jour et publie le site sur GitHub Pages. Si une source ne répond pas, la version de la veille est gardée et le bilan de la nuit (`site/etat.json`) l'indique dans l'onglet « Coulisses » du site.
+- `.github/workflows/mise-a-jour.yml` : chaque nuit, GitHub lance les scripts, enregistre les données du jour et publie le site sur GitHub Pages. Si une source ne répond pas, la version de la veille est gardée et le bilan de la nuit (`site/etat.json`) l'indique dans le récapitulatif de la nuit (onglet **Actions**).
 - `outils/` : configuration du territoire et programme qui construit les données de référence (à relancer une à deux fois par an). Ils ne tournent pas sur GitHub.
 
 ## Être prévenu quand des données ne sont plus mises à jour
 
-Chaque nuit, le robot écrit un bilan source par source (mise à jour ou non, pourquoi, que faire), affiché en tête de l'onglet « Coulisses ». Si une même source échoue **deux nuits de suite**, il ouvre une fiche « Données non mises à jour » dans l'onglet **Issues**, la tient à jour, puis la ferme seule quand tout est revenu.
+Chaque nuit, le robot écrit un bilan source par source (mise à jour ou non, pourquoi, que faire), visible dans l'onglet **Actions** du dépôt (récapitulatif de chaque nuit). Si une même source échoue **deux nuits de suite**, il ouvre une fiche « Données non mises à jour » dans l'onglet **Issues**, la tient à jour, puis la ferme seule quand tout est revenu.
 
 Pour recevoir ces fiches par courriel : avoir un compte GitHub (gratuit), puis bouton **Watch** en haut de la page du dépôt → « Custom » → cocher « Issues ». Chaque gestionnaire le fait pour lui-même.
 
@@ -23,7 +25,7 @@ Pour recevoir ces fiches par courriel : avoir un compte GitHub (gratuit), puis b
 
 Les lieux viennent des sources publiques (Assurance maladie, FINESS, OpenStreetMap…), qui ont parfois des mois de retard sur le terrain. Chaque lieu de la carte a un bouton « Signaler une erreur » qui prépare un e-mail au référent.
 
-Le référent note le changement dans `site/corrections.json` (bouton ✏️ sur GitHub) : action `deplacer` (nouvelle adresse et position) ou `fermer`. Le site applique la correction aussitôt, avec la mention « corrigé par… le… ». Chaque nuit, le robot vérifie si la source a rattrapé son retard ; l'onglet « Coulisses » indique alors « correction à retirer ». Pensez aussi à prévenir le producteur (une fiche OpenStreetMap se corrige en deux minutes ; pour la santé, le professionnel déclare son changement à l'Assurance maladie et à l'ARS).
+Le référent note le changement dans `site/corrections.json` (bouton ✏️ sur GitHub) : action `deplacer` (nouvelle adresse et position) ou `fermer`. Le site applique la correction aussitôt, avec la mention « corrigé par… le… ». Chaque nuit, le robot vérifie si la source a rattrapé son retard ; le bilan de la nuit (onglet **Actions**) indique alors « correction à retirer ». Pensez aussi à prévenir le producteur (une fiche OpenStreetMap se corrige en deux minutes ; pour la santé, le professionnel déclare son changement à l'Assurance maladie et à l'ARS).
 
 ## Reprendre le site en autonomie
 
@@ -33,7 +35,7 @@ Le référent note le changement dans `site/corrections.json` (bouton ✏️ sur
 4. Facultatif : adresse à soi (**Settings → Pages → Custom domain**), après avoir ajouté l'enregistrement demandé chez le gestionnaire du nom de domaine.
 5. Remplacer l'adresse du référent (`REFERENT_MAIL` dans `site/index.html`) par la boîte e-mail du référent accueil.
 
-Le détail de tous les coûts est dans l'onglet « Coulisses » du site.
+Le détail de tous les coûts est dans [GUIDE-GESTIONNAIRE.md](GUIDE-GESTIONNAIRE.md).
 
 ## Réglages (une seule fois)
 
@@ -55,7 +57,7 @@ Onglet **Actions** → « Mise à jour des données et publication » → **Run 
 
 ## Ce que le porteur tient à jour
 
-Textes d'accueil, anecdotes, référents, dates des rencontres, témoignages. Le détail est dans l'onglet « Coulisses » du site.
+Textes d'accueil, anecdotes, référents, dates des rencontres, témoignages. Le détail est dans [GUIDE-GESTIONNAIRE.md](GUIDE-GESTIONNAIRE.md).
 
 ## Sources et licences
 

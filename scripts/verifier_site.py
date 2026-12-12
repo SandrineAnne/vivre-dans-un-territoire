@@ -17,7 +17,7 @@ import asyncio, functools, http.server, json, os, socketserver, sys, threading
 
 SITE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else sys.exit(__doc__)
 CAPT = "--captures" in sys.argv
-VUES = ["accueil", "visite", "ma-carte", "quotidien", "travailler", "insolite", "coulisses"]
+VUES = ["accueil", "visite", "ma-carte", "quotidien", "travailler", "insolite"]
 
 
 def serveur():
@@ -49,7 +49,8 @@ async def main():
         for nom, vp in (("ordinateur", {"width": 1366, "height": 860}), ("téléphone", {"width": 390, "height": 844})):
             pg = await b.new_page(viewport=vp); err = []; csp = []
             pg.on("pageerror", lambda e: err.append(str(e)[:160]))
-            pg.on("console", lambda m: csp.append(m.text[:160]) if "Content Security Policy" in m.text else None)
+            pg.on("console", lambda m: csp.append(m.text[:160]) if "Content Security Policy" in m.text else
+                  err.append(m.text[:160]) if m.type == "error" and "Failed to load resource" not in m.text else None)
             await pg.add_init_script("window.__cls=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true});")
             # 1. accueil + défilement
             await pg.goto(base + "#accueil"); await pg.wait_for_timeout(1500)
@@ -57,6 +58,9 @@ async def main():
                 await pg.mouse.wheel(0, 160); await pg.wait_for_timeout(90)
             await pg.wait_for_timeout(3500)
             cls = await pg.evaluate("window.__cls")
+            # le bandeau « service indisponible » signale une erreur au démarrage, même rattrapée
+            if await pg.evaluate("!!document.querySelector('.panne-totale')"):
+                err.append("bandeau « service momentanément indisponible » affiché : erreur au chargement des données")
             # 2. toutes les rubriques
             for v in VUES:
                 await pg.goto(base + "#" + v); await pg.wait_for_timeout(900)

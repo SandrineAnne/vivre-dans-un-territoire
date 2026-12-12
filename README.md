@@ -94,9 +94,15 @@ territoire. Ici, l'essai sur la CC de la Sologne des Étangs, palette tirée de 
 
 ## Comment ce commun est né
 
-Ce portail a été fabriqué par une agente publique en **environ 3 heures de son temps** pour tout le
-parcours, du premier prototype au commun publié ici, en dialoguant avec un assistant d'IA, à partir de
-données publiques gratuites. Le temps de calcul de la machine s'y ajoute, mais il ne coûte presque rien.
+Ce portail a été fabriqué par une agente publique, en dialoguant avec un assistant d'IA, à partir de
+données publiques gratuites :
+
+- **un premier prototype en une matinée, environ 3 heures** ;
+- **le commun complet en deux jours**, en parallèle d'autres dossiers : deux sites en ligne, robot de
+  nuit, accessibilité, version anglaise, méthode publiée ici.
+
+L'historique des dépôts en garde la trace, date et heure. Le temps de calcul de la machine s'y ajoute,
+mais il ne coûte presque rien.
 
 Le message est simple : un service public numérique utile peut se construire vite et à peu de frais,
 et rester la propriété de la collectivité. Le temps humain doit aller là où il compte : les textes, le

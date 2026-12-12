@@ -106,6 +106,14 @@ avec écoles, santé, gare, commerces et prix ; puis le même site sur télépho
 
 ![Trois écrans sur téléphone aux couleurs de la charte : accueil, adresse, mode sombre](docs/identite-telephones.webp)
 
+**Un récit singulier, pas un dépliant.** La skill écrit avec les techniques d'un story-teller : un axe et
+une tension propres au territoire, la scène plutôt que l'adjectif, le détail juste, la donnée qui raconte,
+et ce qui manque dit honnêtement. Un carnet de récit est validé par le territoire et ses professionnels ;
+`verifier_recit.py` repère clichés, superlatifs sans preuve et phrases qui pourraient parler d'ailleurs
+(`references/recit.md`).
+
+![Ce que la méthode du récit évite et ce qu'elle écrit, ses techniques, ses six tests et le carnet de récit](docs/recit.webp)
+
 ## Comment ce commun est né
 
 Ce portail a été fabriqué par une agente publique, en dialoguant avec un assistant d'IA, à partir de

@@ -26,6 +26,8 @@ photographie faite par `construire.py`, à refaire 1 à 2 fois par an. Risques e
 | Eau du robinet | Hub'eau (qualité de l'eau distribuée) | `hubeau.eaufrance.fr/api/v1/qualite_eau_potable` | Construction | Licence Ouverte 2.0 |
 | Étiquettes énergie | ADEME, DPE logements existants | `data.ademe.fr` (`dpe03existant`, agrégats) | Construction | Licence Ouverte 2.0 |
 | Associations | Répertoire national des associations (ministère de l'Intérieur) | data.gouv « RNA agrégé » (`waldec.parquet`) + nomenclature WALDEC | Construction | Licence Ouverte 2.0 |
+| Prix des carburants, station par station | Ministère de l'Économie (prix-carburants.gouv.fr), jeu « Prix des carburants en France – Flux instantané – v2 » | API tabulaire data.gouv `tabular-api.data.gouv.fr`, ressource `edd67f5b-46d0-4663-9de9-e5db1c880160`, filtre sur la position ; `robot/maj_pratique.py` | **Nuit** (prix masqués après 7 jours sans mise à jour) | Licence Ouverte 2.0 |
+| Défibrillateurs accessibles au public | Géo'DAE, base nationale des défibrillateurs (ministère de la Santé) | API tabulaire data.gouv, ressource `edb6a9e1-2f16-4bbf-99e7-c3eb6b90794c`, commune par commune ; seuls ceux « en fonctionnement » et en accès libre ; `robot/maj_pratique.py` | **Nuit** (remplace la couche OpenStreetMap à la première nuit) | Licence Ouverte 2.0 |
 | Sorties, balades, lieux | DATAtourisme (offices de tourisme) | `api.datatourisme.fr/v1/` (clé) | **Nuit** | Licence Ouverte 2.0 |
 | Agences, entreprises qui recrutent, événements, offres | France Travail | `api.francetravail.io` (OAuth2, application validée) | **Nuit** | conditions France Travail |
 | Photos | Wikimedia Commons | `scripts/photos.py commons` | Construction | CC BY / CC BY-SA (auteur cité) |

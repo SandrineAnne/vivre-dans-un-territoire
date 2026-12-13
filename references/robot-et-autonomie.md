@@ -5,7 +5,8 @@ Chaque nuit, dans l'ordre :
 1. **Contrôle de départ** (`robot/verifier.py`) : si la version enregistrée est abîmée, arrêt sans rien publier.
 2. Ouverture du **bilan de la nuit** (`robot/journal.py` → `site/etat.json`).
 3. Sources : tourisme (`maj_tourisme.py`), France Travail (`maj_francetravail.py`), santé et
-   vérification des corrections locales (`maj_sante.py`), offres détaillées si `FT_OFFRES=oui` (`maj_emploi.py`).
+   vérification des corrections locales (`maj_sante.py`), prix des carburants et défibrillateurs
+   (`maj_pratique.py`, sans clé), offres détaillées si `FT_OFFRES=oui` (`maj_emploi.py`).
    Chaque script garde la version de la veille en cas de panne ou de **baisse anormale**, et note
    source par source : réussite, nombre d'ajouts / retraits / modifications, raison et consigne en cas d'échec.
 4. **Contrôle avant publication** ; s'il échoue, retour à la dernière version publiée (le bilan est gardé).

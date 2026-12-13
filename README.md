@@ -16,7 +16,7 @@ Exemples en ligne (démonstrations, en attente de validation par les territoires
 
 ## Focus : les données
 
-C'est la valeur du commun : **24 sources publiques**, gratuites et citées, réassemblées pour répondre à
+C'est la valeur du commun : **26 sources publiques**, gratuites et citées, réassemblées pour répondre à
 la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que j'ai autour de moi ? »).
 
 ![Le circuit des données : sources ouvertes, robot de nuit, ce que voit l'habitant, ce qu'aucune donnée ne dit](docs/donnees.png)

@@ -17,12 +17,20 @@ Chaque nuit, dans l'ordre :
 
 Plusieurs sites qui partagent les mêmes clés France Travail : horaires décalés d'au moins 15 minutes.
 
+## Publication horaire des contenus (`.github/workflows/contenus.yml`)
+Chaque heure (et sur « Run workflow ») : `robot/maj_contenus.py` relit le document Grist des contenus, contrôle
+chaque valeur, réécrit les blocs de texte et le bloc `contenus` de la page ; `robot/verifier.py` contrôle ; la page
+n'est enregistrée et publiée que si elle a changé. Rien à faire tant que `contenus-grist.json` n'a pas de `doc`.
+Même groupe de publication que le robot de nuit : les deux ne se marchent jamais dessus. Détail :
+`references/contenus-grist.md`.
+
 ## Secrets (Settings → Secrets and variables → Actions)
 | Nom | Type | Contenu |
 |---|---|---|
 | `DATATOURISME_KEY` | Secret | clé DATAtourisme (compte diffuseur gratuit) |
 | `FT_CLIENT_ID`, `FT_CLIENT_SECRET` | Secret | application francetravail.io au nom du porteur |
 | `FT_OFFRES` | Variable | `oui` quand l'accès à l'API Offres d'emploi est accordé |
+| `GRIST_KEY` | Secret, facultatif | clé d'un compte Grist en lecture seule, seulement si le document des contenus n'est pas en lecture publique |
 
 Jamais dans un fichier.
 

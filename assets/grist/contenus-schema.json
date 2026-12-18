@@ -1,0 +1,524 @@
+{
+ "_lisez_moi": "Structure du document Grist des contenus d'un site « Vivre dans… ». Source unique pour scripts/creer_base_contenus.py et pour un assistant qui crée le document avec le connecteur Grist. Les formules « Controle » reprennent exactement les règles de robot/maj_contenus.py : les modifier ensemble.",
+ "pages": {
+  "Textes": "📝 Textes du site",
+  "Communes": "🏘 Phrases des communes",
+  "Rencontres": "📅 Rencontres",
+  "Contacts": "☎ Contacts",
+  "Insolite": "✨ Territoire insolite"
+ },
+ "masquer": {
+  "Textes": [
+   "Ordre",
+   "Cle"
+  ]
+ },
+ "largeurs": {
+  "Textes": {
+   "Emplacement": 260,
+   "Texte": 430,
+   "Anglais": 340,
+   "Controle": 230
+  },
+  "Communes": {
+   "Phrase": 460,
+   "Anglais": 380,
+   "Controle": 220
+  }
+ },
+ "tables": {
+  "Textes": [
+   [
+    "Emplacement",
+    {
+     "type": "Text",
+     "label": "Emplacement",
+     "description": "Où le texte apparaît sur le site. Ne pas modifier : c'est ce qui relie la ligne au site.",
+     "wrap": true,
+     "bold": true
+    }
+   ],
+   [
+    "Texte",
+    {
+     "type": "Text",
+     "label": "Texte",
+     "description": "Le texte affiché sur le site, en français. Texte simple : pas de mise en forme, pas de balise. En ligne moins d'une heure après la modification.",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Controle",
+    {
+     "type": "Text",
+     "label": "Contrôle",
+     "formula": "import re\nD = r\"<[a-zA-Z/!?]|javascript:|vbscript:|data:[a-z0-9.+-]*[/;,]|file:/|\\{\\{|\\$\\{\"\nt = ($Texte or \"\").strip()\nif not t:\n  return \"✔ vide : pastille masquée\" if ($Cle or \"\").endswith(\"_badge\") else \"⚠ vide : le site garde le texte actuel\"\nif re.search(D, t, re.I):\n  return \"⛔ refusé : balise ou code (texte simple seulement)\"\nif len(t) > 900:\n  return \"⛔ refusé : plus de 900 caractères\"\na = ($Anglais or \"\").strip()\nif a and re.search(D, a, re.I):\n  return \"⚠ conforme, mais anglais refusé (balise ou code)\"\nif not a and $Cle != \"accueil.mots\":\n  return \"✔ conforme · anglais à traduire\"\nreturn \"✔ conforme : en ligne dans l'heure\"",
+     "description": "Ce que le robot fera de la ligne. Se met à jour dès la saisie."
+    }
+   ],
+   [
+    "Anglais",
+    {
+     "type": "Text",
+     "label": "Anglais",
+     "description": "Traduction affichée sur la version anglaise. Vide : la version anglaise montre le texte français.",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Longueur",
+    {
+     "type": "Int",
+     "label": "Longueur",
+     "formula": "len($Texte or '')",
+     "description": "Nombre de caractères du texte français."
+    }
+   ],
+   [
+    "Conseil",
+    {
+     "type": "Text",
+     "label": "Longueur conseillée",
+     "description": "Ordre de grandeur pour garder la mise en page.",
+     "wrap": false,
+     "bold": false
+    }
+   ],
+   [
+    "Ordre",
+    {
+     "type": "Int",
+     "label": "Ordre"
+    }
+   ],
+   [
+    "Cle",
+    {
+     "type": "Text",
+     "label": "Clé technique",
+     "description": "Repère utilisé par le robot. Ne jamais modifier.",
+     "wrap": false,
+     "bold": false
+    }
+   ]
+  ],
+  "Communes": [
+   [
+    "Commune",
+    {
+     "type": "Text",
+     "label": "Commune",
+     "description": "Nom exact de la commune, comme sur le site. Ne pas modifier.",
+     "wrap": false,
+     "bold": true
+    }
+   ],
+   [
+    "Phrase",
+    {
+     "type": "Text",
+     "label": "Phrase de présentation",
+     "description": "Une phrase affichée sur la fiche de la commune. Nuancée, vérifiable, sans superlatif. Vide : pas de phrase.",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Controle",
+    {
+     "type": "Text",
+     "label": "Contrôle",
+     "formula": "import re\np = ($Phrase or \"\").strip()\nif not p:\n  return \"— pas de phrase sur la fiche\"\nif re.search(r\"<[a-zA-Z/!?]|javascript:|vbscript:|data:[a-z0-9.+-]*[/;,]|file:/|\\{\\{|\\$\\{\", p, re.I):\n  return \"⛔ refusé : balise ou code\"\nif len(p) > 400:\n  return \"⛔ refusé : plus de 400 caractères\"\nif not ($Anglais or \"\").strip():\n  return \"✔ conforme · anglais à traduire\"\nreturn \"✔ conforme : en ligne dans l'heure\""
+    }
+   ],
+   [
+    "Anglais",
+    {
+     "type": "Text",
+     "label": "Anglais",
+     "description": "",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Longueur",
+    {
+     "type": "Int",
+     "label": "Longueur",
+     "formula": "len($Phrase or '')"
+    }
+   ]
+  ],
+  "Rencontres": [
+   [
+    "Date",
+    {
+     "type": "Date",
+     "label": "Date",
+     "date_format": "DD-MM-YYYY",
+     "description": "Jour de la rencontre. Elle disparaît du site le lendemain."
+    }
+   ],
+   [
+    "Heure",
+    {
+     "type": "Text",
+     "label": "Heure",
+     "description": "Exemple : 18 h 30",
+     "wrap": false,
+     "bold": false
+    }
+   ],
+   [
+    "Commune",
+    {
+     "type": "Choice",
+     "label": "Commune",
+     "choices": "COMMUNES"
+    }
+   ],
+   [
+    "Lieu",
+    {
+     "type": "Text",
+     "label": "Lieu",
+     "description": "Exemple : salle des fêtes",
+     "wrap": false,
+     "bold": false
+    }
+   ],
+   [
+    "Precisions",
+    {
+     "type": "Text",
+     "label": "Précisions",
+     "description": "Une phrase courte : programme, public, ce qu'il faut savoir.",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Inscription",
+    {
+     "type": "Text",
+     "label": "Lien d'inscription",
+     "description": "Adresse commençant par https:// (formulaire, page de la commune…). Facultatif.",
+     "wrap": false,
+     "bold": false,
+     "format": "hyperlink"
+    }
+   ],
+   [
+    "Controle",
+    {
+     "type": "Text",
+     "label": "Contrôle",
+     "formula": "import re\nif not $Date:\n  return \"⛔ date manquante : non publiée\"\npb = \"\"\nfor v, m in (($Heure, 40), ($Lieu, 140), ($Precisions, 300)):\n  if v and (re.search(r\"<[a-zA-Z/!?]|javascript:|vbscript:|data:[a-z0-9.+-]*[/;,]|file:/|\\{\\{|\\$\\{\", v, re.I) or len(v) > m):\n    pb = \" · un champ est refusé (code ou trop long)\"\nl = ($Inscription or \"\").strip()\nif l and not re.match(r\"^https?://[^\\s\\\"'<>]+$\", l, re.I):\n  pb += \" · lien refusé : il doit commencer par https://\"\nif $Date < TODAY():\n  return \"— passée : n'apparaît plus\"\nreturn (\"⚠ affichée\" + pb) if pb else \"✔ affichée sur le site\""
+    }
+   ]
+  ],
+  "Contacts": [
+   [
+    "Ordre",
+    {
+     "type": "Int",
+     "label": "Ordre"
+    }
+   ],
+   [
+    "Afficher",
+    {
+     "type": "Bool",
+     "label": "Afficher sur le site",
+     "toggle": "switch"
+    }
+   ],
+   [
+    "Fonction",
+    {
+     "type": "Text",
+     "label": "Fonction",
+     "description": "Exemple : Accueil des nouveaux arrivants. Pas de nom de personne.",
+     "wrap": false,
+     "bold": true
+    }
+   ],
+   [
+    "Structure",
+    {
+     "type": "Text",
+     "label": "Structure",
+     "description": "",
+     "wrap": false,
+     "bold": false
+    }
+   ],
+   [
+    "Telephone",
+    {
+     "type": "Text",
+     "label": "Téléphone",
+     "description": "Numéro du service (standard, accueil), jamais un portable personnel.",
+     "wrap": false,
+     "bold": false
+    }
+   ],
+   [
+    "Courriel",
+    {
+     "type": "Text",
+     "label": "Courriel",
+     "description": "Adresse de service (accueil@…), jamais une adresse nominative.",
+     "wrap": false,
+     "bold": false
+    }
+   ],
+   [
+    "Site_web",
+    {
+     "type": "Text",
+     "label": "Site web",
+     "description": "",
+     "wrap": false,
+     "bold": false,
+     "format": "hyperlink"
+    }
+   ],
+   [
+    "Recoit_les_messages",
+    {
+     "type": "Bool",
+     "label": "Reçoit les messages du site",
+     "toggle": "switch",
+     "description": "Le formulaire « Écrire au référent » et le bouton « Signaler une erreur » envoient vers ce courriel (le premier coché, même masqué)."
+    }
+   ],
+   [
+    "Controle",
+    {
+     "type": "Text",
+     "label": "Contrôle",
+     "formula": "import re\nf = ($Fonction or \"\").strip()\nm = ($Courriel or \"\").strip()\nmail_ok = bool(re.match(r\"^[^@\\s<>\\\"']+@[^@\\s<>\\\"']+\\.[a-z]{2,}$\", m, re.I))\npb = []\nif m and not mail_ok:\n  pb.append(\"courriel refusé\")\nt = ($Telephone or \"\").strip()\nif t and not re.match(r\"^[\\d+ .()-]{6,25}$\", t):\n  pb.append(\"téléphone refusé\")\nl = ($Site_web or \"\").strip()\nif l and not re.match(r\"^https?://[^\\s\\\"'<>]+$\", l, re.I):\n  pb.append(\"site web : doit commencer par https://\")\netat = \"✔ affiché sur le site\" if ($Afficher and f) else (\"⛔ fonction manquante : non affiché\" if $Afficher else \"— masqué\")\nif $Recoit_les_messages:\n  etat += \" · reçoit les messages\" if mail_ok else \" · ⛔ reçoit les messages : courriel valide requis\"\nreturn (\"⚠ \" + \", \".join(pb) + \" · \" + etat) if pb else etat"
+    }
+   ]
+  ],
+  "Insolite": [
+   [
+    "Ordre",
+    {
+     "type": "Int",
+     "label": "Ordre"
+    }
+   ],
+   [
+    "Afficher",
+    {
+     "type": "Bool",
+     "label": "Afficher sur le site",
+     "toggle": "switch"
+    }
+   ],
+   [
+    "Titre",
+    {
+     "type": "Text",
+     "label": "Titre",
+     "description": "",
+     "wrap": false,
+     "bold": true
+    }
+   ],
+   [
+    "Controle",
+    {
+     "type": "Text",
+     "label": "Contrôle",
+     "formula": "import re\nif not $Afficher:\n  return \"— masquée\"\nt = ($Titre or \"\").strip()\nif not t:\n  return \"⛔ titre manquant : non affichée\"\nif len(t) > 120 or re.search(r\"<[a-zA-Z/!?]|javascript:|vbscript:|data:[a-z0-9.+-]*[/;,]|file:/|\\{\\{|\\$\\{\", t, re.I):\n  return \"⛔ titre refusé (code ou plus de 120 caractères) : non affichée\"\nif not $Latitude and not $Longitude:\n  return \"⛔ position manquante : non affichée\"\nfor v, m in (($Lieu, 80), ($Question, 240), ($Reponse, 200), ($Texte, 700)):\n  if v and (re.search(r\"<[a-zA-Z/!?]|javascript:|vbscript:|data:[a-z0-9.+-]*[/;,]|file:/|\\{\\{|\\$\\{\", v, re.I) or len(v) > m):\n    return \"⚠ affichée, mais un texte est refusé (code ou trop long)\"\nif not ($Source or \"\").strip():\n  return \"✔ affichée · source à préciser\"\nreturn \"✔ affichée sur le site\""
+    }
+   ],
+   [
+    "Lieu",
+    {
+     "type": "Text",
+     "label": "Lieu",
+     "description": "",
+     "wrap": false,
+     "bold": false
+    }
+   ],
+   [
+    "Question",
+    {
+     "type": "Text",
+     "label": "Question (recto de la carte)",
+     "description": "",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Reponse",
+    {
+     "type": "Text",
+     "label": "Réponse (verso)",
+     "description": "",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Texte",
+    {
+     "type": "Text",
+     "label": "Texte (verso)",
+     "description": "Faits vérifiés seulement : ce qui ne se vérifie pas ne s'écrit pas.",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Source",
+    {
+     "type": "Text",
+     "label": "Source",
+     "description": "Lien https:// vers la source, ou référence (ex. Inventaire général du patrimoine).",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Illustration",
+    {
+     "type": "Choice",
+     "label": "Dessin",
+     "choices": "ILLUSTRATIONS"
+    }
+   ],
+   [
+    "Latitude",
+    {
+     "type": "Numeric",
+     "label": "Latitude",
+     "decimals": 5,
+     "description": "Position sur la carte : clic droit sur geoportail.gouv.fr ou openstreetmap.org."
+    }
+   ],
+   [
+    "Longitude",
+    {
+     "type": "Numeric",
+     "label": "Longitude",
+     "decimals": 5
+    }
+   ],
+   [
+    "Titre_anglais",
+    {
+     "type": "Text",
+     "label": "Titre (anglais)",
+     "description": "",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Lieu_anglais",
+    {
+     "type": "Text",
+     "label": "Lieu (anglais)",
+     "description": "",
+     "wrap": false,
+     "bold": false
+    }
+   ],
+   [
+    "Question_anglais",
+    {
+     "type": "Text",
+     "label": "Question (anglais)",
+     "description": "",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Reponse_anglais",
+    {
+     "type": "Text",
+     "label": "Réponse (anglais)",
+     "description": "",
+     "wrap": true,
+     "bold": false
+    }
+   ],
+   [
+    "Texte_anglais",
+    {
+     "type": "Text",
+     "label": "Texte (anglais)",
+     "description": "",
+     "wrap": true,
+     "bold": false
+    }
+   ]
+  ]
+ },
+ "couleurs_controle": [
+  {
+   "formula": "'⛔' in ($Controle or '')",
+   "style": {
+    "fillColor": "#FDE2E1",
+    "textColor": "#8A1C14",
+    "fontBold": true
+   }
+  },
+  {
+   "formula": "($Controle or '').startswith('⚠')",
+   "style": {
+    "fillColor": "#FFF1CC",
+    "textColor": "#6B4E00"
+   }
+  },
+  {
+   "formula": "($Controle or '').startswith('✔')",
+   "style": {
+    "textColor": "#1E6B43"
+   }
+  }
+ ],
+ "verrous": [
+  {
+   "table": "*",
+   "colonnes": "*",
+   "droits": "-S",
+   "memo": "La structure du document est réservée aux propriétaires : le robot du site en dépend."
+  },
+  {
+   "table": "Textes",
+   "colonnes": "Cle,Emplacement,Ordre",
+   "droits": "-U",
+   "memo": "Cette colonne relie la ligne au site : elle ne se modifie pas."
+  },
+  {
+   "table": "Textes",
+   "colonnes": "*",
+   "droits": "-CD",
+   "memo": "Chaque ligne correspond à un bloc du site : on modifie le texte, on n'ajoute ni ne supprime de ligne."
+  },
+  {
+   "table": "Communes",
+   "colonnes": "Commune",
+   "droits": "-U",
+   "memo": "Le nom de la commune relie la ligne au site : il ne se modifie pas."
+  },
+  {
+   "table": "Communes",
+   "colonnes": "*",
+   "droits": "-CD",
+   "memo": "La liste des communes vient du site : on modifie la phrase, on n'ajoute ni ne supprime de commune."
+  }
+ ]
+}

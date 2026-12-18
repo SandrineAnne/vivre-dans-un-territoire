@@ -137,6 +137,7 @@ contact avec les nouveaux habitants, la relecture et l'entretien.
 | Téléchargement et assemblage des données publiques, carte, pages par commune | quelques dizaines de minutes de calcul (test sur une intercommunalité de 12 communes du Loir-et-Cher) |
 | Site complet, accessible, bilingue, hors ligne, robot de nuit, contrôles, bilan public | fourni |
 | Méthode pas à pas, utilisable avec n'importe quel assistant d'IA ou à la main | fournie |
+| Espace d'administration sans code : document Grist des textes, rencontres et contacts, créé d'une commande | 5 minutes |
 
 | Reste au territoire (personne ne peut le faire à sa place) | Temps indicatif |
 |---|---|
@@ -146,6 +147,25 @@ contact avec les nouveaux habitants, la relecture et l'entretien.
 | Demander les accès France Travail (offres d'emploi) et DATAtourisme | 1 heure, puis délai de validation |
 | Créer le compte GitHub du territoire, reprendre le dépôt, adresse à son nom | ½ journée |
 | Relecture technique par la DSI, déclaration d'accessibilité | 1 à 2 jours |
+
+## Modifier le site sans toucher au code
+
+Le reproche classique aux sites générés par une IA : pas d'espace d'administration, personne n'ose y toucher
+quand celui qui « savait parler à la machine » est parti. Ici :
+
+- **Les données se mettent à jour seules**, chaque nuit, contrôlées, avec bilan et alerte.
+- **Les textes se tiennent dans Grist**, comme un tableur : une ligne par bloc du site, une colonne pour
+  l'anglais, une colonne « Contrôle » qui affiche ✔ conforme, ⚠ à vérifier ou ⛔ refusé pendant la saisie.
+  Le robot relit le document chaque heure et publie. `scripts/creer_base_contenus.py` crée le document
+  (tables, contrôles, couleurs, verrous, partage) et le remplit avec les textes de la page.
+- **On ne peut pas casser le site** : une saisie refusée est écartée (le texte en ligne reste), une page
+  cassée à la main n'est pas publiée, une panne de Grist ne change rien à l'affichage.
+- **Grist en ligne gratuit suffit** (5 000 lignes et 5 000 appels par jour et par document ; le robot en fait
+  environ 125 ; deux éditeurs invités gratuits par document). Le document se déménage vers le Grist d'une
+  collectivité ou de l'État en changeant une ligne de `contenus-grist.json`.
+- **La méthode est écrite** : cette skill, lisible par n'importe quel assistant d'IA ou par un développeur.
+
+Détail : `references/contenus-grist.md`.
 
 ## Sécurité : vérifiée, pas supposée
 
@@ -193,6 +213,10 @@ récit, son identité, son accueil humain.
 - une carte IGN, une visite à 360°, le quotidien par thème, l'emploi, un mode enfants ;
 - une page par commune, lisible par les moteurs de recherche et les assistants d'IA ;
 - une mise à jour automatique chaque nuit, contrôlée avant publication, avec alerte si une source flanche ;
+- **un espace d'administration sans code** : textes du site, phrases des communes, dates des rencontres,
+  contacts et histoires insolites se modifient dans un document Grist ; une colonne « Contrôle » dit en direct
+  ce qui sera publié ou refusé, le robot publie dans l'heure, et une saisie refusée ne casse jamais le site ;
+- **un filet de sécurité** : une page cassée par une modification à la main n'est jamais publiée ;
 - un hébergement gratuit (GitHub Pages) que le porteur reprend seul ; coûts réels détaillés dans le guide du gestionnaire ;
 - une méthode de récit de niveau professionnel (axe, tension, détail juste, scène plutôt qu'adjectif) avec
   un carnet de récit à faire valider et un contrôle des clichés, des superlatifs et des phrases passe-partout.
@@ -248,10 +272,12 @@ Python 3.10+, git, un compte GitHub. Facultatif : Pillow, shapely, Playwright + 
 ```
 SKILL.md        la méthode, étape par étape
 AGENTS.md       consignes pour tout agent d'IA
-references/     sources, construction, identité, récit, contenus, robot et autonomie, indexation,
-                vérification, dépendances
-scripts/        téléchargement, construction, identité, pages par commune, contrôles, robot de nuit
-assets/gabarit/ le site d'exemple complet (les Loges) et le modèle de README du site
+references/     sources, construction, identité, récit, contenus, contenus tenus dans Grist, robot et
+                autonomie, indexation, vérification, dépendances
+scripts/        téléchargement, construction, identité, pages par commune, contrôles, robot de nuit,
+                création du document Grist des contenus (creer_base_contenus.py) et son test
+assets/gabarit/ le site d'exemple complet (les Loges), son guide du gestionnaire et le modèle de README
+assets/grist/   structure du document Grist des contenus (tables, contrôles, couleurs, verrous)
 ```
 
 ## Licence et crédits

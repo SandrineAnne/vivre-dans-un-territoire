@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Écrit la tâche de nuit GitHub (.github/workflows/mise-a-jour.yml) d'un site « Vivre dans… ».
+"""Écrit les tâches GitHub d'un site « Vivre dans… » : la tâche de nuit (.github/workflows/mise-a-jour.yml)
+et la publication horaire des contenus tenus dans Grist (.github/workflows/contenus.yml).
 
     python3 generer_workflow.py DOSSIER_DU_DEPOT "Vivre dans …" https://compte.github.io/depot/ [--minute 41] [--heure 3]
 
@@ -82,6 +83,13 @@ jobs:
         continue-on-error: true
         run: python3 robot/maj_entreprises.py site/data.json site/entreprises.json
 
+      - name: Textes, rencontres et contacts tenus dans Grist (si contenus-grist.json est rempli)
+        id: contenus
+        continue-on-error: true
+        env:
+          GRIST_KEY: ${{{{ secrets.GRIST_KEY }}}}
+        run: python3 robot/maj_contenus.py site
+
       - name: Offres d'emploi détaillées (quand France Travail aura accordé l'accès)
         id: offres
         if: ${{{{ vars.FT_OFFRES == 'oui' }}}}
@@ -121,7 +129,7 @@ jobs:
         run: |
           git config user.name "robot-donnees"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/*.json
+          git add site/*.json site/index.html
           if [ -f robot/publication.json ]; then git add site/communes site/sitemap.xml site/robots.txt site/sw.js site/manifest.webmanifest site/index.html; fi
           if git diff --cached --quiet; then
             echo "Aucune donnée nouvelle."
@@ -209,6 +217,125 @@ updates:
 """
 
 
+CONTENUS = """name: Contenus (Grist) et publication
+
+# Chaque heure : relit le document Grist des contenus (textes, rencontres, contacts, insolite),
+# contrôle chaque valeur et republie le site si quelque chose a changé. Une valeur refusée est
+# écartée (le texte déjà en ligne reste) et signalée dans le récapitulatif. Si la page ne passe pas
+# le contrôle, rien n'est publié. Bouton « Run workflow » pour publier tout de suite.
+on:
+  schedule:
+    - cron: "MINUTE * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  contenus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      change: ${{ steps.enreg.outputs.change }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1               # v7.0.1
+
+      - name: Rien à faire si aucun document Grist n'est branché
+        id: branche
+        run: |
+          if python3 -c "import json,sys; sys.exit(0 if (json.load(open('contenus-grist.json')).get('doc') or '').strip() else 1)" 2>/dev/null; then
+            echo "oui=oui" >> "$GITHUB_OUTPUT"
+          else
+            echo "Aucun document Grist branché (contenus-grist.json) : rien à faire."
+          fi
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0           # v7.1.0
+        if: ${{ steps.branche.outputs.oui == 'oui' }}
+        with:
+          python-version: "3.12"
+
+      - name: Lire les contenus dans Grist
+        id: grist
+        if: ${{ steps.branche.outputs.oui == 'oui' }}
+        continue-on-error: true
+        env:
+          GRIST_KEY: ${{ secrets.GRIST_KEY }}
+        run: python3 robot/maj_contenus.py site
+
+      - name: Contrôle avant publication
+        id: controle
+        if: ${{ steps.branche.outputs.oui == 'oui' }}
+        continue-on-error: true
+        run: python3 robot/verifier.py site
+
+      - name: Si le contrôle échoue, ne rien publier (le bilan est gardé)
+        if: ${{ steps.controle.outcome == 'failure' }}
+        run: |
+          cp site/etat.json /tmp/etat.json
+          git checkout -- site/
+          cp /tmp/etat.json site/etat.json
+          python3 robot/journal.py site noter contenus echec "Contrôle échoué : textes venus de Grist écartés"
+
+      - name: Enregistrer
+        id: enreg
+        if: ${{ steps.branche.outputs.oui == 'oui' }}
+        run: |
+          git config user.name "robot-donnees"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- site/index.html; then
+            echo "change=non" >> "$GITHUB_OUTPUT"
+            # un échec de lecture est gardé dans le bilan ; sinon rien à enregistrer
+            if [ "${{ steps.grist.outcome }}" != "failure" ] && [ "${{ steps.controle.outcome }}" != "failure" ]; then exit 0; fi
+            git add site/etat.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Contenus : lecture de Grist en échec"
+          else
+            echo "change=oui" >> "$GITHUB_OUTPUT"
+            git add site/index.html site/etat.json
+            git commit -m "Contenus mis à jour depuis Grist"
+          fi
+          for essai in 1 2 3; do
+            git push && exit 0
+            git pull --rebase || { git rebase --abort; break; }
+            sleep $((essai * 5))
+          done
+          echo "Impossible d'enregistrer : le dépôt a changé en même temps." >&2
+          exit 1
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+        if: ${{ steps.enreg.outputs.change == 'oui' }}
+        with:
+          path: site
+
+  publier:
+    needs: contenus
+    if: ${{ needs.contenus.outputs.change == 'oui' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346           # v5.0.1
+"""
+
+CONF_GRIST = """{
+ "_lisez_moi": "Document Grist des contenus (textes, rencontres, contacts, insolite). Laisser doc vide tant qu'il n'existe pas. Le document doit être partagé en lecture publique, ou une clé en lecture seule rangée dans le secret GitHub GRIST_KEY. Voir references/contenus-grist.md.",
+ "serveur": "https://docs.getgrist.com",
+ "doc": ""
+}
+"""
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 4:
         sys.exit(__doc__)
@@ -230,3 +357,11 @@ if __name__ == "__main__":
     p = os.path.join(dossier, ".github", "workflows", "mise-a-jour.yml")
     open(p, "w", encoding="utf-8").write(workflow(nom, url, f"{m} {h} * * *", offres))
     print("écrit :", p)
+    # Contenus tenus dans Grist : publication horaire, décalée d'un quart d'heure sur la tâche de nuit.
+    pc = os.path.join(dossier, ".github", "workflows", "contenus.yml")
+    open(pc, "w", encoding="utf-8").write(CONTENUS.replace("MINUTE", str((int(m) + 15) % 60)))
+    print("écrit :", pc)
+    conf = os.path.join(dossier, "contenus-grist.json")
+    if not os.path.exists(conf):
+        open(conf, "w", encoding="utf-8").write(CONF_GRIST)
+        print("écrit :", conf)

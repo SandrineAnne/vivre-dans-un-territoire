@@ -52,7 +52,7 @@ Avant de commencer : `python3 scripts/prerequis.py`.
    vue dans une conversation se renouvelle.
 6. **Accessibilité RGAA dès la fabrication** : aucune publication avec une non-conformité
    automatique grave ; mode sombre, « réduire les animations », clavier, CSP.
-   **Sécurité vérifiée de la même façon** : aucune publication sans `test_injection.py` au vert ;
+   **Sécurité vérifiée de la même façon** : aucune publication sans `test_injection.py` (et `test_contenus.py` si Grist est branché) au vert ;
    toute donnée affichée passe par `sain()`, `esc()` et `lienOK()` (`references/verification.md`, « Sécurité »).
 7. **Deux couches séparées** : les données (communes à tous, automatisées) et l'identité
    (marque, charte, récit : propres au territoire, jamais inventées). Une marque ou un logo ne
@@ -122,6 +122,16 @@ chaque superlatif prouvé ou retiré, chaque phrase de commune qui ne pourrait p
 `python3 scripts/generer_workflow.py DEPOT "Vivre dans …" https://compte.github.io/depot/`
 Secrets, autonomie, coûts : `references/robot-et-autonomie.md`.
 
+### 6 bis. Espace d'administration sans code (Grist)
+Textes, rencontres, contacts, phrases des communes et histoires insolites se tiennent dans un document Grist
+que le robot relit chaque heure, contrôle et publie. Une commande crée le document complet (tables, colonne
+« Contrôle » qui reprend les règles du robot, couleurs, verrous, lecture publique), le remplit avec les textes
+de la page et écrit `contenus-grist.json` :
+`python3 scripts/creer_base_contenus.py DEPOT "Vivre dans … — contenus du site"` (clé d'API Grist demandée
+au clavier, jamais écrite). Avec le connecteur Grist d'un assistant : `assets/grist/contenus-schema.json` +
+`python3 scripts/contenus_vers_grist.py DEPOT` (CSV et JSON). Puis `python3 scripts/test_contenus.py DEPOT`.
+Hébergement (Grist en ligne, ANCT, État, collectivité), limites, déménagement : `references/contenus-grist.md`.
+
 ### 7. Pages par commune, partage, hors ligne
 `python3 scripts/pages_indexables.py DEPOT/site https://adresse/du/site/ "Nom du porteur"`
 (ajouter `--ouvert` seulement à la mise en service validée ; avant, tout reste en « noindex »).
@@ -150,6 +160,8 @@ déclaration d'accessibilité), limites (sources absentes, données de fond à r
 réels (`references/robot-et-autonomie.md`).
 
 ## Faire évoluer un site existant
-Modifier `site/index.html`, relancer les vérifications (dont `test_injection.py`), publier. Toute nouvelle source passe
+Un texte, une rencontre, un contact : dans le document Grist du site (`references/contenus-grist.md`), sans code.
+Le reste : modifier `site/index.html`, relancer les vérifications (dont `test_injection.py`), publier ; une page
+cassée n'est jamais publiée (`robot/verifier.py` relit aussi les scripts de la page). Toute nouvelle source passe
 par le robot (`robot/journal.py`) et par la CSP (ajouter un domaine seulement s'il est appelé
 par le navigateur). Dépendances à surveiller et calendrier d'entretien : `references/dependances.md`.

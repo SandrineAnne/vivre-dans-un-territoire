@@ -7,6 +7,9 @@ Site : (adresse publique du site)
 
 ## Modifier les textes sans code (Grist)
 
+👉 **Pas à pas illustré, sans jargon** (modifier un texte, annoncer une rencontre, lire la colonne Contrôle) :
+https://github.com/SandrineAnne/vivre-dans-un-territoire/blob/main/PAS-A-PAS-GRIST.md
+
 Textes du site, phrases des communes, dates des rencontres, contacts et histoires insolites se modifient
 dans le document Grist « Vivre dans … — contenus du site » : (adresse du document Grist, voir contenus-grist.json)
 

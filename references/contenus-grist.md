@@ -42,9 +42,11 @@ reposer les verrous et le partage, puis changer `serveur` et `doc` dans `contenu
 n'autorise pas l'accès public en lecture, créer un compte en lecture seule et ranger sa clé dans le secret
 GitHub `GRIST_KEY`.
 
+Guide illustré à remettre aux agents et à l'installateur : `PAS-A-PAS-GRIST.md` (à la racine).
+
 ## La colonne « Contrôle » : le retour se voit dans Grist
 Chaque table a une colonne calculée « Contrôle » qui applique les mêmes règles que le robot, pendant la saisie :
-`✔ conforme : en ligne dans l'heure`, `✔ conforme · anglais à traduire`, `⚠ vide : le site garde le texte actuel`,
+`✔ conforme : en ligne dans l'heure`, `⚠ conforme · anglais à traduire`, `⚠ vide : le site garde le texte actuel`,
 `⛔ refusé : balise ou code`, `⛔ position manquante : non affichée`, `— passée : n'apparaît plus`…
 Rouge pour ce qui est refusé, orange pour ce qui est à vérifier, vert pour ce qui passe. L'agent n'a pas
 besoin d'aller sur GitHub. Les formules sont dans `assets/grist/contenus-schema.json` : toute règle modifiée

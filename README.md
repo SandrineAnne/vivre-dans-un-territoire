@@ -32,7 +32,10 @@ insolites) se modifie **dans un document Grist, comme dans un tableur**. Personn
   le document se déménage vers le Grist d'une collectivité en changeant une ligne.
 
 Exemple : [le document des contenus de « Vivre dans les Loges »](https://docs.getgrist.com/fWwTi2ZqjDWh/Vivre-dans-les-Loges-contenus-du-site)
-(en lecture). Détail plus bas, « Modifier le site sans toucher au code ».
+(en lecture).
+
+👉 **[Le pas à pas illustré](PAS-A-PAS-GRIST.md)**, pour les agents (modifier un texte, annoncer une rencontre,
+lire la colonne Contrôle) et pour la personne qui installe (créer le document en 15 minutes).
 
 ## Focus : les données
 

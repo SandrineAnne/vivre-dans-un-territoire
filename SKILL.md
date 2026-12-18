@@ -131,6 +131,7 @@ de la page et écrit `contenus-grist.json` :
 au clavier, jamais écrite). Avec le connecteur Grist d'un assistant : `assets/grist/contenus-schema.json` +
 `python3 scripts/contenus_vers_grist.py DEPOT` (CSV et JSON). Puis `python3 scripts/test_contenus.py DEPOT`.
 Hébergement (Grist en ligne, ANCT, État, collectivité), limites, déménagement : `references/contenus-grist.md`.
+Pour les agents et l'installateur, remettre `PAS-A-PAS-GRIST.md` (pas à pas illustré, sans jargon).
 
 ### 7. Pages par commune, partage, hors ligne
 `python3 scripts/pages_indexables.py DEPOT/site https://adresse/du/site/ "Nom du porteur"`

@@ -6,13 +6,33 @@ Un outil **prêt à l'emploi**, ouvert et gratuit, pour qu'une intercommunalité
 d'emploi publie son propre portail d'accueil des nouveaux habitants et salariés, **à partir des données
 publiques**, sans prestataire obligatoire, sans abonnement, et en restant maître de son site.
 
-Le code, les données, le robot de nuit, les contrôles et la méthode sont faits. Ce qui reste au
-territoire, c'est ce qu'aucun outil ne peut faire à sa place : ses textes, son identité, un référent
+Le code, les données, le robot de nuit, les contrôles, l'espace d'administration sans code (Grist) et la
+méthode sont faits. Ce qui reste au territoire, c'est ce qu'aucun outil ne peut faire à sa place : ses textes, son identité, un référent
 qui répond (voir « Prêt à l'emploi : ce qui reste à faire »).
 
 Exemples en ligne (démonstrations, en attente de validation par les territoires concernés) :
 - Vivre dans les Loges — https://sandrineanne.github.io/vivre-dans-les-loges/
 - Vivre dans le Pays Giennois — https://sandrineanne.github.io/vivre-pays-giennois/
+
+## Nouveau : le faire vivre sans savoir coder
+
+Le site se tient tout seul : les données se mettent à jour chaque nuit, contrôlées. Et ce qui doit être
+écrit par le territoire (textes, dates des rencontres, contacts, phrases des communes, histoires
+insolites) se modifie **dans un document Grist, comme dans un tableur**. Personne n'ouvre le code.
+
+![Le document Grist des contenus : une ligne par bloc du site, le texte, la colonne Contrôle, l'anglais](docs/grist-contenus.webp)
+
+- **Une ligne par bloc du site**, le texte en français, sa traduction anglaise.
+- **Une colonne « Contrôle »** qui répond pendant la saisie : ✔ conforme, ⚠ à vérifier, ⛔ refusé.
+- **En ligne dans l'heure** : le robot relit le document, contrôle chaque valeur et publie.
+- **Impossible de casser le site** : une saisie refusée est écartée, le texte en ligne reste ; une page
+  abîmée à la main n'est jamais publiée ; une panne de Grist ne change rien à l'affichage.
+- **Créé d'une commande** : `python3 scripts/creer_base_contenus.py` construit le document (tables,
+  contrôles, couleurs, verrous) et le remplit avec les textes du site. Grist en ligne gratuit suffit ;
+  le document se déménage vers le Grist d'une collectivité en changeant une ligne.
+
+Exemple : [le document des contenus de « Vivre dans les Loges »](https://docs.getgrist.com/fWwTi2ZqjDWh/Vivre-dans-les-Loges-contenus-du-site)
+(en lecture). Détail plus bas, « Modifier le site sans toucher au code ».
 
 ## Focus : les données
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Le circuit des données d'un site « Vivre dans… »</title>
-<desc id="d">27 sources publiques ouvertes alimentent le site. 20 sont photographiées à la construction, 7 sont relues chaque nuit par un robot qui contrôle, publie un bilan et prévient les gestionnaires. Le site affiche chaque donnée avec sa source. Ce que les données ne disent pas (places en crèche, médecins qui acceptent de nouveaux patients, logements) fait l'objet d'un renvoi vers le bon interlocuteur ; demain, une liste tenue par les agents pourrait être relue chaque nuit.</desc>
+<desc id="d">27 sources publiques ouvertes alimentent le site. 20 sont photographiées à la construction, 7 sont relues chaque nuit par un robot qui contrôle, publie un bilan et prévient les gestionnaires. Le site affiche chaque donnée avec sa source. Ce que les données ne disent pas (places en crèche, médecins qui acceptent de nouveaux patients, logements) fait l'objet d'un renvoi vers le bon interlocuteur. Les textes, les rencontres et les contacts sont tenus par les agents dans un document Grist, relu et publié chaque heure.</desc>
 <rect width="1200" height="660" fill="#f9f6ee"/>
 <text x="40" y="52" font-size="28" font-weight="700" fill="#0b5a40">Les données, le cœur du commun</text>
 <text x="40" y="82" font-size="16" fill="#5b5a54">27 sources publiques, gratuites, citées · 0 donnée personnelle · contrôlées avant chaque publication</text>
@@ -84,8 +84,8 @@
 <text x="862" y="510">👶 Places en crèche → monenfant.fr</text>
 <text x="862" y="532">🩺 Médecin traitant → 36 46, CPTS</text>
 <text x="862" y="554">🔑 Logements → référent du territoire</text>
-<text x="862" y="582" font-weight="700" fill="#6b4b00">Demain : une liste tenue par les</text>
-<text x="862" y="602" font-weight="700" fill="#6b4b00">agents, relue chaque nuit</text>
+<text x="862" y="582" font-weight="700" fill="#6b4b00">Tenu par les agents dans Grist :</text>
+<text x="862" y="602" font-weight="700" fill="#6b4b00">textes, contacts, relus chaque heure</text>
 </g>
 <text x="40" y="654" font-size="12" fill="#5b5a54">Licences : Licence Ouverte 2.0 (État et opérateurs), ODbL (OpenStreetMap), CC BY / BY-SA (photos), conditions France Travail. Détail : references/sources.md</text>
 </svg>

@@ -2,7 +2,7 @@
 
 ## Le robot (`.github/workflows/mise-a-jour.yml`, généré par `scripts/generer_workflow.py`)
 Chaque nuit, dans l'ordre :
-1. **Contrôle de départ** (`robot/verifier.py`) : si la version enregistrée est abîmée, arrêt sans rien publier.
+1. **Contrôle de départ** (`robot/verifier.py`) : si la version enregistrée est abîmée, arrêt sans rien publier. Il vaut aussi pour les modifications à la main : chaque script de `index.html` est relu par `node --check` (Node.js est présent sur les machines de GitHub), le JSON-LD est relu, la recherche d'adresse et le menu doivent être présents. Une page cassée n'est donc jamais publiée ; le message donne la ligne et un extrait, et rappelle « Revert ».
 2. Ouverture du **bilan de la nuit** (`robot/journal.py` → `site/etat.json`).
 3. Sources : tourisme (`maj_tourisme.py`), France Travail (`maj_francetravail.py`), santé et
    vérification des corrections locales (`maj_sante.py`), prix des carburants et défibrillateurs

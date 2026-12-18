@@ -29,6 +29,7 @@ Les numéros de ligne sont ceux du gabarit (les Loges) ; chercher par le nom de 
 | Bandeau prototype (`.proto`) | « à valider par … » | Nom du porteur. |
 | Accueil `section.hero` | Titre, accroche, mots qui tournent (`mots` dans le script « VIVANT »), indice | Accroche propre au territoire, nuancée. |
 | `section.bandeau` (`.bphotos`) | 5 photos et légendes | `scripts/photos.py commons …` ; crédits sous chaque photo et dans les mentions légales. |
+| `section.fin` (fin de l'accueil) | « Et si c'était ici ? » : photo du dernier cadre du bandeau, phrase de clôture, deux boutons | Garder une phrase honnête (ce que le site montre, et à qui demander le reste) ; la photo est reprise du bandeau, ses crédits y sont déjà. |
 | Portes d'entrée (`.portes`) | 3 cartes | Libellés seulement. |
 | 5 questions (`.q`, `data-q`, `data-v`) | Q3 « Où allez-vous travailler ? » : une puce par pôle d'emploi ; Q4 « Ce qui compte » | Les valeurs `data-v` de Q3 doivent exister dans `POLE` ; celles de Q4 sont lues par le calcul des communes recommandées (chercher `orleans`, `foret`, `loire`, `train`, `sansvoiture`, `campagne`, `ville`). Renommer en cohérence. |
 | `const TXT` (~l. 610) | Une phrase par commune | Écrire, vérifier, nuancer (20 phrases pour l'exemple). |

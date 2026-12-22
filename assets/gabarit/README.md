@@ -2,17 +2,21 @@
 
 Portail d'accueil des nouveaux arrivants et nouveaux salariés de {{TERRITOIRE}}, porté par {{PORTEUR}}. **Ce n'est pas encore un service officiel.**
 
-Le visiteur tape sa future adresse : écoles et collège de secteur, santé, commerces, transports, temps de trajet, balades, sorties, entreprises qui recrutent et prix du logement s'affichent, chacun avec sa source.
+Le candidat répond à trois questions : où il vit, où serait le poste, avec qui il viendrait. Le site lui montre **ce qui change**, sources à l'appui : loyer, lumière la nuit, personnes qui ont fait le même chemin, emploi du conjoint, garde des tout-petits, et ce qu'il faut savoir avant de dire oui (voiture, gare, hôpital, médecin). Il peut ajouter la commune d'un autre poste, et envoyer la comparaison à son conjoint.
+
+S'il a déjà une adresse en tête, il la tape : écoles et collège de secteur, santé, commerces, transports, temps de trajet, balades, sorties, entreprises qui recrutent et prix du logement s'affichent, chacun avec sa source.
 
 Site réalisé avec la skill libre « Vivre dans un territoire » (commun numérique, licence EUPL 1.2).
 
-> **Gestionnaires** : le mode d'emploi complet (suivi de chaque nuit, ce qu'il faut tenir à jour, limites, coûts) est dans [GUIDE-GESTIONNAIRE.md](GUIDE-GESTIONNAIRE.md). Il n'est pas visible sur le site.
+> **Gestionnaires** : le mode d'emploi complet (suivi de chaque jour, ce qu'il faut tenir à jour, limites, coûts) est dans [GUIDE-GESTIONNAIRE.md](GUIDE-GESTIONNAIRE.md). Il n'est pas visible sur le site.
 
 ## Comment ça marche
 
 - `site/` : le site, uniquement des fichiers fixes (aucun serveur, aucune base de données, aucun service tiers).
-- `robot/` : scripts Python (bibliothèque standard seulement) qui relisent chaque nuit les sources ouvertes.
-- `.github/workflows/mise-a-jour.yml` : chaque nuit, GitHub lance les scripts, enregistre les données du jour et publie le site sur GitHub Pages. Si une source ne répond pas, la version de la veille est gardée et le bilan de la nuit (`site/etat.json`) l'indique dans le récapitulatif de la nuit (onglet **Actions**).
+- `robot/` : scripts Python (bibliothèque standard seulement) qui relisent chaque jour les sources ouvertes.
+- `.github/workflows/mise-a-jour.yml` : une fois par jour (heure non garantie par GitHub, le plus souvent le matin), relit les sources, contrôle, publie, puis vérifie que la page en ligne est la bonne. La tâche est programmée quatre fois : la première qui passe travaille, les suivantes réessaient seulement les sources en panne. La version de la veille est gardée si une source ne répond pas.
+- `.github/workflows/contenus.yml` : plusieurs fois par jour, publie les textes tenus dans Grist et vérifie que le robot est bien passé depuis moins de 36 heures.
+- `.github/workflows/mensuel.yml` : une fois par mois, reprend les données annuelles, cherche les nouvelles éditions et envoie le bilan aux gestionnaires.
 - `outils/` : configuration du territoire et programme qui construit les données de référence (à relancer une à deux fois par an). Ils ne tournent pas sur GitHub.
 
 ## Modifier les textes sans code
@@ -21,7 +25,9 @@ Textes du site, phrases des communes, dates des rencontres, contacts et histoire
 
 ## Être prévenu quand des données ne sont plus mises à jour
 
-Chaque nuit, le robot écrit un bilan source par source (mise à jour ou non, pourquoi, que faire), visible dans l'onglet **Actions** du dépôt (récapitulatif de chaque nuit). Si une même source échoue **deux nuits de suite**, il ouvre une fiche « Données non mises à jour » dans l'onglet **Issues**, la tient à jour, puis la ferme seule quand tout est revenu.
+Chaque jour, le robot écrit un bilan source par source (mise à jour ou non, pourquoi, que faire), visible dans l'onglet **Actions** du dépôt (récapitulatif de chaque jour). Si une même source échoue **deux jours de suite**, il ouvre une fiche « Données non mises à jour » dans l'onglet **Issues**, la tient à jour, puis la ferme seule quand tout est revenu.
+
+**Chaque mois**, un bilan d'une page arrive de la même façon : jours sans panne, changements repris, ce qu'il reste à faire. Si le robot se tait 36 heures, une fiche le signale aussi. La fiabilité des 30 derniers jours est affichée dans la rubrique « Coulisses » du site.
 
 Pour recevoir ces fiches par courriel : avoir un compte GitHub (gratuit), puis bouton **Watch** en haut de la page du dépôt → « Custom » → cocher « Issues ». Chaque gestionnaire le fait pour lui-même.
 
@@ -29,7 +35,7 @@ Pour recevoir ces fiches par courriel : avoir un compte GitHub (gratuit), puis b
 
 Les lieux viennent des sources publiques (Assurance maladie, FINESS, OpenStreetMap…), qui ont parfois des mois de retard sur le terrain. Chaque lieu de la carte a un bouton « Signaler une erreur » qui prépare un e-mail au référent.
 
-Le référent note le changement dans `site/corrections.json` (bouton ✏️ sur GitHub) : action `deplacer` (nouvelle adresse et position) ou `fermer`. Le site applique la correction aussitôt, avec la mention « corrigé par… le… ». Chaque nuit, le robot vérifie si la source a rattrapé son retard ; le bilan de la nuit (onglet **Actions**) indique alors « correction à retirer ». Pensez aussi à prévenir le producteur (une fiche OpenStreetMap se corrige en deux minutes ; pour la santé, le professionnel déclare son changement à l'Assurance maladie et à l'ARS).
+Le référent note le changement dans `site/corrections.json` (bouton ✏️ sur GitHub) : action `deplacer` (nouvelle adresse et position) ou `fermer`. Le site applique la correction aussitôt, avec la mention « corrigé par… le… ». Chaque jour, le robot vérifie si la source a rattrapé son retard ; le bilan du jour (onglet **Actions**) indique alors « correction à retirer ». Pensez aussi à prévenir le producteur (une fiche OpenStreetMap se corrige en deux minutes ; pour la santé, le professionnel déclare son changement à l'Assurance maladie et à l'ARS).
 
 ## Reprendre le site en autonomie
 

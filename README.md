@@ -6,7 +6,7 @@ Un outil **prêt à l'emploi**, ouvert et gratuit, pour qu'une intercommunalité
 d'emploi publie son propre portail d'accueil des nouveaux habitants et salariés, **à partir des données
 publiques**, sans prestataire obligatoire, sans abonnement, et en restant maître de son site.
 
-Le code, les données, le robot de nuit, les contrôles, l'espace d'administration sans code (Grist) et la
+Le code, les données, le robot quotidien, les contrôles, l'espace d'administration sans code (Grist) et la
 méthode sont faits. Ce qui reste au territoire, c'est ce qu'aucun outil ne peut faire à sa place : ses textes, son identité, un référent
 qui répond (voir « Prêt à l'emploi : ce qui reste à faire »).
 
@@ -14,9 +14,34 @@ Exemples en ligne (démonstrations, en attente de validation par les territoires
 - Vivre dans les Loges — https://sandrineanne.github.io/vivre-dans-les-loges/
 - Vivre dans le Pays Giennois — https://sandrineanne.github.io/vivre-pays-giennois/
 
-## Nouveau : le faire vivre sans savoir coder
+## Nouveau : la question que se pose vraiment un candidat
 
-Le site se tient tout seul : les données se mettent à jour chaque nuit, contrôlées. Et ce qui doit être
+Un futur salarié ne connaît aucune adresse ici. Il se demande ce qu'il gagne, ce qu'il perd, et si l'autre
+poste ne serait pas mieux. L'accueil commence donc par trois réponses (où il vit, où serait le poste,
+avec qui il viendrait) et montre **ce qui change**, sources à l'appui :
+
+![La comparaison : de Palaiseau à Châteauneuf-sur-Loire, le loyer, la nuit, les arrivées, l'emploi du conjoint](docs/comparaison.webp)
+
+- **Son loyer**, commune à commune, et les communes à moins de 20 minutes du poste.
+- **Ceux qui ont fait le même chemin** : combien de personnes de sa région se sont installées ici en un an.
+- **L'emploi de son conjoint**, métier par métier, et **la garde des tout-petits**.
+- **Sa future nuit** : la lumière mesurée par satellite chez lui et ici. Toute l'interface passe en nuit
+  étoilée ; le paysage dessiné est rural, adapté à la taille de la commune et à la présence du fleuve.
+- **« À savoir avant de dire oui »** : la voiture, la gare, l'hôpital, le médecin. Le site ne cache rien.
+- **« Vous hésitez avec un autre poste ? »** : les trois communes côte à côte, avec les mêmes sources, même
+  quand l'autre gagne.
+- Un lien à envoyer à son conjoint. Il ne contient que des codes de communes ; rien n'est enregistré ailleurs
+  que dans le navigateur.
+
+![Votre future nuit : le paysage d'ici sous le ciel de Châteauneuf-sur-Loire](docs/future-nuit.webp)
+
+À essayer : [de Palaiseau à Tigy](https://sandrineanne.github.io/vivre-dans-les-loges/#accueil?o=91477&p=45324&ici=45324&f=famille) ·
+[de Palaiseau à Gien](https://sandrineanne.github.io/vivre-pays-giennois/#accueil?o=91477&p=45155&ici=45155&f=famille) ·
+[la future nuit](https://sandrineanne.github.io/vivre-dans-les-loges/#nuit)
+
+## Le faire vivre sans savoir coder
+
+Le site se tient tout seul : les données se mettent à jour chaque jour, contrôlées. Et ce qui doit être
 écrit par le territoire (textes, dates des rencontres, contacts, phrases des communes, histoires
 insolites) se modifie **dans un document Grist, comme dans un tableur**. Personne n'ouvre le code.
 
@@ -37,37 +62,18 @@ Exemple : [le document des contenus de « Vivre dans les Loges »](https://docs.
 👉 **[Le pas à pas illustré](PAS-A-PAS-GRIST.md)**, pour les agents (modifier un texte, annoncer une rencontre,
 lire la colonne Contrôle) et pour la personne qui installe (créer le document en 15 minutes).
 
-## Nouveau : la question que se pose vraiment un candidat
-
-Un futur salarié ne connaît aucune adresse ici. Il se demande ce qu'il gagne, ce qu'il perd, et si l'autre
-poste ne serait pas mieux. L'accueil commence donc par trois réponses (où il vit, où serait le poste,
-avec qui il viendrait) et montre **ce qui change**, sources à l'appui :
-
-![Votre future nuit : le paysage d'ici sous le ciel de Châteauneuf-sur-Loire](docs/future-nuit.webp)
-
-- **Son loyer**, commune à commune, et les communes à moins de 20 minutes du poste.
-- **Ceux qui ont fait le même chemin** : combien de personnes de sa région se sont installées ici en un an.
-- **L'emploi de son conjoint**, métier par métier, et **la garde des tout-petits**.
-- **Sa future nuit** : la lumière mesurée par satellite chez lui et ici. Toute l'interface passe en nuit
-  étoilée ; le paysage dessiné est rural, adapté à la taille de la commune et à la présence du fleuve.
-- **« À savoir avant de dire oui »** : la voiture, la gare, l'hôpital, le médecin. Le site ne cache rien.
-- **« Vous hésitez avec un autre poste ? »** : les trois communes côte à côte, avec les mêmes sources, même
-  quand l'autre gagne.
-- Un lien à envoyer à son conjoint. Il ne contient que des codes de communes ; rien n'est enregistré ailleurs
-  que dans le navigateur.
-
 ## Focus : les données
 
 C'est la valeur du commun : **32 sources publiques**, gratuites et citées, réassemblées pour répondre à
 la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que j'ai autour de moi ? »).
 
-![Le circuit des données : sources ouvertes, robot de nuit, ce que voit l'habitant, ce qu'aucune donnée ne dit](docs/donnees.png)
+![Le circuit des données : sources ouvertes, robot quotidien, ce que voit l'habitant, ce qu'aucune donnée ne dit](docs/donnees.png)
 
 | Ce que l'habitant obtient | Données publiques utilisées | Fraîcheur |
 |---|---|---|
 | Recherche de son adresse | Base adresse nationale | à la construction |
 | École la plus proche, collège de secteur, effectifs, résultats | Éducation nationale (annuaire, carte scolaire, résultats) | à la construction (chaque année) |
-| Médecins, soignants, pharmacies, hôpitaux | Annuaire santé (Assurance maladie), FINESS | **chaque nuit** |
+| Médecins, soignants, pharmacies, hôpitaux | Annuaire santé (Assurance maladie), FINESS | **chaque jour** |
 | Cars, trains, temps de trajet | GTFS du réseau régional et SNCF | à la construction |
 | Prix des maisons vendues, loyers | DVF (DGFiP), carte des loyers de l'État | 1 à 2 fois par an |
 | **La comparaison « avant / après »** avec n'importe quelle commune de France : loyer, lumière la nuit, garde d'enfants | Carte des loyers, Cerema (satellite VIIRS), Caf | chaque année |
@@ -77,9 +83,9 @@ la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que
 | Services publics et horaires | Annuaire de l'administration (service-public.fr) | à la construction |
 | Commerces, sport, culture, bornes, défibrillateurs | OpenStreetMap (© contributeurs, ODbL) | à la construction |
 | Associations | Répertoire national des associations | à la construction |
-| Sorties, balades, producteurs | DATAtourisme (offices de tourisme) | **chaque nuit** |
-| Agences, entreprises qui recrutent, événements emploi | France Travail (API) | **chaque nuit** |
-| **Offres d'emploi en cours sur le territoire** | API « Offres d'emploi v2 » de France Travail | **chaque nuit, dès que France Travail accorde l'accès** ⏳ |
+| Sorties, balades, producteurs | DATAtourisme (offices de tourisme) | **chaque jour** |
+| Agences, entreprises qui recrutent, événements emploi | France Travail (API) | **chaque jour** |
+| **Offres d'emploi en cours sur le territoire** | API « Offres d'emploi v2 » de France Travail | **chaque jour, dès que France Travail accorde l'accès** ⏳ |
 | Carte et vue aérienne | IGN (Plan IGN, orthophotos) | intégrée puis en direct |
 
 > **⏳ À demander dès le premier jour : l'accès à l'API « Offres d'emploi » de France Travail.**
@@ -97,7 +103,7 @@ de suite. La fiabilité des 30 derniers jours est visible par tous dans « Couli
 page arrive par courriel : jours sans panne, changements repris, ce qu'il reste à faire, nouvelles éditions à
 reprendre. Et si le robot lui-même se tait 36 heures, une fiche le signale.
 Quand le terrain va plus vite que la source (une pharmacie qui déménage), le référent saisit une
-correction locale ; le robot vérifie chaque nuit si la source officielle a rattrapé son retard.
+correction locale ; le robot vérifie chaque jour si la source officielle a rattrapé son retard.
 
 **Ce que les données ne disent pas** : quels médecins prennent de nouveaux patients, les places libres en
 crèche, les logements à louer à l'année. Le site le dit franchement et renvoie vers un référent humain.
@@ -117,14 +123,14 @@ La carte montre le contour du territoire, des pictogrammes regroupés, le Plan I
 
 **Sur téléphone d'abord**, avec mode sombre et barre d'onglets en bas.
 
-![Trois écrans sur téléphone : accueil, analyse d'une adresse, mode sombre](docs/telephones.webp)
+![Trois écrans sur téléphone : les trois questions de l'accueil, ce qui change, la future nuit](docs/telephones.webp)
 
 **Un guide du gestionnaire, hors du site** : d'où vient chaque donnée, ce qu'il reste à tenir à la main,
-les limites, les coûts réels et le suivi de chaque nuit, source par source, sont dans le dépôt
+les limites, les coûts réels et le suivi de chaque jour, source par source, sont dans le dépôt
 (`GUIDE-GESTIONNAIRE.md`). Un site statique est entièrement public : rien de destiné aux gestionnaires
 n'y est mis. Les visiteurs ne voient que les mentions légales, les sources et la date des données.
 
-**Travailler ici** : entreprises qui recrutent et événements emploi repris chaque nuit de France Travail ;
+**Travailler ici** : entreprises qui recrutent et événements emploi repris chaque jour de France Travail ;
 les offres d'emploi s'afficheront ici dès que l'accès à l'API sera accordé.
 
 ![La rubrique emploi : offres d'emploi en attente de l'accès à l'API, entreprises qui recrutent le plus souvent](docs/emploi.webp)
@@ -183,7 +189,7 @@ contact avec les nouveaux habitants, la relecture et l'entretien.
 | Déjà fait, pour tout territoire | Temps |
 |---|---|
 | Téléchargement et assemblage des données publiques, carte, pages par commune | quelques dizaines de minutes de calcul (test sur une intercommunalité de 12 communes du Loir-et-Cher) |
-| Site complet, accessible, bilingue, hors ligne, robot de nuit, contrôles, bilan public | fourni |
+| Site complet, accessible, bilingue, hors ligne, robot quotidien, contrôles, bilan public | fourni |
 | Méthode pas à pas, utilisable avec n'importe quel assistant d'IA ou à la main | fournie |
 | Espace d'administration sans code : document Grist des textes, rencontres et contacts, créé d'une commande | 5 minutes |
 
@@ -201,7 +207,7 @@ contact avec les nouveaux habitants, la relecture et l'entretien.
 Le reproche classique aux sites générés par une IA : pas d'espace d'administration, personne n'ose y toucher
 quand celui qui « savait parler à la machine » est parti. Ici :
 
-- **Les données se mettent à jour seules**, chaque nuit, contrôlées, avec bilan et alerte.
+- **Les données se mettent à jour seules**, chaque jour, contrôlées, avec bilan et alerte.
 - **Les textes se tiennent dans Grist**, comme un tableur : une ligne par bloc du site, une colonne pour
   l'anglais, une colonne « Contrôle » qui affiche ✔ conforme, ⚠ à vérifier ou ⛔ refusé pendant la saisie.
   Le robot relit le document plusieurs fois par jour et publie. `scripts/creer_base_contenus.py` crée le document
@@ -234,7 +240,7 @@ Détail et signalement d'un problème : [SECURITY.md](SECURITY.md).
 
 | Poste | Coût |
 |---|---|
-| Hébergement, robot de nuit, données, clés d'accès, bibliothèques, polices | **0 €** |
+| Hébergement, robot quotidien, données, clés d'accès, bibliothèques, polices | **0 €** |
 | Nom de domaine dédié (facultatif) | ≈ 10 à 15 € par an |
 | Temps du territoire : mise en route | quelques jours d'agent |
 | Temps du territoire : surveillance | quelques minutes par semaine, ½ à 1 jour par an |
@@ -261,7 +267,7 @@ récit, son identité, son accueil humain.
 - une adresse saisie → écoles et collège de secteur, santé, cars et trains, trajets, risques, fibre, prix ;
 - une carte IGN, une visite à 360°, le quotidien par thème, l'emploi, un mode enfants ;
 - une page par commune, lisible par les moteurs de recherche et les assistants d'IA ;
-- une mise à jour automatique chaque nuit, contrôlée avant publication, avec alerte si une source flanche ;
+- une mise à jour automatique chaque jour, contrôlée avant publication, avec alerte si une source flanche ;
 - **un espace d'administration sans code** : textes du site, phrases des communes, dates des rencontres,
   contacts et histoires insolites se modifient dans un document Grist ; une colonne « Contrôle » dit en direct
   ce qui sera publié ou refusé, le robot publie dans la journée, et une saisie refusée ne casse jamais le site ;
@@ -290,12 +296,12 @@ Le site produit, lui, ne contient aucune IA.
 
 Recherche faite en décembre 2026 (non exhaustive). Aucun ne réunit ce que la skill assemble : un site
 **porté par le territoire** (référent, rencontres, récit, emploi du conjoint), des données relues
-chaque nuit avec bilan public, une identité propre et une méthode reproductible par tout assistant.
+chaque jour avec bilan public, une identité propre et une méthode reproductible par tout assistant.
 
 | Projet | Ce qu'il fait | Ce que la skill apporte en plus | Ce qu'on peut lui emprunter |
 |---|---|---|---|
 | [Livewhere](https://fr.livewhere.app) | Note chaque quartier de France métropolitaine (trajets porte à porte, prix, loyers, écoles) pour les particuliers | Un service du territoire, avec un humain qui répond ; code ouvert | Les temps de trajet porte à porte calculés sur les horaires |
-| [CommuneScore](https://github.com/enorart/CommuneScore) | Site statique libre, critères au choix, Île-de-France | Tout territoire, robot de nuit, accueil | La pondération de critères par l'utilisateur |
+| [CommuneScore](https://github.com/enorart/CommuneScore) | Site statique libre, critères au choix, Île-de-France | Tout territoire, robot quotidien, accueil | La pondération de critères par l'utilisateur |
 | [C'est comment ici ?](https://cestcommentici.fr), tuveuxvivreou, Choisir sa ville, Où vivre | Fiches quartier ou commune à partir des données publiques | Porté par le territoire, récit et contacts locaux | Des indicateurs (APL médecins, projection climatique) |
 | [Integreat](https://integreat-app.de/en/) (Allemagne) | Plateforme libre d'accueil des nouveaux arrivants, multilingue, utilisée par de nombreuses communes | Données publiques croisées automatiquement, analyse d'adresse | Le multilingue et le partage de contenus types entre territoires |
 | [datagouv-skills](https://github.com/datagouv/datagouv-skills) et le serveur MCP data.gouv.fr | Accès des assistants d'IA aux données de data.gouv.fr | Une méthode complète pour fabriquer un service | L'accès direct aux jeux de données pendant la construction |
@@ -323,7 +329,7 @@ SKILL.md        la méthode, étape par étape
 AGENTS.md       consignes pour tout agent d'IA
 references/     sources, construction, identité, récit, contenus, contenus tenus dans Grist, robot et
                 autonomie, indexation, vérification, dépendances
-scripts/        téléchargement, construction, identité, pages par commune, contrôles, robot de nuit,
+scripts/        téléchargement, construction, identité, pages par commune, contrôles, robot quotidien,
                 création du document Grist des contenus (creer_base_contenus.py) et son test
 assets/gabarit/ le site d'exemple complet (les Loges), son guide du gestionnaire et le modèle de README
 assets/grist/   structure du document Grist des contenus (tables, contrôles, couleurs, verrous)

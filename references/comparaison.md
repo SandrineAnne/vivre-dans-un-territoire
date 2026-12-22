@@ -13,6 +13,8 @@ avec qui). La recherche d'adresse vient ensuite, pour ceux qui en ont une.
 3. **Le paysage de la nuit est rural et d'ici.** Jamais de tours ni de gratte-ciel. Même paysage aux deux bouts du
    curseur, seul le ciel change. Le nombre de maisons suit la population, l'eau n'apparaît que si le fleuve
    est à moins de 1,8 km de la mairie. La note rappelle que c'est un dessin.
+   **Elle se trouve en un geste** : bouton « 🌙 Votre future nuit » dans le formulaire de l'accueil, carte étoilée à côté du
+   loyer dans la comparaison, adresse directe `#nuit`. Sans réponse au formulaire, la scène suit le premier écran.
 4. **Chiffres prudents.** Au-delà de 100 fois moins de lumière, on écrit « plus de 100 fois » : la mesure est trop
    faible pour être précise. Une région n'est citée qu'à partir de 50 arrivées estimées.
 5. **Le guide ne répond pas à la place du visiteur** : aucune situation familiale cochée d'avance ; l'âge des

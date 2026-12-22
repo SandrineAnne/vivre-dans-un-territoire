@@ -24,7 +24,7 @@ insolites) se modifie **dans un document Grist, comme dans un tableur**. Personn
 
 - **Une ligne par bloc du site**, le texte en français, sa traduction anglaise.
 - **Une colonne « Contrôle »** qui répond pendant la saisie : ✔ conforme, ⚠ à vérifier, ⛔ refusé.
-- **En ligne dans l'heure** : le robot relit le document, contrôle chaque valeur et publie.
+- **En ligne dans la journée**, ou tout de suite avec un bouton : le robot relit le document, contrôle chaque valeur et publie.
 - **Impossible de casser le site** : une saisie refusée est écartée, le texte en ligne reste ; une page
   abîmée à la main n'est jamais publiée ; une panne de Grist ne change rien à l'affichage.
 - **Créé d'une commande** : `python3 scripts/creer_base_contenus.py` construit le document (tables,
@@ -37,9 +37,28 @@ Exemple : [le document des contenus de « Vivre dans les Loges »](https://docs.
 👉 **[Le pas à pas illustré](PAS-A-PAS-GRIST.md)**, pour les agents (modifier un texte, annoncer une rencontre,
 lire la colonne Contrôle) et pour la personne qui installe (créer le document en 15 minutes).
 
+## Nouveau : la question que se pose vraiment un candidat
+
+Un futur salarié ne connaît aucune adresse ici. Il se demande ce qu'il gagne, ce qu'il perd, et si l'autre
+poste ne serait pas mieux. L'accueil commence donc par trois réponses (où il vit, où serait le poste,
+avec qui il viendrait) et montre **ce qui change**, sources à l'appui :
+
+![Votre future nuit : le paysage d'ici sous le ciel de Châteauneuf-sur-Loire](docs/future-nuit.webp)
+
+- **Son loyer**, commune à commune, et les communes à moins de 20 minutes du poste.
+- **Ceux qui ont fait le même chemin** : combien de personnes de sa région se sont installées ici en un an.
+- **L'emploi de son conjoint**, métier par métier, et **la garde des tout-petits**.
+- **Sa future nuit** : la lumière mesurée par satellite chez lui et ici. Toute l'interface passe en nuit
+  étoilée ; le paysage dessiné est rural, adapté à la taille de la commune et à la présence du fleuve.
+- **« À savoir avant de dire oui »** : la voiture, la gare, l'hôpital, le médecin. Le site ne cache rien.
+- **« Vous hésitez avec un autre poste ? »** : les trois communes côte à côte, avec les mêmes sources, même
+  quand l'autre gagne.
+- Un lien à envoyer à son conjoint. Il ne contient que des codes de communes ; rien n'est enregistré ailleurs
+  que dans le navigateur.
+
 ## Focus : les données
 
-C'est la valeur du commun : **27 sources publiques**, gratuites et citées, réassemblées pour répondre à
+C'est la valeur du commun : **32 sources publiques**, gratuites et citées, réassemblées pour répondre à
 la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que j'ai autour de moi ? »).
 
 ![Le circuit des données : sources ouvertes, robot de nuit, ce que voit l'habitant, ce qu'aucune donnée ne dit](docs/donnees.png)
@@ -51,6 +70,9 @@ la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que
 | Médecins, soignants, pharmacies, hôpitaux | Annuaire santé (Assurance maladie), FINESS | **chaque nuit** |
 | Cars, trains, temps de trajet | GTFS du réseau régional et SNCF | à la construction |
 | Prix des maisons vendues, loyers | DVF (DGFiP), carte des loyers de l'État | 1 à 2 fois par an |
+| **La comparaison « avant / après »** avec n'importe quelle commune de France : loyer, lumière la nuit, garde d'enfants | Carte des loyers, Cerema (satellite VIIRS), Caf | chaque année |
+| Combien de personnes ont fait le même chemin | Insee, migrations résidentielles | chaque année |
+| Les métiers que les employeurs du bassin peinent à recruter | France Travail, enquête Besoins en main-d'œuvre | chaque année |
 | Fibre, eau du robinet, risques, étiquettes énergie | Arcep, Hub'eau, Géorisques, ADEME | à la construction |
 | Services publics et horaires | Annuaire de l'administration (service-public.fr) | à la construction |
 | Commerces, sport, culture, bornes, défibrillateurs | OpenStreetMap (© contributeurs, ODbL) | à la construction |
@@ -69,8 +91,11 @@ la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que
 > nuit suivante (intitulé, entreprise, contrat, commune, date, lien pour postuler ; aucun contact de
 > recruteur, aucune offre transmise à une IA). Marche à suivre : `references/robot-et-autonomie.md`.
 
-**Qualité, sans illusion.** Chaque nuit, le robot contrôle avant de publier, refuse une baisse anormale,
-publie un bilan source par source et prévient les gestionnaires si une source échoue deux nuits de suite.
+**Qualité, sans illusion.** Chaque jour, le robot contrôle avant de publier, refuse une baisse anormale, réessaie une source
+en panne, vérifie que la page en ligne est la bonne et prévient les gestionnaires si une source échoue deux jours
+de suite. La fiabilité des 30 derniers jours est visible par tous dans « Coulisses ». **Chaque mois**, un bilan d'une
+page arrive par courriel : jours sans panne, changements repris, ce qu'il reste à faire, nouvelles éditions à
+reprendre. Et si le robot lui-même se tait 36 heures, une fiche le signale.
 Quand le terrain va plus vite que la source (une pharmacie qui déménage), le référent saisit une
 correction locale ; le robot vérifie chaque nuit si la source officielle a rattrapé son retard.
 
@@ -179,7 +204,7 @@ quand celui qui « savait parler à la machine » est parti. Ici :
 - **Les données se mettent à jour seules**, chaque nuit, contrôlées, avec bilan et alerte.
 - **Les textes se tiennent dans Grist**, comme un tableur : une ligne par bloc du site, une colonne pour
   l'anglais, une colonne « Contrôle » qui affiche ✔ conforme, ⚠ à vérifier ou ⛔ refusé pendant la saisie.
-  Le robot relit le document chaque heure et publie. `scripts/creer_base_contenus.py` crée le document
+  Le robot relit le document plusieurs fois par jour et publie. `scripts/creer_base_contenus.py` crée le document
   (tables, contrôles, couleurs, verrous, partage) et le remplit avec les textes de la page.
 - **On ne peut pas casser le site** : une saisie refusée est écartée (le texte en ligne reste), une page
   cassée à la main n'est pas publiée, une panne de Grist ne change rien à l'affichage.
@@ -197,6 +222,7 @@ est qu'une donnée publique contienne un jour du code, ou qu'une clé d'accès f
 
 - **trois barrières indépendantes** contre le code injecté : données assainies à l'entrée, échappées
   à l'affichage, et politique de contenu du navigateur ;
+- **un robot éprouvé** : `scripts/test_robot.py` simule les pannes (source coupée, robot muet, page périmée) ;
 - **un test qui le prouve** : `scripts/test_injection.py` piège les 40 000 textes du site, le parcourt
   dans un vrai navigateur et échoue si le moindre code s'exécute ;
 - **un robot prudent** : clés jamais écrites ni renvoyées ailleurs, droits au minimum, actions
@@ -238,7 +264,7 @@ récit, son identité, son accueil humain.
 - une mise à jour automatique chaque nuit, contrôlée avant publication, avec alerte si une source flanche ;
 - **un espace d'administration sans code** : textes du site, phrases des communes, dates des rencontres,
   contacts et histoires insolites se modifient dans un document Grist ; une colonne « Contrôle » dit en direct
-  ce qui sera publié ou refusé, le robot publie dans l'heure, et une saisie refusée ne casse jamais le site ;
+  ce qui sera publié ou refusé, le robot publie dans la journée, et une saisie refusée ne casse jamais le site ;
 - **un filet de sécurité** : une page cassée par une modification à la main n'est jamais publiée ;
 - un hébergement gratuit (GitHub Pages) que le porteur reprend seul ; coûts réels détaillés dans le guide du gestionnaire ;
 - une méthode de récit de niveau professionnel (axe, tension, détail juste, scène plutôt qu'adjectif) avec

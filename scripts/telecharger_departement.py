@@ -87,7 +87,7 @@ etape("Lieux de covoiturage", os.path.join(DEPD, "bnlc.json"), bnlc)
 
 # 6. Carte des loyers (national : sert aussi au comparateur « ici ou là-bas »)
 def loyers(p):
-    url = U.get("loyers", "https://www.data.gouv.fr/api/1/datasets/r/55b34088-0964-415f-9df7-d87dd98a09be")  # édition 2025, appartements
+    url = U.get("loyers", "https://www.data.gouv.fr/api/1/datasets/r/129f764d-b613-44e4-952c-5ff50a8c9b73")  # édition 2025, MAISONS (le site affiche « maison de 100 m² » ; ne pas prendre le fichier « appartement »)
     brut = get(url)
     try:
         txt = brut.decode("utf-8-sig")

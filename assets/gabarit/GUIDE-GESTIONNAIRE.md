@@ -13,11 +13,11 @@ https://github.com/SandrineAnne/vivre-dans-un-territoire/blob/main/PAS-A-PAS-GRI
 Textes du site, phrases des communes, dates des rencontres, contacts et histoires insolites se modifient
 dans le document Grist « Vivre dans … — contenus du site » : (adresse du document Grist, voir contenus-grist.json)
 
-- **Dans Grist, on écrit ; le robot publie.** Chaque heure, il relit le document, contrôle chaque valeur
+- **Dans Grist, on écrit ; le robot publie.** Plusieurs fois par jour, il relit le document, contrôle chaque valeur
   et met le site à jour (moins d'une heure). Pour publier tout de suite : onglet **Actions** du dépôt →
   « Contenus (Grist) et publication » → **Run workflow**.
 - **La colonne « Contrôle »** dit, dès la saisie, ce que le robot fera de la ligne : ✔ conforme (en ligne
-  dans l'heure), ⚠ à vérifier (anglais manquant, lien refusé…), ⛔ refusé (mise en forme, texte trop long,
+  dans la journée), ⚠ à vérifier (anglais manquant, lien refusé…), ⛔ refusé (mise en forme, texte trop long,
   position manquante). Pas besoin d'aller sur GitHub pour savoir si une modification passera.
 - **On ne peut pas casser le site depuis Grist.** Un texte refusé (mise en forme, lien qui ne commence pas
   par https://, texte trop long) est écarté et signalé dans le récapitulatif ; le texte déjà en ligne reste.
@@ -39,10 +39,17 @@ dans le document Grist « Vivre dans … — contenus du site » : (adresse du d
 
 ## Suivre le site au quotidien
 
-- **Bilan de chaque nuit** : onglet **Actions** du dépôt → dernière exécution « Mise à jour des données
+- **Bilan de chaque mois, par courriel** : le robot envoie une page simple (jours sans panne, changements repris,
+  ce qu'il reste à faire, nouvelles éditions de données à reprendre). Tous les bilans restent dans l'onglet
+  **Issues**, étiquette `bilan-mensuel`.
+- **La fiabilité, visible par tous** : rubrique **Coulisses** du site, un carré par jour sur 30 jours.
+- **Le robot est surveillé** : programmé quatre fois par jour (GitHub en saute), il réessaie les sources en panne,
+  vérifie après publication que la page en ligne est la bonne, et une fiche « Le robot de mise à jour ne passe
+  plus » s'ouvre s'il se tait 36 heures. Il passe une fois par jour, le plus souvent le matin.
+- **Bilan de chaque passage** : onglet **Actions** du dépôt → dernière exécution « Mise à jour des données
   et publication » → récapitulatif. Il dit, source par source, ce qui a été mis à jour, ce qui ne l'a pas
   été, pourquoi, et que faire.
-- **Alerte par courriel** : si une même source échoue deux nuits de suite, le robot ouvre une fiche
+- **Alerte par courriel** : si une même source échoue deux jours de suite malgré les nouveaux essais, le robot ouvre une fiche
   « Données non mises à jour » (onglet **Issues**). Pour la recevoir par courriel : bouton **Watch** en haut
   du dépôt → « Custom » → « Issues ». La fiche se ferme seule quand tout est revenu.
 - **Corrections locales** (lieu déplacé ou fermé, pas encore corrigé à la source) : fichier
@@ -79,6 +86,8 @@ Référents, ambassadeurs, dates des rencontres, témoignages, quelques textes. 
 **Chaque bloc dit d'où il vient** — Bouton « Voir d'où viennent les données » : vert = automatique, orange = communauté de communes. Une erreur se corrige chez le producteur.
 
 **Si une source tombe en panne** — Le site garde la dernière version valide et l'indique dans le bilan de la nuit (voir plus bas). Si la panne dure deux nuits, les gestionnaires de la communauté de communes reçoivent un courriel automatique.
+
+**Données annuelles** — Les données de la comparaison de l'accueil se tiennent presque seules : lumière la nuit, garde d'enfants et métiers recherchés sont repris **chaque mois** par le robot. Pour les loyers, les nouveaux arrivants et les données de fond (écoles, commerces, horaires des mairies), le bilan du mois signale quand une nouvelle édition est à reprendre ; la personne qui suit la partie technique s'en charge avec la skill.
 
 **Peu de choses à tenir à la main** — Une dizaine de rubriques (référents, rencontres, témoignages, textes), à relire une fois par an.
 

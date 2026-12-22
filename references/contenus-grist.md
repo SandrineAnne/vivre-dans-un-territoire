@@ -2,7 +2,7 @@
 
 Le site reste un dossier de fichiers statiques. Ce qui doit être modifié par le porteur (textes,
 rencontres, contacts, phrases des communes, histoires insolites) vit dans un document Grist, sans code.
-Le robot le relit chaque heure, contrôle chaque valeur, réécrit la page et la publie.
+Le robot le relit plusieurs fois par jour, contrôle chaque valeur, réécrit la page et la publie.
 
 ## Pourquoi ainsi
 - **Personne n'ouvre le code pour changer une phrase.** Pas d'espace d'administration à héberger ni à
@@ -46,7 +46,7 @@ Guide illustré à remettre aux agents et à l'installateur : `PAS-A-PAS-GRIST.m
 
 ## La colonne « Contrôle » : le retour se voit dans Grist
 Chaque table a une colonne calculée « Contrôle » qui applique les mêmes règles que le robot, pendant la saisie :
-`✔ conforme : en ligne dans l'heure`, `⚠ conforme · anglais à traduire`, `⚠ vide : le site garde le texte actuel`,
+`✔ conforme : publié sous 24 h`, `⚠ conforme · anglais à traduire`, `⚠ vide : le site garde le texte actuel`,
 `⛔ refusé : balise ou code`, `⛔ position manquante : non affichée`, `— passée : n'apparaît plus`…
 Rouge pour ce qui est refusé, orange pour ce qui est à vérifier, vert pour ce qui passe. L'agent n'a pas
 besoin d'aller sur GitHub. Les formules sont dans `assets/grist/contenus-schema.json` : toute règle modifiée
@@ -77,7 +77,7 @@ modifiables et ni ajout ni suppression ; `Communes` : `Commune` non modifiable e
 partager en lecture publique, renseigner `contenus-grist.json` (`serveur`, `doc`).
 
 **Ensuite, dans tous les cas**
-- `python3 scripts/generer_workflow.py …` : publication chaque heure (`.github/workflows/contenus.yml`, bouton
+- `python3 scripts/generer_workflow.py …` : publication plusieurs fois par jour (`.github/workflows/contenus.yml`, bouton
   « Run workflow » pour publier tout de suite) et étape ajoutée au robot de nuit.
 - `python3 scripts/test_contenus.py DEPOT` puis, sur GitHub, « Run workflow » sur « Contenus (Grist) et
   publication » : le récapitulatif doit dire « rien n'a changé dans Grist ».

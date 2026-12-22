@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Test de sécurité : une donnée piégée peut-elle faire exécuter du code chez le visiteur ?
 
-    python3 test_injection.py DOSSIER_SITE
+    python3 test_injection.py DOSSIER_SITE [--volet balises|attributs|liens|adresse]
 
 Le site affiche des données venues de l'extérieur (sources publiques, robot de nuit). Si l'une
 d'elles contenait un jour du code (une balise, un lien « javascript: »), il ne doit jamais
@@ -25,7 +25,7 @@ import asyncio, collections, functools, http.server, json, os, re, shutil, socke
 if len(sys.argv) < 2:
     sys.exit(__doc__)
 SRC = os.path.abspath(sys.argv[1])
-DONNEES = ("data.json", "tourisme.json", "etat.json", "corrections.json", "adresses.json", "loyers_fr.json", "emploi.json")
+DONNEES = ("data.json", "tourisme.json", "etat.json", "corrections.json", "adresses.json", "loyers_fr.json", "emploi.json", "vie.json")
 BALISE = "\"'><img src=x data-piege=1 onerror=\"window.__piege=(window.__piege||0)+1\">"
 ATTRIBUT = "\"' onpointerover=\"window.__piege=(window.__piege||0)+1\" data-piege=1 x=\""
 LIENS = ["javascript:window.__piege=(window.__piege||0)+100//", "java\tscript:window.__piege=(window.__piege||0)+100//",
@@ -117,10 +117,10 @@ async def essai(pw, mode):
             q = urllib.parse.quote(BALISE)
             await pg.goto(base)
             cles = await pg.evaluate("Object.keys(localStorage)")
-            cles = cles or ["ccl-lang", "ccl-pw", "ccl-trav", "ccl-cmp", "ccl-jour", "ccl-orig", "ccl-avent"]
+            cles = cles or ["ccl-lang", "ccl-pw", "ccl-trav", "ccl-cmp", "ccl-jour", "ccl-orig", "ccl-avent", "ccl-projet"]
             for brut in (False, True):
                 await pg.evaluate("([ks,p,brut])=>ks.forEach(k=>localStorage.setItem(k,brut?p:JSON.stringify(p)))", [cles, BALISE, brut])
-                for h in (f"#ma-carte?a=47.86,2.22&l={q}&enfants=1", f"#visite?e={q}", f"#{q}", f"#quotidien?x={q}", "#travailler", "#accueil"):
+                for h in (f"#ma-carte?a=47.86,2.22&l={q}&enfants=1", f"#visite?e={q}", f"#{q}", f"#quotidien?x={q}", "#travailler", f"#accueil?o={q}&p={q}&ici={q}&a={q}&f={q}", "#accueil"):
                     await pg.goto(base + h); await pg.reload(); await pg.wait_for_timeout(2500)
         else:
             for langue in ("fr", "en"):
@@ -131,7 +131,10 @@ async def essai(pw, mode):
                     except Exception:
                         pass
                     await pg.wait_for_timeout(800)
-                for v in VUES:
+                for v in ["accueil?comparer"] + VUES:
+                    if v == "accueil?comparer":     # la comparaison « avant / après », avec un second poste
+                        c = await pg.evaluate("D.communes[0].i")
+                        v = f"accueil?o=91477&p={c}&ici={c}&f=famille&a=53130"
                     await pg.evaluate(f"location.hash='#{v}'"); await pg.wait_for_timeout(1800)
                     if v == "ma-carte":
                         bulles += await pg.evaluate(BULLES)
@@ -158,7 +161,7 @@ async def essai(pw, mode):
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as pw:
-        res = [await essai(pw, m) for m in ("balises", "attributs", "liens", "adresse")]
+        res = [await essai(pw, m) for m in ([sys.argv[sys.argv.index("--volet") + 1]] if "--volet" in sys.argv else ("balises", "attributs", "liens", "adresse"))]
     if all(res):
         print("Test d'injection réussi : aucune donnée piégée ne s'exécute ni ne s'affiche comme du code.")
     else:

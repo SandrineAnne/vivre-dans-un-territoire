@@ -1,26 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Le circuit des données d'un site « Vivre dans… »</title>
-<desc id="d">27 sources publiques ouvertes alimentent le site. 20 sont photographiées à la construction, 7 sont relues chaque nuit par un robot qui contrôle, publie un bilan et prévient les gestionnaires. Le site affiche chaque donnée avec sa source. Ce que les données ne disent pas (places en crèche, médecins qui acceptent de nouveaux patients, logements) fait l'objet d'un renvoi vers le bon interlocuteur. Les textes, les rencontres et les contacts sont tenus par les agents dans un document Grist, relu et publié chaque heure.</desc>
+<desc id="d">32 sources publiques ouvertes alimentent le site. 25 sont photographiées à la construction, 7 sont relues chaque nuit par un robot qui contrôle, publie un bilan et prévient les gestionnaires. Le site affiche chaque donnée avec sa source. Ce que les données ne disent pas (places en crèche, médecins qui acceptent de nouveaux patients, logements) fait l'objet d'un renvoi vers le bon interlocuteur. Les textes, les rencontres et les contacts sont tenus par les agents dans un document Grist, relu et publié chaque heure.</desc>
 <rect width="1200" height="660" fill="#f9f6ee"/>
 <text x="40" y="52" font-size="28" font-weight="700" fill="#0b5a40">Les données, le cœur du commun</text>
-<text x="40" y="82" font-size="16" fill="#5b5a54">27 sources publiques, gratuites, citées · 0 donnée personnelle · contrôlées avant chaque publication</text>
+<text x="40" y="82" font-size="16" fill="#5b5a54">32 sources publiques, gratuites, citées · 0 donnée personnelle · contrôlées avant chaque publication</text>
 
 <!-- colonne 1 : sources -->
 <rect x="40" y="110" width="330" height="330" rx="16" fill="#fff" stroke="#e1dacb"/>
 <text x="60" y="142" font-size="17" font-weight="700" fill="#0b5a40">1. Sources ouvertes</text>
 <g font-size="14" fill="#181818">
-<text x="60" y="172">📍 Adresses · Base adresse nationale</text>
-<text x="60" y="196">🗺️ Communes, carte · IGN (Géoplateforme)</text>
-<text x="60" y="220">🎒 Écoles, secteurs · Éducation nationale</text>
-<text x="60" y="244">🚌 Cars, trains · GTFS (transport.data)</text>
-<text x="60" y="268">🏠 Prix, loyers · DVF, carte des loyers</text>
-<text x="60" y="292">📶 Fibre, eau, risques, DPE · Arcep,</text>
-<text x="88" y="312">Hub'eau, Géorisques, ADEME</text>
-<text x="60" y="336">🏛 Services publics · service-public.fr</text>
-<text x="60" y="360">🛒 Commerces, sport · OpenStreetMap</text>
-<text x="60" y="384">🤝 Associations · RNA · 🚗 covoiturage</text>
+<text x="60" y="166">📍 Adresses · Base adresse nationale</text>
+<text x="60" y="188">🗺️ Communes, carte · IGN (Géoplateforme)</text>
+<text x="60" y="210">🎒 Écoles, secteurs · Éducation nationale</text>
+<text x="60" y="232">🚌 Cars, trains · GTFS (transport.data)</text>
+<text x="60" y="254">🏠 Prix, loyers · DVF, carte des loyers</text>
+<text x="60" y="276">📶 Fibre, eau, risques, DPE · Arcep,</text>
+<text x="88" y="295">Hub'eau, Géorisques, ADEME</text>
+<text x="60" y="317">🏛 Services publics · service-public.fr</text>
+<text x="60" y="339">🛒 Commerces, sport · OpenStreetMap</text>
+<text x="60" y="361">🤝 Associations · RNA · 🚗 covoiturage</text>
+<text x="60" y="383">✨ Nuit · Cerema · 👣 arrivées · Insee</text>
+<text x="60" y="405">👶 Garde · Caf · 🔧 métiers · BMO · 🦉 GBIF</text>
 </g>
-<text x="60" y="420" font-size="13" fill="#5b5a54">Photographiées à la construction, 1 à 2 fois par an</text>
+<text x="60" y="428" font-size="13" fill="#5b5a54">Photographiées à la construction, 1 à 2 fois par an</text>
 
 <rect x="40" y="452" width="330" height="186" rx="16" fill="#e2f1ea" stroke="#108961"/>
 <text x="60" y="477" font-size="17" font-weight="700" fill="#0b5a40">Relues chaque nuit (API)</text>
@@ -42,8 +44,8 @@
 
 <!-- colonne 2 : robot -->
 <rect x="444" y="110" width="324" height="496" rx="16" fill="#0b5a40"/>
-<text x="466" y="144" font-size="17" font-weight="700" fill="#fff">2. Le robot de nuit</text>
-<text x="466" y="166" font-size="13" fill="#bfe3d4">GitHub Actions, gratuit, chaque nuit</text>
+<text x="466" y="144" font-size="17" font-weight="700" fill="#fff">2. Le robot</text>
+<text x="466" y="166" font-size="13" fill="#bfe3d4">GitHub Actions, gratuit, chaque jour</text>
 <g font-size="14" fill="#fff">
 <text x="466" y="206">✔ Vérifie que la version en ligne est saine</text>
 <text x="466" y="236">⟳ Relit les 7 sources du jour</text>
@@ -53,9 +55,9 @@
 <text x="466" y="346">🧾 Bilan public, source par source :</text>
 <text x="490" y="366">ajouts, retraits, modifications</text>
 <text x="466" y="396">✉ Alerte aux gestionnaires si une</text>
-<text x="490" y="416">source échoue 2 nuits de suite</text>
+<text x="490" y="416">source échoue 2 jours de suite</text>
 <text x="466" y="446">📄 Refait les pages par commune</text>
-<text x="466" y="476">🚀 Publie (GitHub Pages)</text>
+<text x="466" y="476">🚀 Publie, puis vérifie la page en ligne</text>
 </g>
 <rect x="462" y="500" width="288" height="88" rx="12" fill="#084531"/>
 <text x="478" y="526" font-size="14" font-weight="700" fill="#ffd9c9">Corrections locales</text>
@@ -85,7 +87,7 @@
 <text x="862" y="532">🩺 Médecin traitant → 36 46, CPTS</text>
 <text x="862" y="554">🔑 Logements → référent du territoire</text>
 <text x="862" y="582" font-weight="700" fill="#6b4b00">Tenu par les agents dans Grist :</text>
-<text x="862" y="602" font-weight="700" fill="#6b4b00">textes, contacts, relus chaque heure</text>
+<text x="862" y="602" font-weight="700" fill="#6b4b00">textes, contacts, relus chaque jour</text>
 </g>
 <text x="40" y="654" font-size="12" fill="#5b5a54">Licences : Licence Ouverte 2.0 (État et opérateurs), ODbL (OpenStreetMap), CC BY / BY-SA (photos), conditions France Travail. Détail : references/sources.md</text>
 </svg>

@@ -79,7 +79,7 @@ accordé, le site affiche « En attente de l'accès » et renvoie vers francetra
 DEPOT/
   site/        ← copie de assets/gabarit/site/
   robot/       ← copie de scripts/robot/ (+ pages_indexables.py, publication.json : étape 7)
-  outils/      ← construire.py, telecharger_departement.py, photos.py, territoire.json, identite.json
+  outils/      ← construire.py, construire_vie.py, vie.config.json, telecharger_departement.py, photos.py, territoire.json, identite.json
   README.md    ← assets/gabarit/README.md, champs {{…}} remplis
   GUIDE-GESTIONNAIRE.md ← assets/gabarit/GUIDE-GESTIONNAIRE.md, adapté au porteur
   LICENSE      ← EUPL 1.2 (code) ; contenus et données : licences d'origine
@@ -94,7 +94,13 @@ GTFS régionaux et TER sur transport.data.gouv.fr (`references/sources.md`).
 ```
 python3 outils/telecharger_departement.py outils/territoire.json [--associations]
 python3 outils/construire.py outils/territoire.json            # telecharger, tuiles, assembler
+python3 outils/construire_vie.py DEPOT/site outils/vie.config.json   # comparaison « avant / après », nuit étoilée
 ```
+`vie.config.json` (modèle `scripts/vie.exemple.json`) : `dans` (« dans les Loges ») et `bassins` (codes et noms
+des bassins d'emploi de l'enquête BMO). Relancer après chaque nouveau `loyers_fr.json` : `construire_vie.py` y
+ajoute deux colonnes (nuit, garde) pour toute la France. L'interface est dans `site/lib/vie.js` et
+`site/lib/vie.css`, communs à tous les territoires : **aucun nom de territoire dedans, les corriger ici puis les
+recopier**. Règles d'usage : `references/comparaison.md`.
 Lire le journal : chaque « absent » ou nombre anormalement bas se traite avant d'aller plus loin.
 `construire.py` calcule aussi les réglages du robot (cercles de recherche des entreprises, seuils de
 contrôle, département) ; `territoire.json > robot` peut les forcer.
@@ -120,11 +126,13 @@ chaque superlatif prouvé ou retiré, chaque phrase de commune qui ne pourrait p
 
 ### 6. Robot de nuit
 `python3 scripts/generer_workflow.py DEPOT "Vivre dans …" https://compte.github.io/depot/`
+Trois tâches : mise à jour quotidienne (reprises, contrôle de la page en ligne), contenus Grist (surveille aussi le robot), contrôle
+mensuel avec bilan aux gestionnaires. Vérifier avec `python3 scripts/test_robot.py DEPOT`.
 Secrets, autonomie, coûts : `references/robot-et-autonomie.md`.
 
 ### 6 bis. Espace d'administration sans code (Grist)
 Textes, rencontres, contacts, phrases des communes et histoires insolites se tiennent dans un document Grist
-que le robot relit chaque heure, contrôle et publie. Une commande crée le document complet (tables, colonne
+que le robot relit plusieurs fois par jour, contrôle et publie. Une commande crée le document complet (tables, colonne
 « Contrôle » qui reprend les règles du robot, couleurs, verrous, lecture publique), le remplit avec les textes
 de la page et écrit `contenus-grist.json` :
 `python3 scripts/creer_base_contenus.py DEPOT "Vivre dans … — contenus du site"` (clé d'API Grist demandée

@@ -42,7 +42,8 @@ dépendance à un tiers sans engagement).
 | Éducation nationale : annuaire, carte scolaire des collèges, indicateurs | quotidien / annuel | moyen | La carte scolaire change à la rentrée ; une commune à plusieurs collèges n'est pas sectorisée à la rue (signalé dans le journal). Filtre de date ODS : `session=date'2025'`. |
 | GTFS des cars régionaux et des trains (transport.data.gouv.fr) | à chaque changement de service | **élevé** | Le calendrier d'un GTFS **expire** (souvent fin août et mi-décembre). `jour_type` doit être un jour couvert ; sinon zéro trajet. Les identifiants d'arrêts changent avec les réseaux. À refaire à chaque rentrée. |
 | DVF (prix de vente) | deux fois par an, 5 ans glissants | faible | Années à décaler (`dvf_annees`). |
-| Carte des loyers (ministère) | **un nouveau jeu chaque année** | **élevé** | L'adresse du fichier change chaque année : mettre à jour `sources.loyers`. |
+| Carte des loyers (ministère) | **un nouveau jeu chaque année** | **élevé** | L'adresse du fichier change chaque année : mettre à jour `sources.loyers`. Prendre le fichier « maison », pas « appartement ». Relancer ensuite `construire_vie.py`. |
+| Insee (migrations), Cerema (nuit), Caf (garde), France Travail (BMO), GBIF : `construire_vie.py` | **une nouvelle édition par an** | faible | Le site lit une copie (`vie.json`, `loyers_fr.json`) : une panne ne se voit pas. Adresses et années à mettre à jour en tête du script (`SRC`). |
 | ARCEP « Ma connexion internet » | trimestriel | moyen | Pas d'adresse stable du fichier communal : téléchargement manuel, facultatif. |
 | Géorisques (API GASPAR), Hub'eau (qualité de l'eau), ADEME (DPE) | variable | moyen | Précédent ADEME : changement d'identifiant de jeu (DPE v2 → `dpe03existant`). Une API qui change de version casse l'étape concernée : le journal l'indique. |
 | Annuaire de l'administration (service-public.fr) | quotidien | faible | Horaires et services publics. |

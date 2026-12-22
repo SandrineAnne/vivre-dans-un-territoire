@@ -21,6 +21,11 @@ photographie faite par `construire.py`, à refaire 1 à 2 fois par an. Risques e
 | Covoiturage | Base nationale des lieux de covoiturage | lien permanent data.gouv (`…/datasets/r/4fd78dee-e122-4c0d-8bf6-ff55d79f3af1`) | Construction | Licence Ouverte 2.0 |
 | Prix de vente | DVF (DGFiP), version géolocalisée | `files.data.gouv.fr/geo-dvf/latest/csv/ANNÉE/departements/DEP.csv.gz` | Construction | Licence Ouverte 2.0 |
 | Loyers | « Carte des loyers » (ministère de la Transition écologique) | lien permanent de la ressource « appartements » de l'édition de l'année → `sources.loyers` | Construction (nouvelle édition chaque année) | Licence Ouverte 2.0 |
+| Nouveaux habitants, région d'origine | Insee, recensement, base flux de mobilité résidentielle | `insee.fr/fr/statistiques/8998241` (CSV) ; effectifs regroupés par région, arrondis à la dizaine, rien sous 50 | `construire_vie.py`, chaque année | réutilisation libre avec mention de la source |
+| Lumière la nuit | Cerema, cartographie nationale des pratiques d'éclairage nocturne (satellite VIIRS, passage vers 1 h 30) | data.gouv, jeu `683ef7d1be0f78757411a7fd` (GeoPackage, 114 Mo) ; moyenne des 12 mois | `construire_vie.py`, chaque année | Licence Ouverte 2.0 |
+| Garde des moins de 3 ans | Caf (CNAF), taux de couverture | `data.caf.fr` (`txcouv_pe_epci`, sinon `txcouv_pe_com`) | `construire_vie.py`, chaque année | Licence Ouverte 2.0 |
+| Métiers recherchés | France Travail, enquête Besoins en main-d'œuvre | fichier annuel « Open data BMO » | `construire_vie.py`, chaque année | voir le jeu sur data.gouv |
+| Animaux de nuit | GBIF | `api.gbif.org/v1/occurrence/search`, comptages seulement ; noms d'espèces affichés, **jamais les lieux** | `construire_vie.py`, chaque année | citation de GBIF.org |
 | Fibre | ARCEP « Ma connexion internet », statistiques communales | `data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/` (fichier à choisir à la main) → `sources.arcep` | Construction, facultatif | Licence Ouverte 2.0 |
 | Risques | Géorisques (API GASPAR) | `georisques.gouv.fr/api/v1/gaspar/risques` | Construction | Licence Ouverte 2.0 |
 | Eau du robinet | Hub'eau (qualité de l'eau distribuée) | `hubeau.eaufrance.fr/api/v1/qualite_eau_potable` | Construction | Licence Ouverte 2.0 |

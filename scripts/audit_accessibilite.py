@@ -22,7 +22,7 @@ def opt(nom, defaut):
 AXE = opt("--axe", next((p for p in ("node_modules/axe-core/axe.min.js", "/tmp/axe/node_modules/axe-core/axe.min.js")
                          if os.path.exists(p)), ""))
 RAPPORT = opt("--rapport", "audit-accessibilite.md")
-VUES = ["accueil", "visite", "ma-carte", "quotidien", "travailler", "insolite"]
+VUES = ["accueil", "visite", "ma-carte", "quotidien", "travailler", "insolite", "coulisses"]
 REGLES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
 
@@ -89,6 +89,11 @@ async def main():
                     constats.setdefault("_titres", {"liste": set()})["liste"].add(t)
                 if True:
                     # états ouverts : résultat d'adresse, enfants, anglais (thèmes clair et sombre)
+                    c = await pg.evaluate("D.communes[0].i")          # comparaison « avant / après » et nuit étoilée
+                    await pg.evaluate(f"location.hash='#accueil?o=91477&p={c}&ici={c}&f=famille&a=53130'"); await pg.wait_for_timeout(2500)
+                    if await pg.evaluate("!!document.querySelector('#vie:not([hidden])')"):
+                        await pg.evaluate("document.querySelector('#nuit').scrollIntoView({behavior:'instant'})"); await pg.wait_for_timeout(700)
+                        await axe(pg, f"comparaison et nuit, {nom}, {theme}", constats); await maison(pg, f"comparaison et nuit, {nom}, {theme}", constats, nom == "téléphone")
                     await pg.evaluate("location.hash='#ma-carte'"); await pg.wait_for_timeout(1200)
                     adr = await pg.evaluate("""fetch('adresses.json').then(r=>r.json()).then(a=>{const s=a.s.find(x=>x[4]&&x[4].length);
                         const ci=a.c[s[0]];const c=D.communes.find(x=>x.i===ci)||{n:''};return (s[4][0]+' '+s[1]+' '+c.n).trim()})""")

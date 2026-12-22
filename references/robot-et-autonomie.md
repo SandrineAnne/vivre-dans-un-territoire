@@ -1,7 +1,12 @@
 # Robot de nuit, autonomie du porteur et coûts réels
 
 ## Le robot (`.github/workflows/mise-a-jour.yml`, généré par `scripts/generer_workflow.py`)
-Chaque nuit, dans l'ordre :
+**GitHub ne garantit pas les horaires.** Mesuré sur les deux sites en décembre 2026 : une tâche prévue à 3 h 41 part entre
+9 h 30 et midi, et une tâche « chaque heure » passe toutes les 4 à 7 heures. On ne promet donc jamais une heure.
+La mise à jour est programmée **quatre fois par jour** ; `robot/cadence.py` décide : la première qui passe travaille, les
+suivantes s'arrêtent aussitôt, sauf si une source est en panne (nouvel essai, 4 passages par jour au plus).
+
+À chaque mise à jour, dans l'ordre :
 1. **Contrôle de départ** (`robot/verifier.py`) : si la version enregistrée est abîmée, arrêt sans rien publier. Il vaut aussi pour les modifications à la main : chaque script de `index.html` est relu par `node --check` (Node.js est présent sur les machines de GitHub), le JSON-LD est relu, la recherche d'adresse et le menu doivent être présents. Une page cassée n'est donc jamais publiée ; le message donne la ligne et un extrait, et rappelle « Revert ».
 2. Ouverture du **bilan de la nuit** (`robot/journal.py` → `site/etat.json`).
 3. Sources : tourisme (`maj_tourisme.py`), France Travail (`maj_francetravail.py`), santé et
@@ -14,11 +19,26 @@ Chaque nuit, dans l'ordre :
    fiche « Données non mises à jour » ouverte dans l'onglet Issues (courriel aux gestionnaires qui suivent le dépôt),
    fermée automatiquement au retour à la normale.
 6. Enregistrement des données du jour et publication sur GitHub Pages.
+7. **Contrôle de la page en ligne** (`cadence.py … enligne`) : c'est bien la version du jour, et elle est complète.
+
+**Reprises réseau** : toute demande est refaite 3 fois (`journal.py`), en respectant le délai demandé par la source ; une clé
+refusée n'est pas réessayée. **Historique** : `etat.json > hist` garde 90 jours, affichés dans Coulisses (un carré par jour).
+
+## Contrôle du mois et bilan (`.github/workflows/mensuel.yml`)
+Du 2 au 5 de chaque mois, une seule fois : `outils/construire_vie.py … --auto` reprend la dernière édition de la nuit (Cerema), de
+la garde (Caf) et des métiers (BMO), refuse un résultat anormal, et cherche les nouvelles éditions des loyers et des migrations,
+dont l'adresse change (à reprendre à la main). `robot/bilan_mensuel.py` écrit une page simple, envoyée aux gestionnaires sous
+forme de fiche (Issues, étiquette `bilan-mensuel`) ouverte puis fermée. Les données reprises sont publiées au passage suivant.
+
+## Qui surveille le robot ?
+La tâche des contenus vérifie à chaque passage que la mise à jour a eu lieu depuis moins de 36 heures ; sinon, fiche « Le
+robot de mise à jour ne passe plus ». Limite : si GitHub désactive **toutes** les tâches du dépôt, aucune fiche ne part ; le site
+l'indique lui-même aux visiteurs (« certaines données ne sont pas à jour ») et le bilan du mois n'arrive pas.
 
 Plusieurs sites qui partagent les mêmes clés France Travail : horaires décalés d'au moins 15 minutes.
 
-## Publication horaire des contenus (`.github/workflows/contenus.yml`)
-Chaque heure (et sur « Run workflow ») : `robot/maj_contenus.py` relit le document Grist des contenus, contrôle
+## Publication des contenus (`.github/workflows/contenus.yml`)
+Plusieurs fois par jour (et sur « Run workflow ») : `robot/maj_contenus.py` relit le document Grist des contenus, contrôle
 chaque valeur, réécrit les blocs de texte et le bloc `contenus` de la page ; `robot/verifier.py` contrôle ; la page
 n'est enregistrée et publiée que si elle a changé. Rien à faire tant que `contenus-grist.json` n'a pas de `doc`.
 Même groupe de publication que le robot de nuit : les deux ne se marchent jamais dessus. Détail :

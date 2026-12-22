@@ -55,7 +55,7 @@ Bon à savoir :
 
 | Message | Que faire ? |
 |---|---|
-| ✔ **conforme : en ligne dans l'heure** | Rien : c'est parfait. |
+| ✔ **conforme : publié sous 24 h** | Rien : c'est parfait. |
 | ⚠ **conforme · anglais à traduire** | Remplir la colonne Anglais (ou demander à un collègue). En attendant, la version anglaise montre le français. |
 | ⚠ **vide : le site garde le texte actuel** | Vous avez effacé le texte. Le site ne change pas. Réécrivez-le, ou Ctrl + Z. |
 | ⚠ **affichée · source à préciser** (insolite) | Indiquer d'où vient l'information (lien ou référence) dans la colonne Source. |
@@ -102,7 +102,7 @@ Page **Contacts**, une ligne par contact :
 7. **Dessin** : choisissez l'illustration dans la liste.
 
 ### Étape 8 — Voir le résultat sur le site
-- Le robot passe **chaque heure** : votre modification est en ligne **dans l'heure**.
+- Le robot passe **plusieurs fois par jour** : votre modification est en ligne **dans la journée**, le plus souvent en quelques heures.
 - Ouvrez le site et **actualisez la page** (touche **F5**, ou **Ctrl + F5** si l'ancien texte reste affiché).
 - **Pressé ?** Si vous avez un compte sur GitHub avec les droits sur le dépôt du site : onglet **Actions** →
   à gauche « **Contenus (Grist) et publication** » → bouton **Run workflow** → **Run workflow**.
@@ -181,7 +181,7 @@ voir `references/contenus-grist.md`.
 4. **Contacts** : remplacez toute adresse personnelle par une adresse de service et cochez « Reçoit les messages
    du site ».
 5. **Test grandeur nature** : modifiez une phrase de commune, vérifiez le vert dans Contrôle, et retrouvez-la
-   sur le site dans l'heure.
+   sur le site dans la journée.
 
 ### Liste de vérification
 - [ ] Le document s'ouvre en navigation privée (lecture publique).

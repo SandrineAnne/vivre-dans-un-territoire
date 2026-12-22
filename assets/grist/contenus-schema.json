@@ -85,7 +85,7 @@
     {
      "type": "Text",
      "label": "Contrôle",
-     "formula": "import re\nD = r\"<[a-zA-Z/!?]|javascript:|vbscript:|data:[a-z0-9.+-]*[/;,]|file:/|\\{\\{|\\$\\{\"\nt = ($Texte or \"\").strip()\nif not t:\n  return \"✔ vide : pastille masquée\" if ($Cle or \"\").endswith(\"_badge\") else \"⚠ vide : le site garde le texte actuel\"\nif re.search(D, t, re.I):\n  return \"⛔ refusé : balise ou code (texte simple seulement)\"\nif len(t) > 900:\n  return \"⛔ refusé : plus de 900 caractères\"\na = ($Anglais or \"\").strip()\nif a and re.search(D, a, re.I):\n  return \"⚠ conforme, mais anglais refusé (balise ou code)\"\nif not a and $Cle != \"accueil.mots\":\n  return \"⚠ conforme · anglais à traduire\"\nreturn \"✔ conforme : en ligne dans l'heure\"",
+     "formula": "import re\nD = r\"<[a-zA-Z/!?]|javascript:|vbscript:|data:[a-z0-9.+-]*[/;,]|file:/|\\{\\{|\\$\\{\"\nt = ($Texte or \"\").strip()\nif not t:\n  return \"✔ vide : pastille masquée\" if ($Cle or \"\").endswith(\"_badge\") else \"⚠ vide : le site garde le texte actuel\"\nif re.search(D, t, re.I):\n  return \"⛔ refusé : balise ou code (texte simple seulement)\"\nif len(t) > 900:\n  return \"⛔ refusé : plus de 900 caractères\"\na = ($Anglais or \"\").strip()\nif a and re.search(D, a, re.I):\n  return \"⚠ conforme, mais anglais refusé (balise ou code)\"\nif not a and $Cle != \"accueil.mots\":\n  return \"⚠ conforme · anglais à traduire\"\nreturn \"✔ conforme : publié sous 24 h\"",
      "description": "Ce que le robot fera de la ligne. Se met à jour dès la saisie."
     }
    ],
@@ -162,7 +162,7 @@
     {
      "type": "Text",
      "label": "Contrôle",
-     "formula": "import re\np = ($Phrase or \"\").strip()\nif not p:\n  return \"— pas de phrase sur la fiche\"\nif re.search(r\"<[a-zA-Z/!?]|javascript:|vbscript:|data:[a-z0-9.+-]*[/;,]|file:/|\\{\\{|\\$\\{\", p, re.I):\n  return \"⛔ refusé : balise ou code\"\nif len(p) > 400:\n  return \"⛔ refusé : plus de 400 caractères\"\nif not ($Anglais or \"\").strip():\n  return \"⚠ conforme · anglais à traduire\"\nreturn \"✔ conforme : en ligne dans l'heure\""
+     "formula": "import re\np = ($Phrase or \"\").strip()\nif not p:\n  return \"— pas de phrase sur la fiche\"\nif re.search(r\"<[a-zA-Z/!?]|javascript:|vbscript:|data:[a-z0-9.+-]*[/;,]|file:/|\\{\\{|\\$\\{\", p, re.I):\n  return \"⛔ refusé : balise ou code\"\nif len(p) > 400:\n  return \"⛔ refusé : plus de 400 caractères\"\nif not ($Anglais or \"\").strip():\n  return \"⚠ conforme · anglais à traduire\"\nreturn \"✔ conforme : publié sous 24 h\""
     }
    ],
    [

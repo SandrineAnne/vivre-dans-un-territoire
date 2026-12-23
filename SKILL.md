@@ -1,6 +1,6 @@
 ---
 name: vivre-dans-un-territoire
-description: Fabrique, pour une intercommunalité ou un bassin de vie français, un portail d'accueil des nouveaux habitants et salariés « Vivre dans… » (adresse → écoles, santé, transports, logement, emploi ; carte ; visite 360° ; pages par commune lisibles par les moteurs et assistants d'IA ; mise à jour de nuit), à partir de données ouvertes et d'API publiques, à l'identité du territoire (marque ou charte, contrastes et licences contrôlés), conçu selon le RGAA, hébergé gratuitement et repris en autonomie par le territoire. Utiliser pour « site d'accueil des nouveaux habitants », « attractivité, accueil des salariés », « reproduire Vivre dans les Loges », « portail territoire », ou pour faire évoluer un tel site.
+description: Fabrique, pour une intercommunalité ou un bassin de vie français, un portail d'accueil des nouveaux habitants et salariés « Vivre dans… » (adresse → écoles, santé, transports, logement, emploi ; carte ; visite 360° ; pages par commune lisibles par les moteurs et assistants d'IA ; mise à jour de nuit), à partir de données ouvertes et d'API publiques, à l'identité du territoire (marque ou charte, contrastes et licences contrôlés), conçu selon le RGAA, hébergé gratuitement et repris en autonomie par le territoire. Utiliser pour « site d'accueil des nouveaux habitants », « attractivité, accueil des salariés », « reproduire Vivre dans la Communauté de communes des Loges », « portail territoire », ou pour faire évoluer un tel site.
 license: EUPL-1.2 (code) ; données et contenus sous leurs licences d'origine
 compatibility: Python 3.10+, git, compte GitHub ; facultatif Pillow, shapely, Playwright + Chromium, Node.js (audit d'accessibilité)
 ---
@@ -9,7 +9,7 @@ compatibility: Python 3.10+, git, compte GitHub ; facultatif Pillow, shapely, Pl
 
 Commun numérique prêt à l'emploi : un portail d'accueil complet, construit à partir de données
 publiques, que n'importe quel territoire peut reproduire, héberger gratuitement et faire vivre lui-même.
-Exemple de référence dans `assets/gabarit/site/` : **Vivre dans les Loges** (20 communes, Loiret).
+Exemple de référence dans `assets/gabarit/site/` : **Vivre dans la Communauté de communes des Loges** (20 communes, Loiret).
 
 ## Pour tout assistant, et pour les humains
 Cette méthode ne dépend d'aucun fournisseur d'IA. Elle suit le format ouvert des « Agent Skills »

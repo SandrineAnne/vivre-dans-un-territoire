@@ -8,6 +8,7 @@ Lance un petit serveur local, puis sur ordinateur ET sur téléphone :
   - ouvre chaque rubrique et relève les erreurs JavaScript ;
   - cherche une adresse réelle du territoire et vérifie que l'analyse s'affiche ;
   - bascule en anglais ;
+  - vérifie que le formulaire de l'accueil s'ouvre vide, même après un premier essai ;
   - mesure les « sauts » de mise en page pendant le défilement de l'accueil (doit rester < 0,1) ;
   - relève tout blocage par la politique de sécurité (CSP).
 --captures enregistre des captures d'écran dans captures/ pour les regarder.
@@ -75,10 +76,21 @@ async def main():
             # 4. anglais
             if await pg.locator("#btnLang").count():
                 await pg.click("#btnLang"); await pg.wait_for_timeout(600)
-            ok = not err and not csp and cls < 0.1 and len(res) > 10
+            # 5. le formulaire de l'accueil s'ouvre vide, même après un premier essai sur le même appareil
+            vide = True
+            if await pg.locator("#douQ").count():
+                await pg.goto("about:blank"); await pg.goto(base); await pg.wait_for_timeout(2000)
+                if await pg.locator("#douQ").is_visible():
+                    await pg.fill("#douQ", "Palaiseau"); await pg.wait_for_selector("#douL li[data-k]", timeout=15000)
+                    await pg.keyboard.press("Enter"); await pg.locator("#dou button[type=submit]").click(); await pg.wait_for_timeout(1500)
+                    essai = await pg.evaluate("!document.querySelector('#vie').hidden")
+                    await pg.goto("about:blank"); await pg.goto(base); await pg.wait_for_timeout(2000)
+                    vide = essai and await pg.evaluate("document.querySelector('#douQ').value==='' && document.querySelector('#vie').hidden && !document.querySelector('input[name=vf]:checked')")
+            ok = not err and not csp and cls < 0.1 and len(res) > 10 and vide
             bilan.append(ok)
             print(f"[{'OK' if ok else 'À REVOIR'}] {nom} — erreurs JS : {err or 'aucune'} | CSP : {csp or 'rien de bloqué'} | "
-                  f"sauts de mise en page : {cls:.3f} | adresse « {adr} » → {res or 'AUCUN RÉSULTAT'}")
+                  f"sauts de mise en page : {cls:.3f} | adresse « {adr} » → {res or 'AUCUN RÉSULTAT'} | "
+                  f"accueil vide à l'ouverture : {'oui' if vide else 'NON, réponses du visiteur précédent affichées'}")
             await pg.close()
         await b.close()
     sys.exit(0 if all(bilan) else 1)

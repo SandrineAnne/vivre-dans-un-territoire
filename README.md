@@ -11,7 +11,7 @@ méthode sont faits. Ce qui reste au territoire, c'est ce qu'aucun outil ne peut
 qui répond (voir « Prêt à l'emploi : ce qui reste à faire »).
 
 Exemples en ligne (démonstrations, en attente de validation par les territoires concernés) :
-- Vivre dans les Loges — https://sandrineanne.github.io/vivre-dans-les-loges/
+- Vivre dans la Communauté de communes des Loges — https://sandrineanne.github.io/vivre-dans-les-loges/
 - Vivre dans le Pays Giennois — https://sandrineanne.github.io/vivre-pays-giennois/
 
 ## Nouveau : la question que se pose vraiment un candidat

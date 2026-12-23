@@ -1,7 +1,8 @@
 "use strict";
 /* « Avant / après » et « Votre future nuit » : module commun à tous les sites « Vivre dans… ».
    Lit vie.json (construit par construire_vie.py), loyers_fr.json et data.json. Aucun nom de territoire ici.
-   Rien n'est envoyé : les réponses restent dans le navigateur (codes de communes seulement). */
+   Rien n'est envoyé ni enregistré : les réponses durent le temps de la page, le formulaire est vide à chaque ouverture
+   (sauf lien « Envoyer cette comparaison », qui porte lui-même les réponses : codes de communes seulement). */
 (function(){
 const q=s=>document.querySelector(s),calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const en=()=>typeof LANG!=='undefined'&&LANG==='en',tr=(f,a)=>en()?a:f;
@@ -14,11 +15,11 @@ const DE={"Île-de-France":"d'Île-de-France","Centre-Val de Loire":"du Centre-V
 const region=code=>{const d=/^2[AB]/.test(code)?code.slice(0,2):code.slice(0,2);return Object.keys(REG).find(r=>REG[r].split(" ").includes(d))};
 const a_=n=>/^Le /.test(n)?"au "+n.slice(3):/^Les /.test(n)?"aux "+n.slice(4):"à "+n,de_=n=>/^Le /.test(n)?"du "+n.slice(3):/^Les /.test(n)?"des "+n.slice(4):/^[AEIOUYÉÈÊÎÔH]/i.test(n)?"d'"+n:"de "+n;
 if(typeof EN==='object')Object.assign(EN,{"Vous vivez à":"You live in","Votre poste serait à":"Your job would be in","Vous viendriez":"You would come","Seul(e)":"Alone","À deux":"As a couple","En famille":"With family","Voir ce qui change":"See what changes","Votre future nuit":"Your future nights",
-"Loyer, nuits, emploi du conjoint, garde d'enfants. Vos réponses restent dans votre navigateur.":"Rent, nights, partner's job, childcare. Your answers stay in your browser.","Vous avez déjà une adresse en tête ?":"Already have an address in mind?",
+"Loyer, nuits, emploi du conjoint, garde d'enfants. Vos réponses ne sont ni envoyées ni enregistrées.":"Rent, nights, partner's job, childcare. Your answers are neither sent nor saved.","Vous avez déjà une adresse en tête ?":"Already have an address in mind?",
 "Votre loyer, vos nuits, l'emploi de votre moitié : ce qui change, chiffres publics à l'appui.":"Your rent, your nights, your partner's job: what changes, backed by public figures."});
-let V=null,FR=null,P=Object.assign({o:null,p:null,ici:null,a:null,f:null},LS.get(PREF+'projet',{})||{}),metier=null,nuitR=null;
-if(!/^\d[\dAB]\d{3}$/.test(P.o||""))P.o=null;if(!/^\d[\dAB]\d{3}$/.test(P.a||""))P.a=null;
-const garder=()=>LS.set(PREF+'projet',P);
+let V=null,FR=null,P={o:null,p:null,ici:null,a:null,f:null},metier=null,nuitR=null,vuCarte=false,vuGuide=false;
+/* réponses gardées par les versions précédentes du site : on les efface */
+try{['projet','orig','vuCarte','vuGuide'].forEach(k=>localStorage.removeItem(PREF+k))}catch(e){}
 const natio=()=>FR?Promise.resolve(FR):chargeLoy().then(L=>{FR={};L.forEach(x=>FR[x.i]=x);return FR});
 const fiche=code=>{const x=FR&&FR[code];return x?{i:code,n:x.n.replace(/ Arrondissement$/,""),d:x.d,loyer:x.l?r10(x.l*100):null,nuit:x.u,garde:x.g}:null};
 
@@ -45,7 +46,7 @@ function formulaire(){const f=q('#dou');if(!f)return;const s=q('#vieP');
   f.querySelectorAll('input[name=vf]').forEach(r=>{r.addEventListener('change',()=>{P.f=r.value})});
   f.addEventListener('submit',e=>{e.preventDefault();natio().then(()=>{if(!P.o){const s=nrm(inp.value),x=s&&Object.values(FR).find(y=>y.k===s);if(x)P.o=x.i}
    const er=q('#vqE');if(!P.o){er.hidden=false;er.textContent=tr("Indiquez d'abord la commune où vous vivez.","First tell us the town you live in.");inp.focus();return}
-   er.hidden=true;garder();guider();rendre(true)})});
+   er.hidden=true;guider();rendre(true)})});
   }
  f.querySelectorAll('input[name=vf]').forEach(r=>r.checked=r.value===P.f);if(P.o)natio().then(()=>{const x=fiche(P.o);if(x)q('#douQ').value=x.n})}
 
@@ -112,13 +113,13 @@ function rendre(aller){if(!V||!FR||!P.o)return;const o=fiche(P.o);if(!o)return;c
  <div class="v-ch"><p>${P.p&&COM[P.p]?tr(`Vivre à moins de 20 minutes de votre poste ${esc(a_(COM[P.p].n))} : changez de commune, tout se recalcule.`,`Living within 20 minutes of your job in ${esc(COM[P.p].n)}: switch town, everything updates.`):tr("Changez de commune, tout se recalcule.","Switch town, everything updates.")}</p><div role="group" aria-label="${tr("Commune où vivre","Town to live in")}">${(dejaIci?A:[{c:COM[P.ici],t:null},...A]).map(({c,t})=>`<button type="button" class="v-c" data-i="${esc(c.i)}" aria-pressed="${c.i===P.ici}"><b>${esc(c.n)}</b><small>${[t===0?tr("sur place","in town"):t!=null?"≈ "+t+" min":null,c.ly&&c.ly[1]?tr(`loyer ≈ ${nb(r10(c.ly[1]*100))} €`,`rent ≈ €${nb(r10(c.ly[1]*100))}`):null].filter(Boolean).join(" · ")}</small></button>`).join("")}</div></div>
  <div class="v-g">${carteLoyer(o,i,a)}${carteNuit(o,i)}${carteChemin(o)}${carteMetier()}${fam?carteGarde(o,i)+carteSavoir(i,"l7"):carteSavoir(i,"l12")}${carteAutre(o,i,a)}</div>
  <div class="v-act"><button type="button" class="btn" id="vCarte">${tr(`Voir ${esc(i.n)} sur la carte`,`See ${esc(i.n)} on the map`)} →</button><button type="button" class="btn ghost" id="vEnv">${tr("Envoyer cette comparaison","Send this comparison")}</button><button type="button" class="v-b" id="vMod">${tr("Modifier mes réponses","Change my answers")}</button></div></div>`;
- S.querySelector('.v-ch').addEventListener('click',e=>{const b=e.target.closest('.v-c');if(!b)return;P.ici=b.dataset.i;garder();rendre();const n=q(`.v-c[data-i="${P.ici}"]`);n&&n.focus({preventScroll:true})});
- metierBranche();champ(q('#vA'),q('#vAL'),x=>{if(!x)return;P.a=x.i;garder();rendre();const t=q('.v-t');t&&t.scrollIntoView({behavior:calme?'auto':'smooth',block:'center'})});
- q('#vA').addEventListener('search',e=>{if(!e.target.value&&P.a){P.a=null;garder();rendre()}});
+ S.querySelector('.v-ch').addEventListener('click',e=>{const b=e.target.closest('.v-c');if(!b)return;P.ici=b.dataset.i;rendre();const n=q(`.v-c[data-i="${P.ici}"]`);n&&n.focus({preventScroll:true})});
+ metierBranche();champ(q('#vA'),q('#vAL'),x=>{if(!x)return;P.a=x.i;rendre();const t=q('.v-t');t&&t.scrollIntoView({behavior:calme?'auto':'smooth',block:'center'})});
+ q('#vA').addEventListener('search',e=>{if(!e.target.value&&P.a){P.a=null;rendre()}});
  q('#vCarte').onclick=()=>goMap(()=>showCommune(COM[P.ici],true));q('#vEnv').onclick=envoyer;
  q('#vMod').onclick=()=>{q('#dou').scrollIntoView({behavior:calme?'auto':'smooth',block:'center'});setTimeout(()=>q('#douQ').focus({preventScroll:true}),400)};
  const N=q('#nuit');if(N&&S.nextElementSibling!==N)S.after(N);nuit(o,i);parcours();
- const ex=FR[P.o];window.ORIG={i:ex.i,n:ex.n,d:ex.d,l:ex.l};LS.set(PREF+'orig',window.ORIG);
+ const ex=FR[P.o];window.ORIG={i:ex.i,n:ex.n,d:ex.d,l:ex.l};
  if(aller){S.scrollIntoView({behavior:calme?'auto':'smooth',block:'start'});setTimeout(()=>q('#vieT').focus({preventScroll:true}),calme?0:500)}}
 function lien(){const u=new URLSearchParams({o:P.o,ici:P.ici});if(P.p)u.set('p',P.p);if(P.a)u.set('a',P.a);if(P.f)u.set('f',P.f);return location.origin+location.pathname+"#accueil?"+u}
 async function envoyer(){const u=lien(),t=tr(`${fiche(P.o).n} ou ${fiche(P.ici).n} ? Voici ce qui changerait.`,`${fiche(P.o).n} or ${fiche(P.ici).n}? Here is what would change.`);
@@ -126,7 +127,7 @@ async function envoyer(){const u=lien(),t=tr(`${fiche(P.o).n} ou ${fiche(P.ici).
  try{await navigator.clipboard.writeText(t+" "+u);notif(tr("Lien copié : collez-le dans un message.","Link copied: paste it into a message."))}catch(e){prompt(tr("Copiez ce lien :","Copy this link:"),u)}}
 
 /* ---------- le parcours sait où vous en êtes ---------- */
-function parcours(){const E=[!!P.o,!!(typeof dernier!=='undefined'&&dernier)||LS.get(PREF+'vuCarte',0)===1,LS.get(PREF+'vuGuide',0)===1],L=[...document.querySelectorAll('.portes-g .porte')];let suite=E.indexOf(false);
+function parcours(){const E=[!!P.o,!!(typeof dernier!=='undefined'&&dernier)||vuCarte,vuGuide],L=[...document.querySelectorAll('.portes-g .porte')];let suite=E.indexOf(false);
  L.forEach((p,k)=>{p.classList.toggle('fait',E[k]);p.classList.toggle('suite',P.o&&k===suite);let s=p.querySelector('.v-etat');if(E[k]){if(!s){s=document.createElement('span');s.className='v-etat';p.appendChild(s)}s.textContent=tr("✓ fait","✓ done")}else if(s)s.remove()})}
 
 /* ---------- votre future nuit ---------- */
@@ -144,7 +145,7 @@ function nuit(o,i){const N=q('#nuit');if(!N||!V)return;const REF=V.nuit.ref||["P
  <div class="n-c"><label for="nR">${tr("Sous quel ciel ?","Under which sky?")}</label><input id="nR" type="range" min="0" max="100" value="${calme?100:nuitR==null?0:nuitR}" aria-valuetext=""><div class="n-b"><span><b>${tr(`Celui ${esc(de_(la.n))}`,esc(la.n))}</b>${dec(la.v)} ${tr("de lumière","of light")}</span><span><b>${tr(`Celui ${esc(de_(ic.n))}`,esc(ic.n))}</b>${dec(ic.v)} ${tr("de lumière","of light")}</span></div></div>
  ${sombre?`<p class="n-s"><button type="button" id="nS">${sombre.t?tr(`Plus noir encore à ${sombre.t} min de votre poste : ${esc(sombre.c.n)}, ${foisMoins(la.v,V.nuit.c[sombre.c.i])}`,`Darker still, ${sombre.t} min from your job: ${esc(sombre.c.n)}, ${foisMoins(la.v,V.nuit.c[sombre.c.i])}`):tr(`Plus noir encore à ${esc(sombre.c.n)} : ${foisMoins(la.v,V.nuit.c[sombre.c.i])}`,`Darker still in ${esc(sombre.c.n)}: ${foisMoins(la.v,V.nuit.c[sombre.c.i])}`)} →</button></p>`:""}${liste&&!en()?`<p class="n-f">Vos voisins de nuit, observés dans les environs depuis 2016 : ${esc(liste)}.</p>`:liste?`<p class="n-f">Your night-time neighbours include owls, nightingales and beavers, all seen in the area since 2016.</p>`:""}`;
  q('#nuitF').innerHTML=tr(`Lumière moyenne ${esc(V.nuit.an)} mesurée par satellite vers 1 h 30 du matin, en nW/cm²/sr (Cerema, d'après VIIRS) ; l'éclairage public est alors éteint dans certaines communes. Le paysage est un dessin, pas une vue réelle ; le nombre d'étoiles illustre l'écart mesuré, il ne le compte pas. Animaux : observations naturalistes partagées sur GBIF, sans indication de lieu.`,`Average ${esc(V.nuit.an)} light measured by satellite at about 1:30 am, in nW/cm²/sr (Cerema, from VIIRS); street lights are off by then in some towns. The landscape is a drawing: the stars illustrate the measured gap, they do not count it. Animals: naturalist records shared on GBIF, without locations.`);
- const bS=q('#nS');if(bS)bS.onclick=()=>{P.ici=sombre.c.i;nuitR=100;garder();rendre();const y=q('#nR');y&&y.focus({preventScroll:true})};
+ const bS=q('#nS');if(bS)bS.onclick=()=>{P.ici=sombre.c.i;nuitR=100;rendre();const y=q('#nR');y&&y.focus({preventScroll:true})};
  const r=q('#nR'),dire=()=>{const t=+r.value/100;r.setAttribute('aria-valuetext',t<.5?la.n:ic.n);ciel.cible(eclat(la.v)+(eclat(ic.v)-eclat(la.v))*t,t)};
  r.addEventListener('input',()=>{ciel.main=true;nuitR=+r.value;dire()});ciel.r=r;ciel.dire=dire;ciel.ici(cIci);dire();if(calme||nuitR!=null)ciel.sauter()}
 const ciel=(()=>{const C=q('#ciel');let x=null,W=0,H=0,Z=0,s=1,sc=1,t=0,tc=0,vue=false,af=0,T0=0,E=[],lac=null,fil=null,W0=0;
@@ -192,9 +193,9 @@ function lireLien(){const h=location.hash.slice(1);if(!h.startsWith("accueil?"))
 function demarrer(){const h2=q('#portesT');if(h2)document.documentElement.style.setProperty('--vt',getComputedStyle(h2).fontFamily);const recu=lireLien();formulaire();enfantsVue();ciel.partir();nuit(null,null);parcours();
  if(P.o)natio().then(()=>{if(!FR[P.o]){P.o=null;return}const inp=q('#douQ');if(inp)inp.value=fiche(P.o).n;guider();rendre(recu)});
  if(location.hash==='#nuit')setTimeout(versNuit,600);
- addEventListener('hashchange',()=>{if(location.hash==='#nuit')setTimeout(versNuit,300);document.documentElement.classList.remove('nuit-on');if(location.hash.startsWith("#ma-carte"))LS.set(PREF+'vuCarte',1);if(lireLien())natio().then(()=>{formulaire();rendre(true)});parcours()});
+ addEventListener('hashchange',()=>{if(location.hash==='#nuit')setTimeout(versNuit,300);document.documentElement.classList.remove('nuit-on');if(location.hash.startsWith("#ma-carte"))vuCarte=true;if(lireLien())natio().then(()=>{formulaire();rendre(true)});parcours()});
  const F=q('.q .chips[data-q="foyer"]');F&&F.addEventListener('click',()=>setTimeout(enfantsVue,0));
- const cp=q('#composer');cp&&cp.addEventListener('click',()=>{LS.set(PREF+'vuGuide',1);setTimeout(parcours,50)});
+ const cp=q('#composer');cp&&cp.addEventListener('click',()=>{vuGuide=true;setTimeout(parcours,50)});
  const pd=q('#porteDou');if(pd){pd.dataset.ok=1;pd.onclick=()=>{const S=q('#vie');(S.hidden?q('#dou'):S).scrollIntoView({behavior:calme?'auto':'smooth',block:S.hidden?'center':'start'});if(S.hidden)setTimeout(()=>q('#douQ').focus({preventScroll:true}),400)}}
  const pc=q('.portes-g a.porte[href="#ma-carte"]');pc&&pc.addEventListener('click',e=>{if(P.o&&P.ici&&COM[P.ici]){e.preventDefault();goMap(()=>showCommune(COM[P.ici],true))}});
  const bl=q('#btnLang');bl&&bl.addEventListener('click',()=>setTimeout(()=>{formulaire();if(P.o&&FR)rendre();else nuit(null,null);parcours()},0))}

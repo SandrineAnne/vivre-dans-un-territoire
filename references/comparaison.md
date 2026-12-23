@@ -20,7 +20,8 @@ avec qui). La recherche d'adresse vient ensuite, pour ceux qui en ont une.
 5. **Le guide ne répond pas à la place du visiteur** : aucune situation familiale cochée d'avance ; l'âge des
    enfants n'apparaît que pour une famille.
 6. **Vie privée.** Le lien partagé ne contient que des codes de communes et « seul / couple / famille ».
-   Rien n'est envoyé ; tout s'efface par « Effacer mes adresses et réglages ».
+   Rien n'est envoyé ni enregistré : le formulaire et la comparaison sont **vides à chaque ouverture**, pour que chacun
+   puisse essayer sans tomber sur les réponses du précédent. Seul un lien partagé ouvre une comparaison déjà faite.
 7. **Mouvement.** Animation du ciel seulement à l'écran ; image fixe si le visiteur a demandé moins d'animations.
 
 ## Fichiers

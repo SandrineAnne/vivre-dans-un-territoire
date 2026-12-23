@@ -1,4 +1,4 @@
-# Guide du gestionnaire — Vivre dans les Loges
+# Guide du gestionnaire — Vivre dans la Communauté de communes des Loges
 
 Ce guide est destiné à la structure qui porte le site et à ses gestionnaires. Il n'apparaît pas sur le
 site : les visiteurs n'y voient que les mentions légales et les sources (lien en bas de page).

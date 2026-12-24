@@ -32,10 +32,20 @@ Le robot lit n'importe quelle instance : seule l'adresse `serveur` de `contenus-
 
 | Porteur | Instance conseillée | À savoir |
 |---|---|---|
-| Commune de moins de 3 500 habitants, petit EPCI | Grist de l'ANCT (incubateur des territoires, Suite territoriale) | Seuils affichés par l'ANCT : communes de moins de 3 500 habitants, EPCI de moins de 15 000 ; vérifier l'éligibilité auprès de l'ANCT ou de l'opérateur public de services numériques |
-| Service de l'État | Grist interministériel (grist.numerique.gouv.fr) | Ouvert aux agents publics de l'État |
+| Commune de moins de 3 500 habitants, petit EPCI | Grist de l'ANCT (incubateur des territoires, Suite territoriale) | Communes de moins de 3 500 habitants, EPCI de moins de 15 000, ou adhérents d'une structure de mutualisation partenaire ; vérifier sur suiteterritoriale.anct.gouv.fr |
+| Service de l'État | Grist interministériel (grist.numerique.gouv.fr) | Ouvert aux agents de l'État, **pas aux collectivités** |
 | Département, grande collectivité qui a son instance | Grist de la collectivité | Le document reste chez elle ; ouvrir la lecture au robot (lecture publique ou clé en lecture seule) |
-| Association, entente économique, prototype | Grist en ligne (docs.getgrist.com, offre gratuite) | Hébergement par la société Grist Labs : n'y mettre que des contenus publics, ce qui est le cas ici. Offre gratuite (déc. 2026) : 5 000 lignes et 5 000 appels d'API par document et par jour (le robot en fait ≈ 125), historique 30 jours, **deux invités gratuits par document** ; l'offre peut changer |
+| Association, entente économique, prototype | Grist en ligne (docs.getgrist.com, offre gratuite) | Hébergement par la société Grist Labs : n'y mettre que des contenus publics, ce qui est le cas ici. Offre gratuite (déc. 2026) : 5 000 lignes par document, **3 000 appels d'API par mois pour tout le compte**, historique 30 jours, **deux invités gratuits par document**, dix membres par équipe ; l'offre peut changer |
+
+### Le quota d'appels de l'offre gratuite
+Depuis juillet 2026, Grist en ligne compte **3 000 appels par mois pour tout le compte** (5 000 par jour et par document auparavant).
+- La tâche des contenus lance `maj_contenus.py site --si-change` : **un appel** demande la date de modification du document ; les cinq
+  tables ne sont lues que si elle a bougé. La mise à jour du jour lit toujours tout (6 appels).
+- Elle est programmée de 5 h à 23 h, deux fois par heure. GitHub en saute beaucoup ; s'il les honorait tous, un site ferait ≈ 1 300 appels
+  par mois. **Deux sites par compte au plus** ; au-delà, un compte par site, une autre instance ou l'offre payante.
+- Quota atteint : le site ne bouge pas, le bilan le dit en clair, les textes attendent le mois suivant.
+- **Nom du propriétaire** : l'interface de Grist donne à tout lecteur d'un document public le nom du propriétaire de l'espace **personnel** où il
+  est rangé. Utiliser un espace d'équipe au nom du porteur. Le robot ne garde que la date.
 
 Déménager : télécharger le document (menu ⋯ → Télécharger → .grist), l'importer dans la nouvelle instance,
 reposer les verrous et le partage, puis changer `serveur` et `doc` dans `contenus-grist.json`. Si l'instance

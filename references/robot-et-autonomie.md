@@ -24,6 +24,17 @@ suivantes s'arrêtent aussitôt, sauf si une source est en panne (nouvel essai, 
 **Reprises réseau** : toute demande est refaite 3 fois (`journal.py`), en respectant le délai demandé par la source ; une clé
 refusée n'est pas réessayée. **Historique** : `etat.json > hist` garde 90 jours, affichés dans Coulisses (un carré par jour).
 
+## La vie quotidienne, une alerte par source
+`outils/construire_quotidien.py … --auto` tourne dans la tâche de chaque jour. Neuf lignes de suivi : air, eau, cantines, fermes,
+population, taxe foncière, météo, étés 2050, bruit. Règles :
+- **chaque nuit** : air, cantines, fermes ; **chaque semaine** : eau ; **à chaque nouvelle édition** : population, taxe, météo, 2050 ;
+- une source muette ou une valeur invraisemblable (population à − 25 %, eau du simple au double, taxe à ± 15 points, moitié des
+  fermes disparue) garde la version précédente et passe en échec : fiche et courriel après deux jours, comme les autres ;
+- **un programme arrêté en route** (délai dépassé, plantage) est signalé aussi (`journal.manquantes`) ;
+- **une nouvelle édition** est annoncée dans le bilan du jour et celui du mois (`journal.informer`) ;
+- le bruit ne change que tous les cinq ans : au-delà, le bilan demande de vérifier la carte de la préfecture.
+Toute adresse contactée doit figurer dans `robot/reseau-autorise.txt`, sinon `test_robot.py` échoue.
+
 ## Contrôle du mois et bilan (`.github/workflows/mensuel.yml`)
 Du 2 au 5 de chaque mois, une seule fois : `outils/construire_vie.py … --auto` reprend la dernière édition de la nuit (Cerema), de
 la garde (Caf) et des métiers (BMO), refuse un résultat anormal, et cherche les nouvelles éditions des loyers et des migrations,
@@ -38,8 +49,8 @@ l'indique lui-même aux visiteurs (« certaines données ne sont pas à jour »)
 Plusieurs sites qui partagent les mêmes clés France Travail : horaires décalés d'au moins 15 minutes.
 
 ## Publication des contenus (`.github/workflows/contenus.yml`)
-Plusieurs fois par jour (et sur « Run workflow ») : `robot/maj_contenus.py` relit le document Grist des contenus, contrôle
-chaque valeur, réécrit les blocs de texte et le bloc `contenus` de la page ; `robot/verifier.py` contrôle ; la page
+Plusieurs fois par jour (et sur « Run workflow ») : si le document Grist a changé (un appel pour le savoir : quota de 3 000 par mois),
+`robot/maj_contenus.py` le relit, contrôle chaque valeur, réécrit les blocs de texte et le bloc `contenus` de la page ; `robot/verifier.py` contrôle ; la page
 n'est enregistrée et publiée que si elle a changé. Rien à faire tant que `contenus-grist.json` n'a pas de `doc`.
 Même groupe de publication que le robot de nuit : les deux ne se marchent jamais dessus. Détail :
 `references/contenus-grist.md`.
@@ -58,8 +69,8 @@ Jamais dans un fichier.
 1. Sur francetravail.io, avec le compte du porteur : créer une application, s'abonner à l'API
    « Offres d'emploi v2 » (portée `api_offresdemploiv2 o2dsoffre`) et décrire l'usage : afficher les
    offres des communes du territoire sur un site public d'accueil, sans traitement par une IA,
-   sans conservation des contacts des recruteurs. L'accès est validé par France Travail : compter
-   plusieurs jours à quelques semaines.
+   sans conservation des contacts des recruteurs. **Accès restreint** (« analyse de sécurité », fiche data.gouv.fr de décembre
+   2026) : si l'API n'est pas proposée dans le catalogue, écrire à francetravail.io/contact. Ni délai ni accord garantis.
 2. Les identifiants sont ceux de l'application (mêmes secrets `FT_CLIENT_ID` / `FT_CLIENT_SECRET`).
 3. Dans GitHub : Settings → Secrets and variables → Actions → onglet **Variables** → `FT_OFFRES` = `oui`.
 4. Lancer « Run workflow » : le robot écrit `site/emploi.json` et le bloc « Offres d'emploi actuelles »

@@ -25,7 +25,7 @@ import asyncio, collections, functools, http.server, json, os, re, shutil, socke
 if len(sys.argv) < 2:
     sys.exit(__doc__)
 SRC = os.path.abspath(sys.argv[1])
-DONNEES = ("data.json", "tourisme.json", "etat.json", "corrections.json", "adresses.json", "loyers_fr.json", "emploi.json", "vie.json")
+DONNEES = ("data.json", "tourisme.json", "etat.json", "corrections.json", "adresses.json", "loyers_fr.json", "emploi.json", "vie.json", "quotidien.json")
 BALISE = "\"'><img src=x data-piege=1 onerror=\"window.__piege=(window.__piege||0)+1\">"
 ATTRIBUT = "\"' onpointerover=\"window.__piege=(window.__piege||0)+1\" data-piege=1 x=\""
 LIENS = ["javascript:window.__piege=(window.__piege||0)+100//", "java\tscript:window.__piege=(window.__piege||0)+100//",
@@ -57,7 +57,7 @@ def copie_piegee(mode):
         return v
 
     if mode != "adresse":
-        for f in DONNEES:
+        for f in list(DONNEES) + ["quotidien/" + x for x in sorted(os.listdir(os.path.join(site, "quotidien"))) if x.endswith(".json")] if os.path.isdir(os.path.join(site, "quotidien")) else DONNEES:
             p = os.path.join(site, f)
             if not os.path.exists(p):
                 continue
@@ -134,7 +134,7 @@ async def essai(pw, mode):
                 for v in ["accueil?comparer"] + VUES:
                     if v == "accueil?comparer":     # la comparaison « avant / après », avec un second poste
                         c = await pg.evaluate("D.communes[0].i")
-                        v = f"accueil?o=91477&p={c}&ici={c}&f=famille&a=53130"
+                        v = f"accueil?o=91477&p={c}&ici={c}&f=famille&a=53130&g=marche.photo.nage"
                     await pg.evaluate(f"location.hash='#{v}'"); await pg.wait_for_timeout(1800)
                     if v == "ma-carte":
                         bulles += await pg.evaluate(BULLES)

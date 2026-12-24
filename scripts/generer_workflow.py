@@ -119,6 +119,12 @@ jobs:
           FT_CLIENT_SECRET: ${{{{ secrets.FT_CLIENT_SECRET }}}}
         run: python3 robot/maj_emploi.py {offres_args}
 
+      - name: Vie quotidienne (air, eau, cantines, fermes bio ; population, taxe foncière et météo à chaque nouvelle édition)
+        id: quotidien
+        timeout-minutes: 20
+        continue-on-error: true
+        run: python3 outils/construire_quotidien.py site outils/vie.config.json --auto
+
       - name: Contrôle avant publication
         id: controle
         continue-on-error: true
@@ -149,7 +155,7 @@ jobs:
         run: |
           git config user.name "robot-donnees"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/*.json site/index.html
+          git add site/*.json site/quotidien site/index.html
           if [ -f robot/publication.json ]; then git add site/communes site/sitemap.xml site/robots.txt site/sw.js site/manifest.webmanifest site/index.html; fi
           if git diff --cached --quiet; then
             echo "Aucune donnée nouvelle."
@@ -256,10 +262,11 @@ CONTENUS = """name: Contenus (Grist) et publication
 # écartée (le texte déjà en ligne reste) et signalée dans le récapitulatif. Si la page ne passe pas
 # le contrôle, rien n'est publié. Bouton « Run workflow » pour publier tout de suite.
 # Demandée deux fois par heure ; GitHub en saute beaucoup : en pratique, un passage toutes les 4 à 7 heures.
+# Un seul appel à Grist tant que le document n'a pas changé (offre gratuite : 3 000 appels par mois et par compte).
 # Cette tâche surveille aussi le robot de mise à jour : s'il se tait 36 heures, une fiche prévient les gestionnaires.
 on:
   schedule:
-    - cron: "MINUTE,MINUT2 * * * *"
+    - cron: "MINUTE,MINUT2 4-21 * * *"   # de 5 h à 23 h environ, heure de Paris
   workflow_dispatch:
 
 permissions: {}
@@ -321,7 +328,7 @@ jobs:
         continue-on-error: true
         env:
           GRIST_KEY: ${{ secrets.GRIST_KEY }}
-        run: python3 robot/maj_contenus.py site
+        run: python3 robot/maj_contenus.py site --si-change
 
       - name: Contrôle avant publication
         id: controle
@@ -467,8 +474,13 @@ jobs:
           MOIS: ${{ steps.bilan.outputs.mois }}
         run: |
           gh label create bilan-mensuel --color 0E8A16 --description "Bilan mensuel du robot" 2>/dev/null || true
-          u=$(gh issue create --title "Bilan des données, $MOIS" --label bilan-mensuel --body-file /tmp/mois.md)
-          gh issue close "$u"
+          deja=$(gh issue list --label bilan-mensuel --state all --limit 5 --json number,title --jq '.[] | select(.title == "Bilan des données, '"$MOIS"'") | .number' | head -1)
+          if [ -n "$deja" ]; then
+            gh issue comment "$deja" --body-file /tmp/mois.md      # nouvel essai du même mois : on complète la même fiche
+          else
+            u=$(gh issue create --title "Bilan des données, $MOIS" --label bilan-mensuel --body-file /tmp/mois.md)
+            gh issue close "$u"
+          fi
 """
 
 CONF_GRIST = """{

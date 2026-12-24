@@ -90,7 +90,8 @@ async def main():
                 if True:
                     # états ouverts : résultat d'adresse, enfants, anglais (thèmes clair et sombre)
                     c = await pg.evaluate("D.communes[0].i")          # comparaison « avant / après » et nuit étoilée
-                    await pg.evaluate(f"location.hash='#accueil?o=91477&p={c}&ici={c}&f=famille&a=53130'"); await pg.wait_for_timeout(2500)
+                    await pg.evaluate(f"location.hash='#accueil?o=91477&p={c}&ici={c}&f=famille&a=53130&g=marche.photo.nage'"); await pg.wait_for_timeout(2500)
+                    await pg.evaluate("document.querySelectorAll('#vie details').forEach(d=>d.open=true);const t=document.querySelectorAll('#jour [role=tab]');if(t.length)t[t.length-1].click()"); await pg.wait_for_timeout(300)
                     if await pg.evaluate("!!document.querySelector('#vie:not([hidden])')"):
                         await pg.evaluate("document.querySelector('#nuit').scrollIntoView({behavior:'instant'})"); await pg.wait_for_timeout(700)
                         await axe(pg, f"comparaison et nuit, {nom}, {theme}", constats); await maison(pg, f"comparaison et nuit, {nom}, {theme}", constats, nom == "téléphone")

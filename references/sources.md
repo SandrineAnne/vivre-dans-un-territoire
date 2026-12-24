@@ -25,6 +25,15 @@ photographie faite par `construire.py`, à refaire 1 à 2 fois par an. Risques e
 | Lumière la nuit | Cerema, cartographie nationale des pratiques d'éclairage nocturne (satellite VIIRS, passage vers 1 h 30) | data.gouv, jeu `683ef7d1be0f78757411a7fd` (GeoPackage, 114 Mo) ; moyenne des 12 mois | `construire_vie.py`, chaque année | Licence Ouverte 2.0 |
 | Garde des moins de 3 ans | Caf (CNAF), taux de couverture | `data.caf.fr` (`txcouv_pe_epci`, sinon `txcouv_pe_com`) | `construire_vie.py`, chaque année | Licence Ouverte 2.0 |
 | Métiers recherchés | France Travail, enquête Besoins en main-d'œuvre | fichier annuel « Open data BMO » | `construire_vie.py`, chaque année | voir le jeu sur data.gouv |
+| Prix de l'eau et de l'assainissement | Observatoire national SISPEA (OFB) | `services.eaufrance.fr/documents/openData/SISPEA_FR_AAAA_AEP.ods` et `_AC.ods` (indicateurs D102.0 et D204.0), `serviceMembers/CompositionCommunaleServices_….zip` ; l'API Hub'Eau a été arrêtée en septembre 2026 | `construire_quotidien.py`, chaque semaine | Licence Ouverte |
+| Taxe foncière | DGFiP, fiscalité locale des particuliers | `data.economie.gouv.fr`, jeu `fiscalite-locale-des-particuliers` | à chaque édition | Licence Ouverte 2.0 |
+| Population | Insee, populations communales | `insee.fr/fr/statistiques/3698339` (tableur) ; évolution **sur 6 ans** (l'Insee déconseille moins, report de l'enquête 2021) | à chaque édition | Licence Ouverte |
+| Soleil, pluie, chaleur, gel | Météo-France, données mensuelles des stations | data.gouv, jeu `6569b3d7d193b4daf2b43edc` (`INST` en minutes) ; années **finies** seulement, 8 au moins depuis 2015 | une fois l'année close | Licence Ouverte 2.0 |
+| Jours à 35 °C ou plus vers 2050 | Météo-France pour Ecolab | data.gouv, jeu `6afcb1ed4f0a7574ec95ca49` | à chaque édition | Licence Ouverte |
+| Bruit des grands axes | Préfecture (DDT), classement sonore, zones tampons | data.gouv, « Zone tampon du classement sonore… » de votre département ; croisé avec la BAN | à la demande (`--bruit`), révision tous les 5 ans | Licence Ouverte 2.0 |
+| Qualité de l'air | Association régionale agréée (Lig'Air en Centre-Val de Loire) | service WFS de l'indice quotidien par commune | chaque nuit | voir le jeu |
+| Cantines | Ministère de l'Agriculture, « ma cantine » | data.gouv, jeux `6482def590d4cf8cea3aa33e` (registre) et `6482ed2ee3f9ec5215b41828` (bio) | chaque nuit | Licence Ouverte |
+| Fermes bio en vente directe | Agence Bio | `opendata.agencebio.org/api/gouv/operateurs` ; statut vérifié par l'API Recherche d'entreprises | chaque nuit | Licence Ouverte 2.0 |
 | Animaux de nuit | GBIF | `api.gbif.org/v1/occurrence/search`, comptages seulement ; noms d'espèces affichés, **jamais les lieux** | `construire_vie.py`, chaque année | citation de GBIF.org |
 | Fibre | ARCEP « Ma connexion internet », statistiques communales | `data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/` (fichier à choisir à la main) → `sources.arcep` | Construction, facultatif | Licence Ouverte 2.0 |
 | Risques | Géorisques (API GASPAR) | `georisques.gouv.fr/api/v1/gaspar/risques` | Construction | Licence Ouverte 2.0 |

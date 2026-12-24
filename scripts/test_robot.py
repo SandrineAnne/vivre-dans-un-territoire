@@ -10,7 +10,10 @@ Rien n'est publié : tout se passe sur une copie temporaire et un faux serveur l
 4. l'historique garde une ligne par jour, 90 jours au plus ;
 5. une page en ligne périmée ou tronquée est détectée ;
 6. le bilan du mois annonce les pannes, les jours sans passage et les éditions à reprendre ;
-7. un résultat annuel anormal est refusé.
+7. un résultat annuel anormal est refusé ;
+8. un programme arrêté en route (plantage, délai dépassé) déclenche une alerte, même s'il n'a rien pu dire ;
+9. une nouvelle édition reprise est annoncée une seule fois, dans le bilan du jour et celui du mois ;
+10. aucune adresse n'est contactée sans être déclarée dans robot/reseau-autorise.txt.
 """
 import datetime, http.server, importlib.util, json, os, shutil, subprocess, sys, tempfile, threading, urllib.error, urllib.request
 
@@ -136,6 +139,38 @@ journal.historiser(SITE); H = journal.historiser(SITE)["hist"]
 verifie("historique : 90 jours au plus, une ligne par jour", len(H) == 90 and H[-1] == {"j": "2027-01-15", "ok": 1, "ko": ["b"], "chg": 3}, (len(H), H[-1]))
 t = bilan_mensuel.texte(journal.lire(SITE), "Test", "https://exemple.fr/", [])
 verifie("bilan du mois : panne, jours sans passage, édition à reprendre", "30 jours sur 31" in t and "sans passage" in t and "Source B" in t and "nouvelle édition (2026)" in t, t[:600])
+
+# ---------- programmes arrêtés en route, nouveautés
+etat({"nuit": frais, "jour_passages": frais[:10], "sources": {"q_air": {"vu": True, "ok": True, "lib": "Air"}, "q_eau": {"vu": True, "ok": True, "lib": "Eau"}, "vie": {"vu": True, "ok": True}, "offres": {"vu": False}}})
+journal.debut(SITE)
+journal.noter(SITE, "q_air", True)
+journal.manquantes(SITE)
+s = journal.lire(SITE)["sources"]
+verifie("programme arrêté en route : source signalée, les autres non", s["q_eau"]["ok"] is False and "arrêté" in s["q_eau"]["raison"] and s["q_air"]["ok"] and s["vie"]["ok"] and "ok" not in s["offres"], s)
+journal.noter(SITE, "q_population", False, "Résultat inattendu : population absente pour X")
+r = journal.lire(SITE)["sources"]["q_population"]["raison"]
+verifie("donnée invraisemblable : expliquée sans parler de clé d'accès", "dernière version valide" in r and "clé" not in r.lower(), r)
+for _ in range(3):
+    journal.informer(SITE, "Insee : population 2026 publiée")
+E9 = journal.lire(SITE)
+verifie("nouveauté annoncée une seule fois", len(E9["infos"]) == 1, E9["infos"])
+verifie("nouveauté dans le bilan du mois", "Insee : population 2026 publiée" in bilan_mensuel.texte(E9, "Test", "https://exemple.fr/", []))
+v = subprocess.run([sys.executable, os.path.join(TMP, "robot", "bilan.py"), SITE, "Test", "https://exemple.fr/"], capture_output=True, text=True)
+verifie("bilan du jour : nouveauté et panne", v.returncode == 0 and "Nouveautés reprises" in v.stdout and "Prix de l'eau" in v.stdout, v.stdout[-900:] + v.stderr[-600:])
+j = datetime.datetime(2027, 1, 3, tzinfo=datetime.timezone.utc)
+verifie("source mensuelle en panne : réessayée par la tâche du mois, pas par celle du jour",
+        cadence.decider_mois({"mensuel": "2027-01", "sources": {"vie": {"vu": False, "ok": False}}}, j)[0] and not cadence.decider_jour({"nuit": "2027-01-03T01:00Z", "sources": {"vie": ko}}, j)[0])
+
+# ---------- adresses déclarées
+import glob, re
+ICI = os.path.dirname(os.path.abspath(__file__))
+liste = next(x for x in (os.path.join(DEP, "robot", "reseau-autorise.txt"), os.path.join(ICI, "robot", "reseau-autorise.txt")) if os.path.exists(x))
+permis = {l.split()[0] for l in open(liste, encoding="utf-8") if l.strip() and not l.startswith("#")}
+vues = set()
+for f in glob.glob(os.path.join(DEP, "robot", "*.py")) + glob.glob(os.path.join(DEP, "outils", "construire_[qv]*.py")) + glob.glob(os.path.join(DEP, "outils", "vie.config.json")):
+    vues |= {h.lower() for h in re.findall(r"https?://([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)", open(f, encoding="utf-8").read())}
+inconnues = sorted(h for h in vues if h not in permis and h not in ("adresse.publique", "schemas.openxmlformats.org", "www.opengis.net", "www.sitemaps.org"))   # noms de formats, jamais appelés
+verifie("toute adresse contactée est déclarée, avec sa raison", not inconnues, inconnues)
 
 # ---------- garde-fou annuel
 p = next((x for x in (os.path.join(DEP, "outils", "construire_vie.py"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "construire_vie.py")) if os.path.exists(x)), None)

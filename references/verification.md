@@ -107,3 +107,8 @@ site règle ce second point.
 - L'adresse publique s'ouvre ; le premier passage du robot est vert ; `etat.json` montre les sources à jour.
 - En cas de conflit Git sur `site/*.json` : ne jamais pousser le fichier en conflit ; repartir de la
   version distante, réappliquer la modification, relancer `robot/verifier.py`.
+
+## Les données de la vie quotidienne
+`python3 scripts/test_quotidien.py DEPOT` : 35 points sans réseau, puis la cohérence des fichiers du dépôt. À lancer avec
+`test_robot.py` avant toute publication. Cas qui ont déjà piégé : l'année en cours a ses douze lignes météo avant d'être finie ;
+une virgule oubliée donne une eau à 210 € le m³ ; « population absente » n'est pas une « clé absente ».

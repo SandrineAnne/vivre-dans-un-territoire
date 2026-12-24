@@ -18,15 +18,42 @@ Exemples en ligne (démonstrations, en attente de validation par les territoires
 - Vivre dans la Communauté de communes des Loges — https://sandrineanne.github.io/vivre-dans-les-loges/
 - Vivre dans le Pays Giennois — https://sandrineanne.github.io/vivre-pays-giennois/
 
+## Vous voulez le vôtre ? Lisez d'abord ceci
+
+👉 **[Reproduire pour un autre territoire](references/reproduire.md)** : tout ce qu'une intercommunalité, une agence d'attractivité, un
+syndicat, un club d'entreprises ou une agence d'intérim doit savoir avant de se lancer.
+
+| La question | La réponse courte |
+|---|---|
+| **Combien ça coûte ?** | 0 € d'hébergement et de données ; 3 à 6 jours d'agent ; un référent qui répond |
+| **Combien de temps ?** | Une à trois semaines de calendrier |
+| **Par où commencer ?** | `python3 scripts/commencer.py DEPOT/outils SIREN` : écrit les réglages et la liste de ce qui reste à faire |
+| **Qui met à jour ?** | Le robot, chaque jour ; il prévient quand une source flanche |
+| **Et les textes ?** | Dans Grist, comme dans un tableur, sans code |
+| **Où l'héberger ?** | GitHub Pages pour un usage non commercial ; tout hébergeur de fichiers sinon |
+| **Une structure privée ?** | Oui, sous conditions : hébergement ailleurs, même licence, ne jamais passer pour un site officiel |
+| **Partout en France ?** | En métropole. Horaires, bruit et air se branchent selon le département ; ce qui manque disparaît de l'écran |
+
 ## Nouveau : la question que se pose vraiment un candidat
 
 Un futur salarié ne connaît aucune adresse ici. Il se demande ce qu'il gagne, ce qu'il perd, et si l'autre
 poste ne serait pas mieux. L'accueil commence donc par trois réponses (où il vit, où serait le poste,
 avec qui il viendrait) et montre **ce qui change**, sources à l'appui :
 
-![La comparaison : de Palaiseau à Châteauneuf-sur-Loire, le loyer, la nuit, les arrivées, l'emploi du conjoint](docs/comparaison.webp)
+![De Palaiseau à Tigy : le loyer et la facture d'eau d'abord, puis une journée sur place](docs/comparaison.webp)
 
-- **Son loyer**, commune à commune, et les communes à moins de 20 minutes du poste.
+- **Son pouvoir d'achat, en premier** : le loyer commune à commune, puis « ce que le loyer ne dit pas » : la facture
+  d'eau et d'assainissement d'un an, le taux de la taxe foncière.
+- **Une journée ici** : le soleil avance dans le ciel, un moment et un chiffre à la fois. 7 h, le calme et l'air ; midi, la
+  cantine ; 17 h, la lumière ; 19 h, les fermes et les marchés d'à côté. Le détail et la source s'ouvrent si on les demande.
+
+![Une journée à Tigy : 7 h, midi, 17 h, 19 h](docs/journee.webp)
+
+- **Et vos passions ?** La marche, la photo, le chant, le bénévolat… On en choisit trois, le territoire répond : les clubs,
+  les lieux et les balades les plus proches. On ne déménage pas sans elles.
+
+![Trois passions choisies, trois réponses : associations, lieux et balades autour de Tigy](docs/passions.webp)
+
 - **Ceux qui ont fait le même chemin** : combien de personnes de sa région se sont installées ici en un an.
 - **L'emploi de son conjoint**, métier par métier, et **la garde des tout-petits**.
 - **Sa future nuit** : la lumière mesurée par satellite chez lui et ici. Toute l'interface passe en nuit
@@ -34,8 +61,8 @@ avec qui il viendrait) et montre **ce qui change**, sources à l'appui :
 - **« À savoir avant de dire oui »** : la voiture, la gare, l'hôpital, le médecin. Le site ne cache rien.
 - **« Vous hésitez avec un autre poste ? »** : les trois communes côte à côte, avec les mêmes sources, même
   quand l'autre gagne.
-- Un lien à envoyer à son conjoint. Il ne contient que des codes de communes ; rien n'est enregistré ailleurs
-  que dans le navigateur.
+- Un lien à envoyer à son conjoint. Il ne contient que des codes de communes et les passions choisies ; rien n'est
+  envoyé ni enregistré.
 
 ![Votre future nuit : le paysage d'ici sous le ciel de Châteauneuf-sur-Loire](docs/future-nuit.webp)
 
@@ -68,7 +95,7 @@ lire la colonne Contrôle) et pour la personne qui installe (créer le document 
 
 ## Focus : les données
 
-C'est la valeur du commun : **32 sources publiques**, gratuites et citées, réassemblées pour répondre à
+C'est la valeur du commun : **41 sources publiques**, gratuites et citées, réassemblées pour répondre à
 la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que j'ai autour de moi ? »).
 
 ![Le circuit des données : sources ouvertes, robot quotidien, ce que voit l'habitant, ce qu'aucune donnée ne dit](docs/donnees.png)
@@ -81,6 +108,10 @@ la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que
 | Cars, trains, temps de trajet | GTFS du réseau régional et SNCF | à la construction |
 | Prix des maisons vendues, loyers | DVF (DGFiP), carte des loyers de l'État | 1 à 2 fois par an |
 | **La comparaison « avant / après »** avec n'importe quelle commune de France : loyer, lumière la nuit, garde d'enfants | Carte des loyers, Cerema (satellite VIIRS), Caf | chaque année |
+| **Le pouvoir d'achat au-delà du loyer** : prix de l'eau et de l'assainissement, taxe foncière, toute la France | Observatoire SISPEA (OFB), DGFiP | chaque semaine ; à chaque édition |
+| **Une journée ici** : bruit des grands axes, qualité de l'air, cantines et part de bio, soleil, pluie, chaleur, étés vers 2050, fermes et marchés | Préfecture (DDT), Atmo, « ma cantine », Météo-France, Agence Bio, DATAtourisme | air, cantines, fermes : **chaque jour** ; le reste à chaque édition |
+| Ses passions : clubs, lieux et balades à moins de 15 km | Répertoire national des associations, DATAtourisme, OpenStreetMap | avec leurs sources |
+| Habitants et évolution sur six ans | Insee, populations communales | à chaque édition, reprise toute seule |
 | Combien de personnes ont fait le même chemin | Insee, migrations résidentielles | chaque année |
 | Les métiers que les employeurs du bassin peinent à recruter | France Travail, enquête Besoins en main-d'œuvre | chaque année |
 | Fibre, eau du robinet, risques, étiquettes énergie | Arcep, Hub'eau, Géorisques, ADEME | à la construction |
@@ -94,7 +125,7 @@ la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que
 
 > **⏳ À demander dès le premier jour : l'accès à l'API « Offres d'emploi » de France Travail.**
 > C'est la donnée que les nouveaux salariés et leurs conjoints attendent le plus, et la seule qui ne
-> s'ouvre pas en un clic : l'accès est soumis à validation par France Travail. Tant qu'il n'est pas
+> s'ouvre pas en un clic : en décembre 2026 l'accès est **restreint** (« analyse de sécurité »), sur demande, sans garantie. Tant qu'il n'est pas
 > accordé, le site l'affiche clairement (« En attente de l'accès ») et renvoie vers francetravail.fr ;
 > le reste de la rubrique emploi (entreprises qui recrutent, événements, agences, chiffres du bassin)
 > fonctionne déjà. Une fois l'accès obtenu, une seule variable à régler et les offres s'affichent la
@@ -105,7 +136,8 @@ la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que
 en panne, vérifie que la page en ligne est la bonne et prévient les gestionnaires si une source échoue deux jours
 de suite. La fiabilité des 30 derniers jours est visible par tous dans « Coulisses ». **Chaque mois**, un bilan d'une
 page arrive par courriel : jours sans panne, changements repris, ce qu'il reste à faire, nouvelles éditions à
-reprendre. Et si le robot lui-même se tait 36 heures, une fiche le signale.
+reprendre. Et si le robot lui-même se tait 36 heures, une fiche le signale. Une nouvelle édition (population de l'Insee,
+taux de taxe foncière, année météo complète) est reprise toute seule et annoncée. Un programme arrêté en route est signalé aussi.
 Quand le terrain va plus vite que la source (une pharmacie qui déménage), le référent saisit une
 correction locale ; le robot vérifie chaque jour si la source officielle a rattrapé son retard.
 
@@ -127,7 +159,7 @@ La carte montre le contour du territoire, des pictogrammes regroupés, le Plan I
 
 **Sur téléphone d'abord**, avec mode sombre et barre d'onglets en bas.
 
-![Trois écrans sur téléphone : les trois questions de l'accueil, ce qui change, la future nuit](docs/telephones.webp)
+![Trois écrans sur téléphone : les trois questions de l'accueil, le loyer et la facture d'eau, une journée à Tigy](docs/telephones.webp)
 
 **Un guide du gestionnaire, hors du site** : d'où vient chaque donnée, ce qu'il reste à tenir à la main,
 les limites, les coûts réels et le suivi de chaque jour, source par source, sont dans le dépôt
@@ -218,8 +250,8 @@ quand celui qui « savait parler à la machine » est parti. Ici :
   (tables, contrôles, couleurs, verrous, partage) et le remplit avec les textes de la page.
 - **On ne peut pas casser le site** : une saisie refusée est écartée (le texte en ligne reste), une page
   cassée à la main n'est pas publiée, une panne de Grist ne change rien à l'affichage.
-- **Grist en ligne gratuit suffit** (5 000 lignes et 5 000 appels par jour et par document ; le robot en fait
-  environ 125 ; deux éditeurs invités gratuits par document). Le document se déménage vers le Grist d'une
+- **Grist en ligne gratuit suffit** (5 000 lignes par document, 3 000 appels par mois pour tout le compte ; le robot les
+  ménage ; deux éditeurs invités gratuits par document). Le document se déménage vers le Grist d'une
   collectivité ou de l'État en changeant une ligne de `contenus-grist.json`.
 - **La méthode est écrite** : cette skill, lisible par n'importe quel assistant d'IA ou par un développeur.
 
@@ -247,7 +279,7 @@ Détail et signalement d'un problème : [SECURITY.md](SECURITY.md).
 | Hébergement, robot quotidien, données, clés d'accès, bibliothèques, polices | **0 €** |
 | Nom de domaine dédié (facultatif) | ≈ 10 à 15 € par an |
 | Temps du territoire : mise en route | quelques jours d'agent |
-| Temps du territoire : surveillance | quelques minutes par semaine, ½ à 1 jour par an |
+| Temps du territoire : surveillance | quelques minutes par semaine, 1 à 2 jours par an (horaires, loyers, réparations) |
 
 Repères pour lire un devis : partir de zéro représente plusieurs mois de travail d'une équipe (de l'ordre
 de 70 000 à 130 000 € HT en agence) ; reprendre ce commun avec un prestataire pour la relecture, les
@@ -331,7 +363,7 @@ Python 3.10+, git, un compte GitHub. Facultatif : Pillow, shapely, Playwright + 
 ```
 SKILL.md        la méthode, étape par étape
 AGENTS.md       consignes pour tout agent d'IA
-references/     sources, construction, identité, récit, contenus, contenus tenus dans Grist, robot et
+references/     reproduire (par où commencer), sources, construction, identité, récit, contenus, contenus tenus dans Grist, robot et
                 autonomie, indexation, vérification, dépendances
 scripts/        téléchargement, construction, identité, pages par commune, contrôles, robot quotidien,
                 création du document Grist des contenus (creer_base_contenus.py) et son test

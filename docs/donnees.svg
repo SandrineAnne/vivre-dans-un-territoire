@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 746" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Le circuit des données d'un site « Vivre dans… »</title>
-<desc id="d">32 sources publiques ouvertes alimentent le site. 25 sont photographiées à la construction, 7 sont relues chaque nuit par un robot qui contrôle, publie un bilan et prévient les gestionnaires. Le site affiche chaque donnée avec sa source. Ce que les données ne disent pas (places en crèche, médecins qui acceptent de nouveaux patients, logements) fait l'objet d'un renvoi vers le bon interlocuteur. Les textes, les rencontres et les contacts sont tenus par les agents dans un document Grist, relu et publié chaque heure.</desc>
-<rect width="1200" height="660" fill="#f9f6ee"/>
+<desc id="d">41 sources publiques ouvertes alimentent le site. Une partie est photographiée à la construction ou reprise à chaque nouvelle édition, 11 sont relues chaque nuit ou chaque semaine par un robot qui contrôle, publie un bilan et prévient les gestionnaires. Le site affiche chaque donnée avec sa source. Ce que les données ne disent pas (places en crèche, médecins qui acceptent de nouveaux patients, logements) fait l'objet d'un renvoi vers le bon interlocuteur. Les textes, les rencontres et les contacts sont tenus par les agents dans un document Grist, relu et publié chaque heure.</desc>
+<rect width="1200" height="746" fill="#f9f6ee"/>
 <text x="40" y="52" font-size="28" font-weight="700" fill="#0b5a40">Les données, le cœur du commun</text>
-<text x="40" y="82" font-size="16" fill="#5b5a54">32 sources publiques, gratuites, citées · 0 donnée personnelle · contrôlées avant chaque publication</text>
+<text x="40" y="82" font-size="16" fill="#5b5a54">41 sources publiques, gratuites, citées · 0 donnée personnelle · contrôlées avant chaque publication</text>
 
 <!-- colonne 1 : sources -->
-<rect x="40" y="110" width="330" height="330" rx="16" fill="#fff" stroke="#e1dacb"/>
+<rect x="40" y="110" width="330" height="372" rx="16" fill="#fff" stroke="#e1dacb"/>
 <text x="60" y="142" font-size="17" font-weight="700" fill="#0b5a40">1. Sources ouvertes</text>
 <g font-size="14" fill="#181818">
 <text x="60" y="166">📍 Adresses · Base adresse nationale</text>
@@ -21,34 +21,38 @@
 <text x="60" y="361">🤝 Associations · RNA · 🚗 covoiturage</text>
 <text x="60" y="383">✨ Nuit · Cerema · 👣 arrivées · Insee</text>
 <text x="60" y="405">👶 Garde · Caf · 🔧 métiers · BMO · 🦉 GBIF</text>
+<text x="60" y="427">☀️ Soleil, étés 2050 · Météo-France</text>
+<text x="60" y="449">🧾 Taxe foncière · DGFiP · 🔇 bruit · DDT</text>
 </g>
-<text x="60" y="428" font-size="13" fill="#5b5a54">Photographiées à la construction, 1 à 2 fois par an</text>
+<text x="60" y="470" font-size="13" fill="#5b5a54">À la construction, puis à chaque nouvelle édition</text>
 
-<rect x="40" y="452" width="330" height="186" rx="16" fill="#e2f1ea" stroke="#108961"/>
-<text x="60" y="477" font-size="17" font-weight="700" fill="#0b5a40">Relues chaque nuit (API)</text>
+<rect x="40" y="494" width="330" height="224" rx="16" fill="#e2f1ea" stroke="#108961"/>
+<text x="60" y="519" font-size="17" font-weight="700" fill="#0b5a40">Relues chaque nuit</text>
 <g font-size="14" fill="#181818">
-<text x="60" y="499">🩺 Soignants · Assurance maladie</text>
-<text x="60" y="519">💊 Pharmacies, hôpitaux · FINESS</text>
-<text x="60" y="539">🎉 Sorties, balades · DATAtourisme</text>
-<text x="60" y="559">💼 Emploi · France Travail (offres : ⏳ accès)</text>
-<text x="60" y="579">⛽ Prix des carburants · prix-carburants</text>
-<text x="60" y="599">❤ Défibrillateurs · Géo'DAE</text>
-<text x="60" y="619">🏢 Entreprises · SIRENE (Insee)</text>
+<text x="60" y="541">🩺 Soignants · Assurance maladie</text>
+<text x="60" y="561">💊 Pharmacies, hôpitaux · FINESS</text>
+<text x="60" y="581">🎉 Sorties, balades · DATAtourisme</text>
+<text x="60" y="601">💼 Emploi · France Travail (offres : ⏳ accès)</text>
+<text x="60" y="621">⛽ Prix des carburants · prix-carburants</text>
+<text x="60" y="641">❤ Défibrillateurs · Géo'DAE</text>
+<text x="60" y="661">🏢 Entreprises · SIRENE (Insee)</text>
+<text x="60" y="681">🌬️ Air · Atmo · 🍽️ cantines · 🥕 Agence Bio</text>
+<text x="60" y="701">🚿 Prix de l'eau · SISPEA (chaque semaine)</text>
 </g>
 
 <!-- flèches -->
 <g stroke="#0b5a40" stroke-width="3" fill="none" marker-end="url(#f)">
-<path d="M372 275 H440"/><path d="M372 552 C410 552 410 420 440 420"/><path d="M770 340 H838"/>
+<path d="M372 275 H440"/><path d="M372 606 C410 606 410 420 440 420"/><path d="M770 340 H838"/>
 </g>
 <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0b5a40"/></marker></defs>
 
 <!-- colonne 2 : robot -->
-<rect x="444" y="110" width="324" height="496" rx="16" fill="#0b5a40"/>
+<rect x="444" y="110" width="324" height="608" rx="16" fill="#0b5a40"/>
 <text x="466" y="144" font-size="17" font-weight="700" fill="#fff">2. Le robot</text>
 <text x="466" y="166" font-size="13" fill="#bfe3d4">GitHub Actions, gratuit, chaque jour</text>
 <g font-size="14" fill="#fff">
 <text x="466" y="206">✔ Vérifie que la version en ligne est saine</text>
-<text x="466" y="236">⟳ Relit les 7 sources du jour</text>
+<text x="466" y="236">⟳ Relit les 11 sources du jour</text>
 <text x="466" y="266">⚠ Refuse une baisse anormale :</text>
 <text x="490" y="286">garde la version de la veille</text>
 <text x="466" y="316">🔎 Contrôle avant publication</text>
@@ -58,15 +62,18 @@
 <text x="490" y="416">source échoue 2 jours de suite</text>
 <text x="466" y="446">📄 Refait les pages par commune</text>
 <text x="466" y="476">🚀 Publie, puis vérifie la page en ligne</text>
+<text x="466" y="506">🆕 Reprend seul une nouvelle édition</text>
+<text x="490" y="526">(population, taxe, météo) et l'annonce</text>
+<text x="466" y="556">⏱ Signale un programme arrêté en route</text>
 </g>
-<rect x="462" y="500" width="288" height="88" rx="12" fill="#084531"/>
-<text x="478" y="526" font-size="14" font-weight="700" fill="#ffd9c9">Corrections locales</text>
-<text x="478" y="548" font-size="13" fill="#fff">Le terrain va plus vite que la source :</text>
-<text x="478" y="568" font-size="13" fill="#fff">le référent corrige, le robot vérifie</text>
-<text x="478" y="584" font-size="13" fill="#fff">chaque nuit si la source a rattrapé.</text>
+<rect x="462" y="612" width="288" height="88" rx="12" fill="#084531"/>
+<text x="478" y="638" font-size="14" font-weight="700" fill="#ffd9c9">Corrections locales</text>
+<text x="478" y="660" font-size="13" fill="#fff">Le terrain va plus vite que la source :</text>
+<text x="478" y="680" font-size="13" fill="#fff">le référent corrige, le robot vérifie</text>
+<text x="478" y="696" font-size="13" fill="#fff">chaque nuit si la source a rattrapé.</text>
 
 <!-- colonne 3 : site -->
-<rect x="842" y="110" width="318" height="330" rx="16" fill="#fff" stroke="#e1dacb"/>
+<rect x="842" y="110" width="318" height="420" rx="16" fill="#fff" stroke="#e1dacb"/>
 <text x="862" y="142" font-size="17" font-weight="700" fill="#0b5a40">3. Ce que voit l'habitant</text>
 <g font-size="14" fill="#181818">
 <text x="862" y="174">Une adresse → écoles, collège de</text>
@@ -78,16 +85,20 @@
 <text x="862" y="330">(« Voir d'où viennent les données »)</text>
 <text x="862" y="362">Quand la donnée n'existe pas :</text>
 <text x="862" y="382">un renvoi vers le bon interlocuteur</text>
+<text x="862" y="414">Son pouvoir d'achat d'abord : loyer,</text>
+<text x="862" y="434">prix de l'eau, taxe foncière</text>
+<text x="862" y="466">Une journée ici, puis la nuit étoilée</text>
+<text x="862" y="498">Ses passions : clubs, lieux, balades</text>
 </g>
 
-<rect x="842" y="452" width="318" height="176" rx="16" fill="#fff4d6" stroke="#e0b44a"/>
-<text x="862" y="486" font-size="17" font-weight="700" fill="#6b4b00">Ce qu'aucune donnée ne dit</text>
+<rect x="842" y="542" width="318" height="176" rx="16" fill="#fff4d6" stroke="#e0b44a"/>
+<text x="862" y="576" font-size="17" font-weight="700" fill="#6b4b00">Ce qu'aucune donnée ne dit</text>
 <g font-size="14" fill="#3a2a1c">
-<text x="862" y="510">👶 Places en crèche → monenfant.fr</text>
-<text x="862" y="532">🩺 Médecin traitant → 36 46, CPTS</text>
-<text x="862" y="554">🔑 Logements → référent du territoire</text>
-<text x="862" y="582" font-weight="700" fill="#6b4b00">Tenu par les agents dans Grist :</text>
-<text x="862" y="602" font-weight="700" fill="#6b4b00">textes, contacts, relus chaque jour</text>
+<text x="862" y="600">👶 Places en crèche → monenfant.fr</text>
+<text x="862" y="622">🩺 Médecin traitant → 36 46, CPTS</text>
+<text x="862" y="644">🔑 Logements → référent du territoire</text>
+<text x="862" y="672" font-weight="700" fill="#6b4b00">Tenu par les agents dans Grist :</text>
+<text x="862" y="692" font-weight="700" fill="#6b4b00">textes, contacts, relus chaque jour</text>
 </g>
-<text x="40" y="654" font-size="12" fill="#5b5a54">Licences : Licence Ouverte 2.0 (État et opérateurs), ODbL (OpenStreetMap), CC BY / BY-SA (photos), conditions France Travail. Détail : references/sources.md</text>
+<text x="40" y="738" font-size="12" fill="#5b5a54">Licences : Licence Ouverte 2.0 (État et opérateurs), ODbL (OpenStreetMap), CC BY / BY-SA (photos), conditions France Travail. Détail : references/sources.md</text>
 </svg>

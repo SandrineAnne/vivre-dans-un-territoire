@@ -70,16 +70,20 @@ territoriale ou d'attractivité qui couvre le territoire, charte du porteur, acc
 l'écrivant dans le récapitulatif.
 
 **Le jour même, lancer les demandes d'accès qui prennent du temps** (le porteur les fait à son nom) :
-compte francetravail.io et application abonnée aux API (dont **« Offres d'emploi v2 », soumise à
-validation** : c'est la donnée la plus attendue), clé DATAtourisme. Tant que l'accès aux offres n'est pas
+compte francetravail.io et application abonnée aux API (dont **« Offres d'emploi v2 », en accès
+restreint, sans garantie** : c'est la donnée la plus attendue), clé DATAtourisme. Tant que l'accès aux offres n'est pas
 accordé, le site affiche « En attente de l'accès » et renvoie vers francetravail.fr.
+
+**Décider en connaissance de cause** : `references/reproduire.md` (qui peut reprendre, accès, suivi, hébergement, Grist, coûts, droit,
+arrêt). À remettre au porteur avant de commencer. Structure privée à but commercial : pas GitHub Pages, licence EUPL conservée, jamais
+l'apparence d'un site officiel.
 
 ### 1. Préparer le dossier du dépôt
 ```
 DEPOT/
   site/        ← copie de assets/gabarit/site/
   robot/       ← copie de scripts/robot/ (+ pages_indexables.py, publication.json : étape 7)
-  outils/      ← construire.py, construire_vie.py, vie.config.json, telecharger_departement.py, photos.py, territoire.json, identite.json
+  outils/      ← construire.py, construire_vie.py, construire_quotidien.py, vie.config.json, telecharger_departement.py, photos.py, territoire.json, identite.json
   README.md    ← assets/gabarit/README.md, champs {{…}} remplis
   GUIDE-GESTIONNAIRE.md ← assets/gabarit/GUIDE-GESTIONNAIRE.md, adapté au porteur
   LICENSE      ← EUPL 1.2 (code) ; contenus et données : licences d'origine
@@ -87,6 +91,8 @@ DEPOT/
 ```
 
 ### 2. Configurer `outils/territoire.json`
+`python3 scripts/commencer.py DEPOT/outils SIREN [SIREN…] --bmo /tmp/cache` écrit les brouillons de `territoire.json` et de
+`vie.config.json`, cherche les horaires, le bruit, les bassins d'emploi, et dresse `a-faire.md`. Relire chaque ligne. Sinon, à la main :
 Partir de `scripts/territoire.exemple.json` ; champs expliqués dans `references/construction.md`.
 GTFS régionaux et TER sur transport.data.gouv.fr (`references/sources.md`).
 
@@ -95,9 +101,11 @@ GTFS régionaux et TER sur transport.data.gouv.fr (`references/sources.md`).
 python3 outils/telecharger_departement.py outils/territoire.json [--associations]
 python3 outils/construire.py outils/territoire.json            # telecharger, tuiles, assembler
 python3 outils/construire_vie.py DEPOT/site outils/vie.config.json   # comparaison « avant / après », nuit étoilée
+python3 outils/construire_quotidien.py DEPOT/site outils/vie.config.json   # eau, taxe foncière, journée, population (≈ 6 min)
 ```
 `vie.config.json` (modèle `scripts/vie.exemple.json`) : `dans` (« dans les Loges ») et `bassins` (codes et noms
-des bassins d'emploi de l'enquête BMO). Relancer après chaque nouveau `loyers_fr.json` : `construire_vie.py` y
+des bassins d'emploi de l'enquête BMO). Facultatif, pour la journée : `bruit` (deux adresses de la DDT) et `air`
+(service de l'association régionale) ; sans eux, le premier moment se réduit ou disparaît. Relancer après chaque nouveau `loyers_fr.json` : `construire_vie.py` y
 ajoute deux colonnes (nuit, garde) pour toute la France. L'interface est dans `site/lib/vie.js` et
 `site/lib/vie.css`, communs à tous les territoires : **aucun nom de territoire dedans, les corriger ici puis les
 recopier**. Règles d'usage : `references/comparaison.md`.
@@ -127,7 +135,8 @@ chaque superlatif prouvé ou retiré, chaque phrase de commune qui ne pourrait p
 ### 6. Robot de nuit
 `python3 scripts/generer_workflow.py DEPOT "Vivre dans …" https://compte.github.io/depot/`
 Trois tâches : mise à jour quotidienne (reprises, contrôle de la page en ligne), contenus Grist (surveille aussi le robot), contrôle
-mensuel avec bilan aux gestionnaires. Vérifier avec `python3 scripts/test_robot.py DEPOT`.
+mensuel avec bilan aux gestionnaires. Vérifier avec `python3 scripts/test_robot.py DEPOT` et
+`python3 scripts/test_quotidien.py DEPOT`. Copier `scripts/robot/` en entier, `reseau-autorise.txt` compris.
 Secrets, autonomie, coûts : `references/robot-et-autonomie.md`.
 
 ### 6 bis. Espace d'administration sans code (Grist)

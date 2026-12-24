@@ -10,7 +10,7 @@ Le code, les données, le robot quotidien, les contrôles, l'espace d'administra
 méthode sont faits. Ce qui reste au territoire, c'est ce qu'aucun outil ne peut faire à sa place : ses textes, son identité, un référent
 qui répond (voir « Prêt à l'emploi : ce qui reste à faire »).
 
-> 🔵 **Kit à adapter.** Le site, les données et le robot sont prêts. Les textes et l'identité reviennent au territoire.
+> 🔵 **Kit à adapter.** Le site, les données et le robot sont prêts. Raconter le pays, le robot ne sait pas faire : les textes et l'identité reviennent au territoire.
 >
 > Un défaut, une idée ? [Le dire ici](https://github.com/SandrineAnne/vivre-dans-un-territoire/issues) : une correction peut arriver le jour même. [Ce que veut dire cet état](https://sandrineanne.github.io/#ou-en-sont-les-outils).
 

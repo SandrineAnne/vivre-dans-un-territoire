@@ -167,9 +167,9 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 liste = next(x for x in (os.path.join(DEP, "robot", "reseau-autorise.txt"), os.path.join(ICI, "robot", "reseau-autorise.txt")) if os.path.exists(x))
 permis = {l.split()[0] for l in open(liste, encoding="utf-8") if l.strip() and not l.startswith("#")}
 vues = set()
-for f in glob.glob(os.path.join(DEP, "robot", "*.py")) + glob.glob(os.path.join(DEP, "outils", "construire_[qv]*.py")) + glob.glob(os.path.join(DEP, "outils", "vie.config.json")):
+for f in glob.glob(os.path.join(DEP, "robot", "*.py")) + glob.glob(os.path.join(DEP, "outils", "construire_[qv]*.py")) + glob.glob(os.path.join(DEP, "outils", "vie.config.json")) + glob.glob(os.path.join(DEP, "contenus-grist.json")):
     vues |= {h.lower() for h in re.findall(r"https?://([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)", open(f, encoding="utf-8").read())}
-inconnues = sorted(h for h in vues if h not in permis and h not in ("adresse.publique", "schemas.openxmlformats.org", "www.opengis.net", "www.sitemaps.org"))   # noms de formats, jamais appelés
+inconnues = sorted(h for h in vues if h not in permis and "*." + h.split(".", 1)[1] not in permis and h not in ("adresse.publique", "schemas.openxmlformats.org", "www.opengis.net", "www.sitemaps.org"))   # noms de formats, jamais appelés
 verifie("toute adresse contactée est déclarée, avec sa raison", not inconnues, inconnues)
 
 # ---------- garde-fou annuel

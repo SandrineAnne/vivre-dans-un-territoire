@@ -46,6 +46,10 @@ Depuis juillet 2026, Grist en ligne compte **3 000 appels par mois pour tout le 
 - Quota atteint : le site ne bouge pas, le bilan le dit en clair, les textes attendent le mois suivant.
 - **Nom du propriétaire** : l'interface de Grist donne à tout lecteur d'un document public le nom du propriétaire de l'espace **personnel** où il
   est rangé. Utiliser un espace d'équipe au nom du porteur. Le robot ne garde que la date.
+- **Passer d'un espace personnel à une équipe** : Grist ne déplace pas un document d'un site à l'autre, on le duplique (Partager → Dupliquer le
+  document → Organisation ; ne pas cocher « Comme modèle »). La copie change d'identifiant, perd l'accès public et ne se lit qu'à l'adresse de
+  l'équipe. Rouvrir l'accès public en lecture, comparer les tables, coller la nouvelle adresse complète dans `contenus-grist.json > doc`,
+  vérifier que le site ne change pas, puis seulement retirer l'ancien.
 
 Déménager : télécharger le document (menu ⋯ → Télécharger → .grist), l'importer dans la nouvelle instance,
 reposer les verrous et le partage, puis changer `serveur` et `doc` dans `contenus-grist.json`. Si l'instance

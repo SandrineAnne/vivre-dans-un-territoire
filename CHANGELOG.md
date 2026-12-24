@@ -15,6 +15,7 @@
 **Corrigé**
 - Grist : l'offre gratuite est passée à 3 000 appels **par mois et par compte**. Le robot ne lit plus les tables que si le document a
   changé, et la documentation annonçait encore l'ancienne limite.
+- Grist : `contenus-grist.json` accepte l'adresse copiée du navigateur, y compris celle d'un espace d'équipe.
 - Offres d'emploi de France Travail : accès désormais restreint, la documentation le dit.
 - Accessibilité : le bouton « La nuit » était rangé à tort parmi les onglets de la journée.
 

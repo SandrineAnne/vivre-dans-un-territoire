@@ -139,6 +139,8 @@ document. Au-delà, voir avec la personne qui gère le site.
 ### Ce qu'il vous faut
 - Le site « Vivre dans… » déjà en ligne (fabriqué avec cette méthode, dépôt sur GitHub).
 - Un compte **Grist** gratuit : [docs.getgrist.com](https://docs.getgrist.com) → « S'inscrire ».
+- Un **espace d'équipe** gratuit au nom du porteur : cliquez en haut à gauche sur le nom du site (il commence par « @ »), puis
+  « + Créer un nouveau site d'équipe ». Dans un espace personnel, votre nom serait lisible par tous dès que le document est public.
 - 15 minutes.
 
 ### Créer le document : trois chemins, choisissez le vôtre

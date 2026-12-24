@@ -87,7 +87,7 @@ insolites) se modifie **dans un document Grist, comme dans un tableur**. Personn
   contrôles, couleurs, verrous) et le remplit avec les textes du site. Grist en ligne gratuit suffit ;
   le document se déménage vers le Grist d'une collectivité en changeant une ligne.
 
-Exemple : [le document des contenus de « Vivre dans les Loges »](https://docs.getgrist.com/fWwTi2ZqjDWh/Vivre-dans-les-Loges-contenus-du-site)
+Exemple : [le document des contenus de « Vivre dans les Loges »](https://vivre.getgrist.com/k3Tykrvu8uwm/Vivre-dans-les-Loges-contenus-du-site)
 (en lecture).
 
 👉 **[Le pas à pas illustré](PAS-A-PAS-GRIST.md)**, pour les agents (modifier un texte, annoncer une rencontre,

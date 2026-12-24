@@ -140,6 +140,7 @@ de 1 300 appels par mois. **Deux sites par compte au plus** ; au-delà, un compt
 
 - **Ouvrir le document dans un espace d'équipe au nom du porteur**, pas dans l'espace personnel d'un agent : quand un document
   personnel est public, le **nom de son propriétaire** est lisible par tous à travers l'interface de Grist.
+  Déjà ouvert au mauvais endroit ? La marche à suivre est dans `contenus-grist.md` (dupliquer, rouvrir l'accès, rebrancher, puis retirer l'ancien).
 - Rien que des contenus déjà publics : fonctions et adresses de service, aucun nom.
 - Si Grist s'arrête, le site ne bouge pas : seules les modifications attendent.
 

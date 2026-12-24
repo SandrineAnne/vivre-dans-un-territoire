@@ -268,7 +268,8 @@ est qu'une donnée publique contienne un jour du code, ou qu'une clé d'accès f
 - **un test qui le prouve** : `scripts/test_injection.py` piège les 40 000 textes du site, le parcourt
   dans un vrai navigateur et échoue si le moindre code s'exécute ;
 - **un robot prudent** : clés jamais écrites ni renvoyées ailleurs, droits au minimum, actions
-  épinglées, contrôle avant chaque publication.
+  épinglées, contrôle avant chaque publication ;
+- **des essais rejoués à chaque modification du commun**, par GitHub : [![Essais](https://github.com/SandrineAnne/vivre-dans-un-territoire/actions/workflows/essais.yml/badge.svg)](https://github.com/SandrineAnne/vivre-dans-un-territoire/actions/workflows/essais.yml)
 
 Détail et signalement d'un problème : [SECURITY.md](SECURITY.md).
 

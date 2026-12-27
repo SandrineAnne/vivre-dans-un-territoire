@@ -13,6 +13,8 @@ qui répond (voir « Prêt à l'emploi : ce qui reste à faire »).
 > 🔵 **Kit à adapter.** Le site, les données et le robot sont prêts. Raconter le pays, le robot ne sait pas faire : les textes et l'identité reviennent au territoire.
 >
 > Un défaut, une idée ? [Le dire ici](https://github.com/SandrineAnne/vivre-dans-un-territoire/issues) : une correction peut arriver le jour même. [Ce que veut dire cet état](https://sandrineanne.github.io/#ou-en-sont-les-outils).
+>
+> **DSI, OPSN, intercommunalité ?** [L'installer chez soi, ou le refaire à son nom](https://sandrineanne.github.io/reprendre/#vivre).
 
 Exemples en ligne (démonstrations, en attente de validation par les territoires concernés) :
 - Vivre dans la Communauté de communes des Loges — https://sandrineanne.github.io/vivre-dans-les-loges/

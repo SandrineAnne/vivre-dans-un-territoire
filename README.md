@@ -134,7 +134,7 @@ la question d'un nouvel arrivant (« si j'habite à cette adresse, qu'est-ce que
 > nuit suivante (intitulé, entreprise, contrat, commune, date, lien pour postuler ; aucun contact de
 > recruteur, aucune offre transmise à une IA). Marche à suivre : `references/robot-et-autonomie.md`.
 
-**Qualité, sans illusion.** Chaque jour, le robot contrôle avant de publier, refuse une baisse anormale, réessaie une source
+**Qualité, sans illusion.** Chaque jour, le robot contrôle avant de publier, refuse une baisse anormale ou une source qui a changé de forme, réessaie une source
 en panne, vérifie que la page en ligne est la bonne et prévient les gestionnaires si une source échoue deux jours
 de suite. La fiabilité des 30 derniers jours est visible par tous dans « Coulisses ». **Chaque mois**, un bilan d'une
 page arrive par courriel : jours sans panne, changements repris, ce qu'il reste à faire, nouvelles éditions à
@@ -266,7 +266,8 @@ est qu'une donnée publique contienne un jour du code, ou qu'une clé d'accès f
 
 - **trois barrières indépendantes** contre le code injecté : données assainies à l'entrée, échappées
   à l'affichage, et politique de contenu du navigateur ;
-- **un robot éprouvé** : `scripts/test_robot.py` simule les pannes (source coupée, robot muet, page périmée) ;
+- **un robot éprouvé** : `scripts/test_robot.py` simule les pannes (source coupée, robot muet, page périmée), et
+  `scripts/test_sources.py` renomme une à une les colonnes de chaque source : rien ne s'efface en silence ;
 - **un test qui le prouve** : `scripts/test_injection.py` piège les 40 000 textes du site, le parcourt
   dans un vrai navigateur et échoue si le moindre code s'exécute ;
 - **un robot prudent** : clés jamais écrites ni renvoyées ailleurs, droits au minimum, actions

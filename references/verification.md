@@ -24,6 +24,9 @@ Rien n'est publié sans les contrôles suivants. Un doute est signalé au porteu
 
 7 ter. `python3 scripts/test_robot.py DEPOT` → « Test du robot réussi » (30 s). Pannes simulées : source qui coupe, clé
    refusée, robot muet, page en ligne périmée ou tronquée, historique, bilan du mois, données annuelles anormales.
+7 quater. `python3 scripts/test_sources.py DEPOT` → « Test des sources réussi » (30 s). Chaque colonne lue par le robot change
+   de nom, puis se vide : la version de la veille doit rester, la colonne être nommée, l'alerte partir aussitôt. À lancer
+   après toute modification d'un `maj_*.py` ou de `construire_quotidien.py`.
 7 bis. `python3 scripts/test_contenus.py DEPOT` (si les contenus sont tenus dans Grist) → « Test des contenus
    réussi » : page identique quand Grist l'est, pièges écartés et signalés, rencontres et contacts appliqués.
 

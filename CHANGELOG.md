@@ -1,5 +1,19 @@
 # Journal des versions
 
+## 28 décembre 2026
+**Ajouté**
+- `robot/forme.py` : une source qui change de forme (colonne renommée ou vidée, catégorie disparue) est refusée, la version de la
+  veille reste, la colonne est nommée et l'alerte part dès le premier passage. Avant, seul le nombre de fiches était contrôlé :
+  une colonne « téléphone » renommée effaçait tous les numéros sans prévenir.
+- `test_sources.py` : chaque colonne lue par le robot est renommée, puis vidée, et le résultat vérifié.
+
+**Corrigé**
+- Santé : le secteur conventionné des professionnels était lu sous un nom de colonne à la construction du site, et sous un autre
+  par le robot : il manquait sur les 184 fiches du site des Loges.
+- Robot : un portail peut compresser sa réponse sans qu'on le demande. Elle était illisible, elle est lue.
+- Bilan : une adresse introuvable est expliquée en clair, et non plus comme une « erreur technique imprévue ».
+- Entreprises : si la source cessait de dire quelles entreprises refusent la diffusion, elles auraient été affichées. Refusé désormais.
+
 ## 24 décembre 2026
 **Ajouté**
 - « Ce que le loyer ne dit pas » : facture d'eau et d'assainissement, taxe foncière, comparées avec toute commune de France.

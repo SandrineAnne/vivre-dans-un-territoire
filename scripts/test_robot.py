@@ -13,9 +13,10 @@ Rien n'est publié : tout se passe sur une copie temporaire et un faux serveur l
 7. un résultat annuel anormal est refusé ;
 8. un programme arrêté en route (plantage, délai dépassé) déclenche une alerte, même s'il n'a rien pu dire ;
 9. une nouvelle édition reprise est annoncée une seule fois, dans le bilan du jour et celui du mois ;
-10. aucune adresse n'est contactée sans être déclarée dans robot/reseau-autorise.txt.
+10. une réponse compressée sans l'avoir demandé est lue quand même ;
+11. aucune adresse n'est contactée sans être déclarée dans robot/reseau-autorise.txt.
 """
-import datetime, http.server, importlib.util, json, os, shutil, subprocess, sys, tempfile, threading, urllib.error, urllib.request
+import datetime, gzip, http.server, importlib.util, json, os, shutil, subprocess, sys, tempfile, threading, urllib.error, urllib.request
 
 if len(sys.argv) < 2:
     sys.exit(__doc__)
@@ -49,11 +50,15 @@ class F(http.server.BaseHTTPRequestHandler):
             code = 503
         elif c == "/cle":
             code = 401
+        elif c in ("/plie", "/fichier.csv.gz"):
+            corps = gzip.compress(b'{"nom": "\xc3\xa9t\xc3\xa9"}')
         elif c == "/etat.json":
             corps = json.dumps(F.etat).encode()
         elif c == "/":
             corps = F.page.encode()
         self.send_response(code)
+        if c in ("/plie", "/fichier.csv.gz"):
+            self.send_header("Content-Encoding", "gzip")
         self.end_headers()
         self.wfile.write(corps)
 
@@ -78,6 +83,11 @@ def code(u):
 verifie("une source qui coupe deux fois est relue", code(B + "/capricieuse") == 200, F.n)
 verifie("une source en panne est abandonnée après 3 essais", code(B + "/morte") == 503 and F.n["/morte"] == 3, F.n)
 verifie("une clé refusée n'est pas réessayée", code(B + "/cle") == 401 and F.n["/cle"] == 1, F.n)
+
+with urllib.request.urlopen(B + "/plie", timeout=5) as r:
+    plie = (r.status, json.load(r))
+verifie("une réponse compressée sans l'avoir demandé est lue", plie == (200, {"nom": "été"}), plie)
+verifie("un fichier compressé est laissé tel quel", urllib.request.urlopen(B + "/fichier.csv.gz", timeout=5).read()[:2] == b"\x1f\x8b")
 
 # ---------- cadence
 now = datetime.datetime(2027, 1, 15, 8, 0, tzinfo=datetime.timezone.utc)

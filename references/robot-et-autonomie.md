@@ -14,8 +14,9 @@ suivantes s'arrêtent aussitôt, sauf si une source est en panne (nouvel essai, 
    (`maj_pratique.py`, sans clé), entreprises du territoire (`maj_entreprises.py`, sans clé), offres détaillées si `FT_OFFRES=oui` (`maj_emploi.py`).
    Chaque script garde la version de la veille en cas de panne ou de **baisse anormale**, et note
    source par source : réussite, nombre d'ajouts / retraits / modifications, raison et consigne en cas d'échec.
+   Compter les fiches ne suffit pas : voir « Quand une source change de forme », plus bas.
 4. **Contrôle avant publication** ; s'il échoue, retour à la dernière version publiée (le bilan est gardé).
-5. **Bilan** (`robot/bilan.py`) : résumé dans l'onglet Actions ; si une source échoue **deux nuits de suite**,
+5. **Bilan** (`robot/bilan.py`) : résumé dans l'onglet Actions ; si une source échoue **deux nuits de suite**, ou **dès le premier passage si elle a changé de forme**,
    fiche « Données non mises à jour » ouverte dans l'onglet Issues (courriel aux gestionnaires qui suivent le dépôt),
    fermée automatiquement au retour à la normale.
 6. Enregistrement des données du jour et publication sur GitHub Pages.
@@ -24,12 +25,36 @@ suivantes s'arrêtent aussitôt, sauf si une source est en panne (nouvel essai, 
 **Reprises réseau** : toute demande est refaite 3 fois (`journal.py`), en respectant le délai demandé par la source ; une clé
 refusée n'est pas réessayée. **Historique** : `etat.json > hist` garde 90 jours, affichés dans Coulisses (un carré par jour).
 
+## Quand une source change de forme
+Une colonne renommée ne fait pas baisser le nombre de fiches : 184 médecins la veille, 184 aujourd'hui, mais plus un seul
+numéro de téléphone. `robot/forme.py` pose trois questions à chaque source avant de remplacer la version en ligne :
+
+| Question | Exemple refusé |
+|---|---|
+| Les colonnes que le robot lit sont-elles toujours là ? | « telephone » devient « tel » |
+| Un renseignement rempli la veille l'est-il encore ? | la colonne existe toujours, mais elle est vide |
+| Une catégorie entière a-t-elle disparu ? | les balades à vélo ne s'appellent plus « CyclingTour » |
+
+Si la réponse est non, la version de la veille reste, et la fiche part tout de suite en nommant la colonne : une source ne
+reprend pas toute seule son ancienne forme. Les colonnes vues sont retenues dans `etat.json > formes`. Une colonne attendue
+que la source n'a jamais eue ne bloque rien : le bilan la signale.
+
+**Réparer**, pour la personne qui suit la partie technique :
+1. Ouvrir la source et trouver le nouveau nom de la colonne.
+2. Le remplacer dans le programme de cette source (`robot/maj_….py` ou `outils/construire_quotidien.py`) : à l'endroit où la
+   colonne est lue, et dans la liste donnée à `forme.colonnes`.
+3. Lancer `python3 scripts/test_sources.py DEPOT`, puis publier. La fiche se ferme au passage suivant.
+
+Limite : un seuil. Un renseignement présent sur moins de dix fiches (cinq ou huit pour les petites listes) n'est pas jugé
+par la deuxième question, seulement par la première.
+
 ## La vie quotidienne, une alerte par source
 `outils/construire_quotidien.py … --auto` tourne dans la tâche de chaque jour. Neuf lignes de suivi : air, eau, cantines, fermes,
 population, taxe foncière, météo, étés 2050, bruit. Règles :
 - **chaque nuit** : air, cantines, fermes ; **chaque semaine** : eau ; **à chaque nouvelle édition** : population, taxe, météo, 2050 ;
 - une source muette ou une valeur invraisemblable (population à − 25 %, eau du simple au double, taxe à ± 15 points, moitié des
-  fermes disparue) garde la version précédente et passe en échec : fiche et courriel après deux jours, comme les autres ;
+  fermes disparue) garde la version précédente et passe en échec : fiche et courriel après deux jours, comme les autres
+  (aussitôt si une colonne a disparu) ;
 - **un programme arrêté en route** (délai dépassé, plantage) est signalé aussi (`journal.manquantes`) ;
 - **une nouvelle édition** est annoncée dans le bilan du jour et celui du mois (`journal.informer`) ;
 - le bruit ne change que tous les cinq ans : au-delà, le bilan demande de vérifier la carte de la préfecture.

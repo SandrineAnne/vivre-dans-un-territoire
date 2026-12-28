@@ -277,7 +277,7 @@ def assembler():
         vus.add(cle)
         nom = (x.get("nom") or "").title()
         L["ps"].append([x.get("libelle_profession") and x["libelle_profession"].replace("Masseur-kinésithérapeute", "Kinésithérapeute"), nom,
-                        " ".join(v for v in (x.get("adresse3"), x.get("code_postal"), x.get("nom_com") or "") if v), x.get("conventionnement") or "",
+                        " ".join(v for v in (x.get("adresse3"), x.get("code_postal"), x.get("nom_com") or "") if v), x.get("convention") or x.get("conventionnement") or "",
                         round(g["lat"], 5), round(g["lon"], 5), x["code_commune"], x.get("telephone") or ""])
     FIN = CFG["finess_cat"]
     for x in J_commun("finess.json", []):

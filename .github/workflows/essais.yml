@@ -34,6 +34,8 @@ jobs:
         run: python scripts/test_quotidien.py
       - name: Robot, pannes simulées
         run: python scripts/test_robot.py "$RUNNER_TEMP/depot"
+      - name: Sources qui changent de forme, colonne par colonne
+        run: python scripts/test_sources.py "$RUNNER_TEMP/depot"
       - name: Contenus tenus dans Grist, réponses piégées
         run: python scripts/test_contenus.py "$RUNNER_TEMP/depot"
       - name: 40 000 textes piégés dans un vrai navigateur

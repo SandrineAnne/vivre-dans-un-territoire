@@ -136,7 +136,8 @@ chaque superlatif prouvé ou retiré, chaque phrase de commune qui ne pourrait p
 `python3 scripts/generer_workflow.py DEPOT "Vivre dans …" https://compte.github.io/depot/`
 Trois tâches : mise à jour quotidienne (reprises, contrôle de la page en ligne), contenus Grist (surveille aussi le robot), contrôle
 mensuel avec bilan aux gestionnaires. Vérifier avec `python3 scripts/test_robot.py DEPOT` et
-`python3 scripts/test_quotidien.py DEPOT`. Copier `scripts/robot/` en entier, `reseau-autorise.txt` compris.
+`python3 scripts/test_quotidien.py DEPOT`, puis `python3 scripts/test_sources.py DEPOT` (chaque colonne de chaque source
+change de nom : le robot doit refuser et le dire). Copier `scripts/robot/` en entier, `reseau-autorise.txt` compris.
 Secrets, autonomie, coûts : `references/robot-et-autonomie.md`.
 
 ### 6 bis. Espace d'administration sans code (Grist)

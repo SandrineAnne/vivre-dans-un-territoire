@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 29 décembre 2026
+**Corrigé**
+- Entreprises : le robot est prêt pour les nouveaux codes APE (NAF 2025), que l'Insee met les 5 et 6 janvier 2027 dans la même
+  colonne que les anciens. Sans cela, les garages se seraient affichés « Réparation d'ordinateurs et de biens personnels ».
+  Les deux nomenclatures sont lues ; `test_sources.py` rejoue la bascule. Relevé réel du 29 décembre : 200 garages et vendeurs
+  automobiles gardés sur 200, 105 autres entreprises reclassées par l'Insee sur 5 081.
+
 ## 28 décembre 2026
 **Ajouté**
 - `robot/forme.py` : une source qui change de forme (colonne renommée ou vidée, catégorie disparue) est refusée, la version de la

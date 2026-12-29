@@ -189,6 +189,29 @@ zero()
 entreprises(change(EN, "statut_diffusion", "nom"))
 verifie("Entreprises : sans la colonne « diffusion », rien n'est affiché, même au premier passage", etat("entr").get("ok") is False and not os.path.exists(os.path.join(SITE, "entreprises.json")), etat("entr"))
 
+# L'Insee remplace les codes d'activité les 5 et 6 janvier 2027, dans la même colonne : (ancien code, nouveau code, ce qui s'affiche avant, après)
+AUTO, ORDI = ("G", "Commerce et réparation automobile"), ("S", "Réparation d'ordinateurs et de biens personnels")
+NAF = [("45.20A", "95.31G", AUTO, AUTO), ("45.20B", "95.31H", AUTO, AUTO), ("45.11Z", "47.81Y", AUTO, AUTO), ("45.31Z", "46.72Y", AUTO, AUTO), ("45.32Z", "47.82Y", AUTO, AUTO), ("45.40Z", "95.32Y", AUTO, AUTO),
+       ("95.11Z", "95.10Y", ORDI, ORDI), ("10.71C", "10.71H", ("C", "Industries alimentaires"), ("C", "Industries alimentaires")), ("41.10A", "68.12Y", ("F", "Construction de bâtiments"), ("L", "Activités immobilières"))]
+
+
+def codes(rang):
+    S = copy.deepcopy(EN)
+    for k, u in enumerate(S):
+        u["activite_principale"] = u["matching_etablissements"][0]["activite_principale"] = NAF[k % len(NAF)][rang]
+    return S
+
+
+def affiches():
+    return {r[0]: (r[2], r[3]) for r in J("entreprises.json")["e"]}
+
+
+zero()
+entreprises(codes(0))
+verifie("Entreprises : anciens codes d'activité (NAF rév. 2)", affiches() == {f"SOCIETE {k}": NAF[k % len(NAF)][2] for k in range(len(EN))}, affiches())
+entreprises(codes(1))
+verifie("Entreprises : bascule de la nomenclature (NAF 2025), un garage reste un garage", etat("entr").get("ok") is True and affiches() == {f"SOCIETE {k}": NAF[k % len(NAF)][3] for k in range(len(EN))}, (etat("entr"), affiches()))
+
 # ---------- France Travail
 OF = [{"id": f"A{k}", "intitule": f"Poste {k}", "lieuTravail": {"commune": ici(k), "latitude": 47.5, "longitude": 2.2}, "entreprise": {"nom": f"Employeur {k}"}, "typeContrat": "CDI", "dateCreation": AUJ + "T08:00:00Z",
        "secteurActiviteLibelle": "Boulangerie"} for k in range(N)]

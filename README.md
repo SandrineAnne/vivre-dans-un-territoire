@@ -1,5 +1,12 @@
 # Vivre dans un territoire — un portail d'accueil prêt à l'emploi, en commun numérique
 
+<p align="center">
+<a href="https://sandrineanne.github.io/vivre-dans-les-loges/"><img src="https://sandrineanne.github.io/images/boutons/ouvrir.png" width="205" alt="Ouvrir un site d'exemple, sans compte"></a>
+<a href="https://sandrineanne.github.io/ecrire/?outil=vivre"><img src="https://sandrineanne.github.io/images/boutons/aide.png" width="205" alt="Poser une question sur une carte postale"></a>
+</p>
+
+<p align="center"><b>Première visite ici ?</b> Rien à comprendre, rien à casser, pas de compte à créer. <a href="https://sandrineanne.github.io/premiere-visite/">GitHub, en deux minutes</a></p>
+
 ![Vivre dans un territoire : le portail d'accueil des nouveaux habitants, construit à partir des données publiques](docs/apercu-social.png)
 
 Un outil **prêt à l'emploi**, ouvert et gratuit, pour qu'une intercommunalité, un pays ou un bassin
